@@ -18,9 +18,10 @@ export default function ProcessSplitSection({ onSelectProcess }) {
 
           <img
             className="process-photo"
-            src="/aura/real-2.png"
+            src="/aura/real-2.webp"
             alt="Couple walking together in a sunlit park"
             loading="lazy"
+            decoding="async"
           />
           <span className="process-eyebrow">Real Connections</span>
           <h2>
@@ -54,9 +55,10 @@ export default function ProcessSplitSection({ onSelectProcess }) {
 
           <img
             className="process-photo"
-            src="/aura/real-4.jpg"
+            src="/aura/real-4.webp"
             alt="Couple sharing a candlelit rooftop dinner at sunset"
             loading="lazy"
+            decoding="async"
           />
           <span className="process-eyebrow">Dating With Intention</span>
           <h2>

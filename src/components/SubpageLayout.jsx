@@ -39,7 +39,7 @@ export default function SubpageLayout({
       <header className="subpage-header">
         <div className="subpage-header-inner">
           <Link to="/" className="subpage-brand">
-            <img src="/aura/aura-cosmic-logo.png" alt="Aura Dating" />
+            <img src="/aura/aura-cosmic-logo.webp" alt="Aura Dating" decoding="async" />
           </Link>
           <Link to="/" className="subpage-back-btn">
             ← Back to home

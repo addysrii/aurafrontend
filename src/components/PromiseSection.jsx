@@ -56,17 +56,19 @@ export default function PromiseSection() {
             {/* Primary Arch Photo */}
             <div className="about-photo-main">
               <img
-                src="/aura/real-1.png"
+                src="/aura/real-1.webp"
                 alt="Couple laughing together over coffee on a first date"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             {/* Secondary Inset Arch Photo */}
             <div className="about-photo-inset">
               <img
-                src="/aura/real-3.jpg"
+                src="/aura/real-3.webp"
                 alt="Couple watching the sunset together by the lake"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             {/* Floating Glassmorphic Badge */}

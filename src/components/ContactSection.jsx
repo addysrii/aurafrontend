@@ -66,9 +66,10 @@ export default function ContactSection() {
           {/* Couple arch imagery */}
           <img
             className="contact-arch-photo"
-            src="/aura/real-1.png"
+            src="/aura/real-1.webp"
             alt="Couple laughing together over coffee"
             loading="lazy"
+            decoding="async"
           />
 
           <span className="contact-eyebrow">Coming Soon</span>

@@ -3,37 +3,37 @@ import { BOTANICALS } from '../constants/botanicals';
 
 const TILES = [
   {
-    src: '/aura/real-1.png',
+    src: '/aura/real-1.webp',
     tag: 'Taurus & Cancer Synastry',
     title: 'First Spark · Olive Bar Cafe',
   },
   {
-    src: '/aura/real-2.png',
+    src: '/aura/real-2.webp',
     tag: 'Earth & Air Harmony',
     title: 'Sunlit Walks · In the Park',
   },
   {
-    src: '/aura/real-3.jpg',
+    src: '/aura/real-3.webp',
     tag: 'Water & Fire Passion',
     title: 'Golden Hour · Lake Sunset',
   },
   {
-    src: '/aura/real-4.jpg',
+    src: '/aura/real-4.webp',
     tag: 'Kundli Soulmate Connection',
     title: 'Candlelit Sunset · Rooftop Romance',
   },
   {
-    src: '/images/couple-stars.jpg',
+    src: '/images/couple-stars.webp',
     tag: 'Celestial Synastry',
     title: 'Under the Stars · Deep Understanding',
   },
   {
-    src: '/images/birth-chart.jpg',
+    src: '/images/birth-chart.webp',
     tag: '12 Houses of Compatibility',
     title: 'The Natal Wheel · Planetary Alignments',
   },
   {
-    src: '/images/energy-match.jpg',
+    src: '/images/energy-match.webp',
     tag: 'Complementary Energy',
     title: 'Aura Conjunction · Shared Values',
   },
@@ -73,7 +73,7 @@ export default function OurWorldSection({ onJoin }) {
         <div className="world-grid">
           {TILES.map((tile, i) => (
             <div className="world-tile" key={i}>
-              <img src={tile.src} alt={tile.title} loading="lazy" />
+              <img src={tile.src} alt={tile.title} loading="lazy" decoding="async" />
               <div className="world-caption">
                 <h4>{tile.tag}</h4>
                 <p><em>{tile.title}</em></p>

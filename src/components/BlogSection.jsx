@@ -6,25 +6,25 @@ const STEPS = [
     num: '01',
     title: 'Create Your Aura',
     excerpt: 'Build your profile and share the birth details and personality traits that make you, you.',
-    image: '/aura/app_screens/screen-1-welcome.png',
+    image: '/aura/app_screens/screen-1.webp',
   },
   {
     num: '02',
     title: 'Discover Compatibility',
     excerpt: 'Aura uses astrological insights to help you explore potential compatibility on a deeper level.',
-    image: '/aura/app_screens/screen-2-birthchart.png',
+    image: '/aura/app_screens/screen-2.webp',
   },
   {
     num: '03',
     title: 'Find Your Connection',
     excerpt: 'Explore profiles and discover people who truly align with your energy and relationship values.',
-    image: '/aura/app_screens/screen-3-discovery.png',
+    image: '/aura/app_screens/screen-3.webp',
   },
   {
     num: '04',
     title: 'Start Something Real',
     excerpt: 'Connect, chat, and see where the chemistry takes you. Swipe with curiosity, love with Aura.',
-    image: '/aura/app_screens/screen-4-chat.png',
+    image: '/aura/app_screens/screen-4.webp',
   },
 ];
 
@@ -85,7 +85,7 @@ export default function BlogSection({ onJoin }) {
                       <div className="island-lens" />
                     </div>
 
-                    <img src={step.image} alt={step.title} loading="lazy" />
+                    <img src={step.image} alt={step.title} loading="lazy" decoding="async" />
 
                     {/* Glass Reflection Glare */}
                     <div className="screen-glare" />

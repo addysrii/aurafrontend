@@ -36,11 +36,12 @@ export default function HeroIntro({ onJoin }) {
       <div className="hero-video-fullwidth">
         <video
           src="/aura/hero-video-park.mp4"
+          poster="/aura/hero-poster.webp"
           autoPlay
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
         />
       </div>
 

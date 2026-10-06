@@ -11,7 +11,7 @@ export default function Navbar({ onJoin }) {
 
       <div className="header-bottom">
         <a href="#home-intro" className="header-brand" aria-label="Aura Dating">
-          <img src="/aura/aura-logo-transparent.png" alt="Aura Cosmic Dating" />
+          <img src="/aura/aura-logo-transparent.webp" alt="Aura Cosmic Dating" decoding="async" fetchpriority="high" />
         </a>
 
         <nav className="header-nav">

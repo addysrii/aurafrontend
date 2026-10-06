@@ -8,9 +8,10 @@ export default function Footer({ onJoin }) {
       {/* Cosmic Lovers & Celestial Alignment Visual */}
       <div className="footer-champagne">
         <img
-          src="/assets/image%20copy.png"
+          src="/aura/synastry-footer.webp"
           alt="Aura Zodiac Synastry"
           loading="lazy"
+          decoding="async"
         />
       </div>
 
@@ -34,9 +35,11 @@ export default function Footer({ onJoin }) {
         <div>
           <a href="#home-intro" className="footer-badge">
             <img
-              src="/aura/aura-cosmic-logo.png"
+              src="/aura/aura-cosmic-logo.webp"
               alt="Aura Dating Badge"
               style={{ width: '100%', borderRadius: 20 }}
+              loading="lazy"
+              decoding="async"
             />
           </a>
           <h3>
