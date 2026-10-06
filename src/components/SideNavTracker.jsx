@@ -3,8 +3,9 @@ import React, { useState, useEffect } from 'react';
 const SECTIONS = [
   { id: 'home-intro', label: 'Intro' },
   { id: 'home-about', label: 'About' },
-  { id: 'home-process-love-darksalmon-split-left', label: 'Your Aura' },
-  { id: 'home-process-darksalmon-dreamy-split-right', label: 'Connection' },
+  { id: 'home-compatibility', label: 'Compatibility' },
+  { id: 'home-process-love-darksalmon-split-left', label: 'Real Connections' },
+  { id: 'home-process-darksalmon-dreamy-split-right', label: 'Intention' },
   { id: 'home-our-world', label: 'Our World' },
   { id: 'home-marquee', label: 'Zodiac' },
   { id: 'home-blog-salmon', label: 'How It Works' },

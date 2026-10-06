@@ -17,7 +17,7 @@ export default function Navbar({ onJoin }) {
         <nav className="header-nav">
           <a className="nav-link" href="#home-about">About</a>
           <a className="nav-link" href="#home-blog-salmon">How It Works</a>
-          <a className="nav-link" href="#home-our-world">Compatibility</a>
+          <a className="nav-link" href="#home-compatibility">Compatibility</a>
           <a className="nav-link" href="#home-contact">Join Us</a>
           <button className="nav-cta" onClick={onJoin}>
             Join Now

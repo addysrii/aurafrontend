@@ -4,6 +4,7 @@ import { useFlowerReveal } from './hooks/useFlowerReveal';
 import Navbar from './components/Navbar';
 import HeroIntro from './components/HeroIntro';
 import PromiseSection from './components/PromiseSection';
+import CompatibilitySection from './components/CompatibilitySection';
 import ProcessSplitSection from './components/ProcessSplitSection';
 import OurWorldSection from './components/OurWorldSection';
 import PressMarquee from './components/PressMarquee';
@@ -44,7 +45,10 @@ export default function App() {
         {/* Section 2: Deeper connection promise with editorial layout & flowers */}
         <PromiseSection />
 
-        {/* Section 3 & 4: 50/50 Process split with real couple photos & terracotta cards */}
+        {/* Section 3: 7 Pillars of Astrological Compatibility */}
+        <CompatibilitySection onJoin={() => handleOpenWaitlist('Astrological Compatibility')} />
+
+        {/* Section 4: 50/50 Process split with real couple photos & terracotta cards */}
         <ProcessSplitSection
           onSelectProcess={(topic) => handleOpenWaitlist(topic)}
         />
