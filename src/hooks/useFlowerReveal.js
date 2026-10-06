@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 export function useFlowerReveal() {
+  const location = useLocation();
+
   useEffect(() => {
-    const els = document.querySelectorAll('.about-flowers');
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -11,10 +13,20 @@ export function useFlowerReveal() {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     );
 
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
+    const observeElements = () => {
+      const els = document.querySelectorAll('.about-flowers');
+      els.forEach((el) => io.observe(el));
+    };
+
+    observeElements();
+    const timer = setTimeout(observeElements, 250);
+
+    return () => {
+      clearTimeout(timer);
+      io.disconnect();
+    };
+  }, [location.pathname]);
 }

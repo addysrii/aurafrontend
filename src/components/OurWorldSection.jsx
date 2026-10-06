@@ -1,4 +1,5 @@
 import React from 'react';
+import { BOTANICALS } from '../constants/botanicals';
 
 const TILES = [
   {
@@ -47,6 +48,22 @@ export default function OurWorldSection({ onJoin }) {
   return (
     <section id="home-our-world" className="page-section">
       <div className="page-content">
+        {/* Editorial Botanicals framing empty space */}
+        <div className="flowers-box">
+          <img
+            id="home-world-flower-1"
+            className="about-flowers left"
+            alt=""
+            src={BOTANICALS.branchLeft}
+          />
+          <img
+            id="home-world-flower-2"
+            className="about-flowers right"
+            alt=""
+            src={BOTANICALS.lilyFlower}
+          />
+        </div>
+
         <h1 className="world-title"><em>Our</em> World</h1>
 
         <p className="world-intro">

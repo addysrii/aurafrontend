@@ -1,6 +1,5 @@
 import React from 'react';
-
-const SF = 'https://static1.squarespace.com/static/5f849628d9e593655838d0bf/t/';
+import { BOTANICALS } from '../constants/botanicals';
 
 const PILLARS = [
   {
@@ -89,13 +88,19 @@ export default function CompatibilitySection({ onJoin }) {
             id="home-compat-flower-1"
             className="about-flowers left"
             alt=""
-            src={SF + '5fd0e10912264b5dfdd7b436/1607524618087/davis-row-lily-flower.png'}
+            src={BOTANICALS.lilyFlower}
           />
           <img
             id="home-compat-flower-2"
             className="about-flowers right"
             alt=""
-            src={SF + '5f904a70258d867e67afd6c3/1603291760750/davis-row-home-flower.png'}
+            src={BOTANICALS.delicateStem}
+          />
+          <img
+            id="home-compat-flower-3"
+            className="about-flowers right"
+            alt=""
+            src={BOTANICALS.tulipStem}
           />
         </div>
 

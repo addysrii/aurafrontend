@@ -1,4 +1,5 @@
 import React from 'react';
+import { BOTANICALS } from '../constants/botanicals';
 
 const STEPS = [
   {
@@ -36,7 +37,19 @@ export default function BlogSection({ onJoin }) {
             id="home-s6-left-1"
             className="about-flowers left"
             alt=""
-            src="https://static1.squarespace.com/static/5f849628d9e593655838d0bf/t/5fd13310992201654a4cd3de/1607545616373/davis-row-wedding-blog-tulip.png"
+            src={BOTANICALS.weddingTulip}
+          />
+          <img
+            id="home-s6-right-1"
+            className="about-flowers right"
+            alt=""
+            src={BOTANICALS.lilyFlower}
+          />
+          <img
+            id="home-s6-left-2"
+            className="about-flowers left"
+            alt=""
+            src={BOTANICALS.petals}
           />
         </div>
 

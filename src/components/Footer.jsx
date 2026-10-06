@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { BOTANICALS } from '../constants/botanicals';
 
 export default function Footer({ onJoin }) {
   return (
@@ -14,6 +15,22 @@ export default function Footer({ onJoin }) {
       </div>
 
       <div className="footer-top">
+        {/* Ambient botanical accents in footer empty margins */}
+        <div className="flowers-box">
+          <img
+            id="home-footer-flower-1"
+            className="about-flowers left"
+            alt=""
+            src={BOTANICALS.delicateStem}
+          />
+          <img
+            id="home-footer-flower-2"
+            className="about-flowers right"
+            alt=""
+            src={BOTANICALS.promisePetals}
+          />
+        </div>
+
         <div>
           <a href="#home-intro" className="footer-badge">
             <img

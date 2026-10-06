@@ -198,6 +198,7 @@ h4 {
   transform: scale(1);
 }
 
+/* 1. Hero Section Botanicals */
 #home-s1-left-1 {
   top: 140px;
   left: -40px;
@@ -222,6 +223,15 @@ h4 {
   opacity: 0.85;
 }
 
+#home-s1-right-2 {
+  top: clamp(520px, 64vh, 740px);
+  right: 30px;
+  width: clamp(110px, 11vw, 160px);
+  z-index: 0;
+  opacity: 0.75;
+}
+
+/* 2. Why Aura / Promise Botanicals */
 #home-s2-left-1 {
   top: 480px;
   left: -60px;
@@ -258,13 +268,14 @@ h4 {
   opacity: 0.75;
 }
 
+/* 3. Astrological Compatibility Botanicals */
 #home-compat-flower-1 {
   top: 40px;
   left: -40px;
   width: 20%;
   max-width: 220px;
   z-index: 0;
-  opacity: 0.7;
+  opacity: 0.75;
 }
 
 #home-compat-flower-2 {
@@ -273,7 +284,26 @@ h4 {
   width: 18%;
   max-width: 200px;
   z-index: 0;
-  opacity: 0.7;
+  opacity: 0.75;
+}
+
+#home-compat-flower-3 {
+  bottom: 20px;
+  right: -40px;
+  width: 16%;
+  max-width: 190px;
+  z-index: 0;
+  opacity: 0.75;
+}
+
+/* 4. Split Process Botanicals */
+#home-s3-left-1 {
+  top: -50px;
+  left: -30px;
+  width: 36%;
+  max-width: 220px;
+  z-index: 0;
+  opacity: 0.65;
 }
 
 #home-s3-center-1 {
@@ -285,13 +315,133 @@ h4 {
   opacity: 0.65;
 }
 
-#home-s6-left-1 {
-  top: -100px;
-  left: -60px;
-  width: 26%;
+/* 5. Our World Gallery Botanicals */
+#home-world-flower-1 {
+  top: 30px;
+  left: -50px;
+  width: 22%;
   max-width: 260px;
   z-index: 0;
   opacity: 0.8;
+}
+
+#home-world-flower-2 {
+  bottom: 60px;
+  right: -40px;
+  width: 18%;
+  max-width: 220px;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+/* 6. How It Works / Steps Botanicals */
+#home-s6-left-1 {
+  top: -90px;
+  left: -50px;
+  width: 24%;
+  max-width: 240px;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+#home-s6-right-1 {
+  top: -70px;
+  right: -40px;
+  width: 22%;
+  max-width: 220px;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+#home-s6-left-2 {
+  bottom: 30px;
+  left: -30px;
+  width: 15%;
+  max-width: 170px;
+  z-index: 0;
+  opacity: 0.75;
+}
+
+/* 7. Contact & Waitlist Botanicals */
+#home-contact-flower-1 {
+  top: 80px;
+  left: -50px;
+  width: 22%;
+  max-width: 240px;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+#home-contact-flower-2 {
+  top: 140px;
+  right: -40px;
+  width: 20%;
+  max-width: 220px;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+#home-contact-flower-3 {
+  bottom: 60px;
+  left: -30px;
+  width: 16%;
+  max-width: 180px;
+  z-index: 0;
+  opacity: 0.75;
+}
+
+/* 8. Footer Botanicals */
+#home-footer-flower-1 {
+  top: 40px;
+  left: -30px;
+  width: 16%;
+  max-width: 180px;
+  z-index: 0;
+  opacity: 0.65;
+}
+
+#home-footer-flower-2 {
+  top: 50px;
+  right: -20px;
+  width: 14%;
+  max-width: 160px;
+  z-index: 0;
+  opacity: 0.65;
+}
+
+/* 9. Subpages Botanicals */
+#subpage-flower-1 {
+  top: 20px;
+  left: -40px;
+  width: clamp(160px, 18vw, 260px);
+  z-index: 0;
+  opacity: 0.8;
+}
+
+#subpage-flower-2 {
+  top: 30px;
+  right: -30px;
+  width: clamp(140px, 16vw, 220px);
+  z-index: 0;
+  opacity: 0.8;
+}
+
+#subpage-flower-3 {
+  top: 100px;
+  left: -40px;
+  width: 18%;
+  max-width: 200px;
+  z-index: 0;
+  opacity: 0.75;
+}
+
+#subpage-flower-4 {
+  top: 300px;
+  right: -30px;
+  width: 15%;
+  max-width: 180px;
+  z-index: 0;
+  opacity: 0.75;
 }
 
 #home-s7-left-1 {
@@ -303,15 +453,21 @@ h4 {
   opacity: 0.18;
 }
 
-@media (max-width: 640px) {
-  #home-s1-left-1 { top: 160px; left: -20px; width: 40%; }
-  #home-s1-left-2 { display: none; }
-  #home-s1-right-1 { top: 160px; right: -20px; width: 40%; }
-  #home-s2-left-1 { left: 0; top: 380px; width: 30%; }
+@media (max-width: 768px) {
+  #home-s1-left-1 { top: 160px; left: -20px; width: 38%; }
+  #home-s1-left-2, #home-s1-right-2 { display: none; }
+  #home-s1-right-1 { top: 160px; right: -20px; width: 38%; }
+  #home-s2-left-1 { left: -10px; top: 380px; width: 28%; }
   #home-s2-center-1, #home-s2-right-1, #home-s2-right-2 { display: none; }
-  #home-compat-flower-1, #home-compat-flower-2 { display: none; }
-  #home-s3-center-1 { display: none; }
-  #home-s6-left-1 { top: -100px; left: -40px; width: 45%; }
+  #home-compat-flower-1, #home-compat-flower-2, #home-compat-flower-3 { display: none; }
+  #home-s3-left-1, #home-s3-center-1 { display: none; }
+  #home-world-flower-1, #home-world-flower-2 { display: none; }
+  #home-s6-left-1 { top: -80px; left: -20px; width: 36%; }
+  #home-s6-right-1, #home-s6-left-2 { display: none; }
+  #home-contact-flower-1, #home-contact-flower-2, #home-contact-flower-3 { display: none; }
+  #home-footer-flower-1, #home-footer-flower-2 { display: none; }
+  #subpage-flower-1 { width: 35%; left: -10px; }
+  #subpage-flower-2, #subpage-flower-3, #subpage-flower-4 { display: none; }
   #home-s7-left-1 { margin-top: -140px; width: 140vw; }
 }
 
@@ -1581,6 +1737,8 @@ h4 {
 }
 
 .footer-top {
+  position: relative;
+  overflow: hidden;
   background: #FFFEFA;
   border-top: 1px solid var(--color-terracotta);
   padding: 100px 80px;
@@ -1588,6 +1746,11 @@ h4 {
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: 40px;
   align-items: start;
+}
+
+.footer-top > *:not(.flowers-box) {
+  position: relative;
+  z-index: 2;
 }
 
 .footer-top h3 {
@@ -1944,6 +2107,7 @@ h4 {
 }
 
 .subpage-body-container {
+  position: relative;
   max-width: 1200px;
   margin: 0 auto;
   padding: 60px 28px 120px;
@@ -1952,6 +2116,8 @@ h4 {
 }
 
 .subpage-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 260px 1fr;
   gap: 60px;

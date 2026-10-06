@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { BOTANICALS } from '../constants/botanicals';
 
 const MAIL_URL = "https://mail.google.com/mail/?view=cm&fs=1&to=hello%40auradating.co.in&su=Let's%20Build%20Something%20Together%20with%20Aura";
 
@@ -39,6 +40,28 @@ export default function ContactSection() {
       <div id="join" style={{ position: 'absolute', top: -100 }} />
 
       <div className="page-content">
+        {/* Botanical floral embellishments framing waitlist form */}
+        <div className="flowers-box">
+          <img
+            id="home-contact-flower-1"
+            className="about-flowers left"
+            alt=""
+            src={BOTANICALS.tulipStem}
+          />
+          <img
+            id="home-contact-flower-2"
+            className="about-flowers right"
+            alt=""
+            src={BOTANICALS.lilyFlower}
+          />
+          <img
+            id="home-contact-flower-3"
+            className="about-flowers left"
+            alt=""
+            src={BOTANICALS.promisePetals}
+          />
+        </div>
+
         <div className="contact-copy">
           {/* Couple arch imagery */}
           <img

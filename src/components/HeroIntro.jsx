@@ -1,6 +1,5 @@
 import React from 'react';
-
-const SF = 'https://static1.squarespace.com/static/5f849628d9e593655838d0bf/t/';
+import { BOTANICALS } from '../constants/botanicals';
 
 export default function HeroIntro({ onJoin }) {
   return (
@@ -11,19 +10,25 @@ export default function HeroIntro({ onJoin }) {
           id="home-s1-left-1"
           className="about-flowers left"
           alt=""
-          src={SF + '5fd15ca7871f8c6e594d6dfc/1607556264410/davis-row-wedding-planning-flowers-home.png'}
+          src={BOTANICALS.branchLeft}
         />
         <img
           id="home-s1-left-2"
           className="about-flowers left"
           alt=""
-          src={SF + '5fb280646974817ac16fcab4/1605533796448/davis-row-home-intro-petals.png'}
+          src={BOTANICALS.petals}
         />
         <img
           id="home-s1-right-1"
           className="about-flowers right"
           alt=""
-          src={SF + '5f9b0b1332a27a55b4c18216/1603996435900/davis-row-wedding-planning-flowers-1.png'}
+          src={BOTANICALS.branchRight}
+        />
+        <img
+          id="home-s1-right-2"
+          className="about-flowers right"
+          alt=""
+          src={BOTANICALS.promisePetals}
         />
       </div>
 

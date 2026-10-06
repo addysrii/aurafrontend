@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { BOTANICALS } from '../constants/botanicals';
 
 export default function SubpageLayout({
   title,
@@ -49,6 +50,20 @@ export default function SubpageLayout({
       {/* Hero Banner */}
       <section className="subpage-hero">
         <div className="subpage-hero-glow" />
+        <div className="flowers-box">
+          <img
+            id="subpage-flower-1"
+            className="about-flowers left"
+            alt=""
+            src={BOTANICALS.branchLeft}
+          />
+          <img
+            id="subpage-flower-2"
+            className="about-flowers right"
+            alt=""
+            src={BOTANICALS.lilyFlower}
+          />
+        </div>
         <div className="subpage-hero-content">
           <nav className="subpage-breadcrumbs">
             <Link to="/">Home</Link>
@@ -70,6 +85,20 @@ export default function SubpageLayout({
 
       {/* Main Content Layout with Sticky Sidebar */}
       <div className="subpage-body-container">
+        <div className="flowers-box">
+          <img
+            id="subpage-flower-3"
+            className="about-flowers left"
+            alt=""
+            src={BOTANICALS.tulipStem}
+          />
+          <img
+            id="subpage-flower-4"
+            className="about-flowers right"
+            alt=""
+            src={BOTANICALS.promisePetals}
+          />
+        </div>
         <div className="subpage-grid">
           {/* Table of Contents Sidebar */}
           {toc.length > 0 && (
