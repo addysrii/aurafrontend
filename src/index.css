@@ -1,0 +1,110 @@
+/* =========================================================================
+   Davis Row Editorial Style for Aura Dating
+   ========================================================================= */
+
+@font-face {
+  font-family: 'Ogg';
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://static1.squarespace.com/static/5f849628d9e593655838d0bf/t/5f90903001f962385e5b07f5/1603309617120/Ogg-Regular.woff2') format('woff2'),
+       url('https://static1.squarespace.com/static/5f849628d9e593655838d0bf/t/5f90902cc143d207ebdf5fff/1603309613203/Ogg-Regular.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Ogg Italic';
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+  src: url('https://static1.squarespace.com/static/5f849628d9e593655838d0bf/t/5f88c68ee480084b3b87c89e/1602799247965/Ogg-RegularItalic.woff2') format('woff2'),
+       url('https://static1.squarespace.com/static/5f849628d9e593655838d0bf/t/5f88c6890af3fb058f43ca52/1602799242872/Ogg-RegularItalic.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Siena';
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://static1.squarespace.com/static/5f849628d9e593655838d0bf/t/5f88c64ceb803655777730be/1602799181015/FSSienaWeb-Thin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Siena Regular';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://static1.squarespace.com/static/5f849628d9e593655838d0bf/t/5f905808b1f4f036dbe03a76/1603295240752/FSSienaWeb-Regular.woff2') format('woff2'),
+       url('https://static1.squarespace.com/static/5f849628d9e593655838d0bf/t/5f905803aee726795756a674/1603295236755/FSSienaWeb-Regular.woff') format('woff');
+}
+
+:root {
+  --color-cream: #FEFCF3;
+  --color-cream-soft: #F9F7ED;
+  --color-cream-card: #FFFEFA;
+  --color-terracotta: #E17156;
+  --color-coral: #E79783;
+  --color-forest: #00533E;
+  --color-gold: #C69255;
+  --color-text-main: #120B24;
+  --color-charcoal: #434343;
+
+  --font-serif: 'Ogg', Georgia, serif;
+  --font-serif-italic: 'Ogg Italic', Georgia, serif;
+  --font-sans: 'Siena Regular', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans-light: 'Siena', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--color-cream);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-text-main);
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+  font-weight: normal;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 em, h2 em, h3 em, p em, span em, .font-serif-italic {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+}
+
+p, body, .font-sans-light {
+  font-family: var(--font-sans-light);
+  font-weight: 300;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(225, 113, 86, 0.4);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-terracotta);
+}
