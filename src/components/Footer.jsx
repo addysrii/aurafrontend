@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Footer({ onJoin }) {
   return (
@@ -28,7 +29,7 @@ export default function Footer({ onJoin }) {
 
         <div className="footer-links">
           <h4>About</h4>
-          <a href="https://auradating.co.in/about" target="_blank" rel="noreferrer">About Us</a>
+          <Link to="/about">About Us</Link>
           <a href="#home-blog-salmon">How It Works</a>
           <button onClick={onJoin}>Join the Waitlist</button>
           <a href="#home-contact">Join Us</a>
@@ -36,10 +37,10 @@ export default function Footer({ onJoin }) {
 
         <div className="footer-links">
           <h4>Legal</h4>
-          <a href="https://auradating.co.in/privacy" target="_blank" rel="noreferrer">Privacy Policy</a>
-          <a href="https://auradating.co.in/terms" target="_blank" rel="noreferrer">Terms &amp; Conditions</a>
-          <a href="https://auradating.co.in/refund-policy" target="_blank" rel="noreferrer">Refund Policy</a>
-          <a href="https://auradating.co.in/child-policy" target="_blank" rel="noreferrer">Child Policy</a>
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/terms">Terms &amp; Conditions</Link>
+          <Link to="/refund-policy">Refund Policy</Link>
+          <Link to="/child-policy">Child Policy</Link>
         </div>
 
         <div className="footer-links">
