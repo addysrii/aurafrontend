@@ -49,11 +49,9 @@ export default function OurWorldSection({ onJoin }) {
       <div className="page-content">
         <h1 className="world-title"><em>Our</em> World</h1>
 
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="font-sans-light text-lg sm:text-xl text-[#5A5450] leading-relaxed">
-            You don't have to leave everything to chance. Aura combines the familiarity of modern dating with the ancient wisdom of astrology to give you another perspective when meeting someone new.
-          </p>
-        </div>
+        <p className="world-intro">
+          You don't have to leave everything to chance. Aura combines the familiarity of modern dating with the ancient wisdom of astrology to give you another perspective when meeting someone new.
+        </p>
 
         <div className="world-grid">
           {TILES.map((tile, i) => (
