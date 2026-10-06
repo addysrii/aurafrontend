@@ -86,13 +86,13 @@ export default function CompatibilitySection({ onJoin }) {
         {/* Botanical floral embellishments */}
         <div className="flowers-box">
           <img
-            id="home-s2-right-1"
+            id="home-compat-flower-1"
             className="about-flowers left"
             alt=""
             src={SF + '5fd0e10912264b5dfdd7b436/1607524618087/davis-row-lily-flower.png'}
           />
           <img
-            id="home-s2-right-2"
+            id="home-compat-flower-2"
             className="about-flowers right"
             alt=""
             src={SF + '5f904a70258d867e67afd6c3/1603291760750/davis-row-home-flower.png'}
