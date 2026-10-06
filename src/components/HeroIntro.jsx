@@ -41,7 +41,7 @@ export default function HeroIntro({ onJoin }) {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
         />
       </div>
 

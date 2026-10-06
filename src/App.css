@@ -528,6 +528,8 @@ h4 {
   height: 100%;
   object-fit: cover;
   display: block;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 #home-intro .page-content {
