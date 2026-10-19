@@ -1,71 +1,89 @@
-import React, { useState } from 'react';
-import Navbar from '../components/Navbar';
-import HeroIntro from '../components/HeroIntro';
-import PromiseSection from '../components/PromiseSection';
-import CompatibilitySection from '../components/CompatibilitySection';
-import ProcessSplitSection from '../components/ProcessSplitSection';
-import OurWorldSection from '../components/OurWorldSection';
-import PressMarquee from '../components/PressMarquee';
-import BlogSection from '../components/BlogSection';
-import ContactSection from '../components/ContactSection';
-import Footer from '../components/Footer';
-import SideNavTracker from '../components/SideNavTracker';
-import ContactModal from '../components/ContactModal';
+import React, { useState, useEffect } from 'react';
+import DelmontNavbar from '../components/delmont/DelmontNavbar';
+import DelmontHero from '../components/delmont/DelmontHero';
+import DelmontAbout from '../components/delmont/DelmontAbout';
+import DelmontCompatibility from '../components/delmont/DelmontCompatibility';
+import DelmontEditorialGuidance from '../components/delmont/DelmontEditorialGuidance';
+import DelmontHowItWorks from '../components/delmont/DelmontHowItWorks';
+import DelmontRealConnections from '../components/delmont/DelmontRealConnections';
+import DelmontNewEra from '../components/delmont/DelmontNewEra';
+import DelmontWaitlist from '../components/delmont/DelmontWaitlist';
+import DelmontCommunityJoin from '../components/delmont/DelmontCommunityJoin';
+import DelmontFooter from '../components/delmont/DelmontFooter';
+
+import '../styles/delmont-aura.css';
 
 export default function HomePage() {
-  const [waitlistOpen, setWaitlistOpen] = useState(false);
-  const [selectedTopic, setSelectedTopic] = useState('');
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('aura_theme') || 'dark';
+    }
+    return 'dark';
+  });
 
-  const handleOpenWaitlist = (topic = '') => {
-    setSelectedTopic(topic);
-    setWaitlistOpen(true);
+  useEffect(() => {
+    localStorage.setItem('aura_theme', theme);
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.body.setAttribute('data-theme', theme);
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
+  const scrollToWaitlist = () => {
+    const el = document.getElementById('waitlist');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        const input = document.getElementById('fullName');
+        if (input) input.focus();
+      }, 500);
+    }
   };
 
   return (
-    <div className="davis-wrapper">
-      {/* 1. Header with Aura Cosmic logo & navigation links */}
-      <Navbar onJoin={() => handleOpenWaitlist('Direct Join')} />
-
-      {/* 2. Fixed side section tracker dots */}
-      <SideNavTracker />
+    <div className="delmont-aura-shell" data-theme={theme}>
+      {/* 1. Header with exact nav links from auradating.co.in & Theme Toggle */}
+      <DelmontNavbar 
+        onJoinClick={scrollToWaitlist} 
+        theme={theme}
+        toggleTheme={toggleTheme}
+      />
 
       <main>
-        {/* Section 1: Intro with Arched Video Frame, Botanicals & Headline */}
-        <HeroIntro onJoin={() => handleOpenWaitlist('Hero CTA')} />
+        {/* 2. Hero: "Find Love Written in the Stars." */}
+        <DelmontHero onApplyClick={scrollToWaitlist} />
 
-        {/* Section 2: Deeper connection promise with editorial layout & flowers */}
-        <PromiseSection />
+        {/* 3. About: "Why Aura — Dating, but with a deeper connection." */}
+        <DelmontAbout onJoinClick={scrollToWaitlist} />
 
-        {/* Section 3: 7 Pillars of Astrological Compatibility */}
-        <CompatibilitySection onJoin={() => handleOpenWaitlist('Astrological Compatibility')} />
+        {/* 4. Astrological Compatibility: "Your birth chart. Your compatibility. Your Aura." (7 Pillars) */}
+        <DelmontCompatibility onJoinClick={scrollToWaitlist} />
 
-        {/* Section 4: 50/50 Process split with real couple photos & terracotta cards */}
-        <ProcessSplitSection
-          onSelectProcess={(topic) => handleOpenWaitlist(topic)}
-        />
+        {/* 5. Editorial: "More than a match." & "Let astrology guide your dating journey." */}
+        <DelmontEditorialGuidance onJoinClick={scrollToWaitlist} />
 
-        {/* Section 5: Our World 8-tile photography & synastry gallery */}
-        <OurWorldSection onJoin={() => handleOpenWaitlist('Compatibility')} />
+        {/* 6. How Aura Works: "Four steps to something real." */}
+        <DelmontHowItWorks onStepClick={scrollToWaitlist} />
 
-        {/* Section 6: Infinite sliding zodiac marquee */}
-        <PressMarquee />
+        {/* 7. Real Connections: "Meet people who match your energy." & "Dating with intention." */}
+        <DelmontRealConnections onJoinClick={scrollToWaitlist} />
 
-        {/* Section 7: How It Works 4-step coral section with real couple cards */}
-        <BlogSection onJoin={() => handleOpenWaitlist('How It Works')} />
+        {/* 8. A New Era of Dating: "Dating meets astrology." */}
+        <DelmontNewEra />
 
-        {/* Section 8: Coming Soon waitlist & Collaboration invitation */}
-        <ContactSection onJoin={() => handleOpenWaitlist('Contact Section')} />
+        {/* 9. Waitlist: "Aura is coming soon." */}
+        <DelmontWaitlist />
+
+        {/* 10. Community: "Let's build something together." */}
+        <DelmontCommunityJoin />
       </main>
 
-      {/* Section 9: Celebration tower visual & full editorial footer */}
-      <Footer onJoin={() => handleOpenWaitlist('Footer Waitlist')} />
-
-      {/* Interactive Waitlist Modal */}
-      <ContactModal
-        isOpen={waitlistOpen}
-        onClose={() => setWaitlistOpen(false)}
-        defaultTopic={selectedTopic}
-      />
+      {/* 11. Minimalist Luxury Footer */}
+      <DelmontFooter theme={theme} />
     </div>
   );
 }

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { BOTANICALS } from '../constants/botanicals';
 
 const MAIL_URL = "https://mail.google.com/mail/?view=cm&fs=1&to=hello%40auradating.co.in&su=Let's%20Build%20Something%20Together%20with%20Aura";
 
@@ -40,27 +39,6 @@ export default function ContactSection() {
       <div id="join" style={{ position: 'absolute', top: -100 }} />
 
       <div className="page-content">
-        {/* Botanical floral embellishments framing waitlist form */}
-        <div className="flowers-box">
-          <img
-            id="home-contact-flower-1"
-            className="about-flowers left"
-            alt=""
-            src={BOTANICALS.tulipStem}
-          />
-          <img
-            id="home-contact-flower-2"
-            className="about-flowers right"
-            alt=""
-            src={BOTANICALS.lilyFlower}
-          />
-          <img
-            id="home-contact-flower-3"
-            className="about-flowers left"
-            alt=""
-            src={BOTANICALS.promisePetals}
-          />
-        </div>
 
         <div className="contact-copy">
           {/* Couple arch imagery */}
@@ -77,7 +55,7 @@ export default function ContactSection() {
             Aura is <em>coming soon.</em>
           </h2>
           <p className="contact-sub-intro">
-            Be among the first to experience a new way to connect. Unbound by endless swiping, we're bringing astrology and intentional connection together.
+            Be among the first to experience a new way to connect.
           </p>
 
           {/* Interactive Waitlist Form matching auradating.co.in */}
@@ -87,7 +65,7 @@ export default function ContactSection() {
                 <div className="success-icon">✨</div>
                 <h3>Request submitted successfully.</h3>
                 <p>
-                  Thank you — our team has your details and will be in touch with early access!
+                  Thank you — our team has your details and will be in touch.
                 </p>
                 <button
                   type="button"
@@ -151,14 +129,30 @@ export default function ContactSection() {
                   </div>
 
                   <div className="form-group full-width">
-                    <label>Interested in</label>
-                    <select
-                      value={formData.interest}
-                      onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
-                    >
-                      <option value="Dating">Dating</option>
-                      <option value="Early Access">Early Access</option>
-                    </select>
+                    <label style={{ display: 'block', marginBottom: 8 }}>Interested in *</label>
+                    <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                      {['Dating', 'Collaboration', 'Early access'].map((opt) => (
+                        <button
+                          key={opt}
+                          type="button"
+                          onClick={() => setFormData({ ...formData, interest: opt })}
+                          style={{
+                            padding: '10px 20px',
+                            borderRadius: '9999px',
+                            border: formData.interest === opt ? '1.5px solid var(--aura-gold)' : '1px solid var(--aura-card-border)',
+                            background: formData.interest === opt ? 'var(--aura-gold)' : '#FFFFFF',
+                            color: formData.interest === opt ? '#120B24' : 'var(--aura-text-muted)',
+                            fontWeight: formData.interest === opt ? 700 : 500,
+                            fontSize: 14,
+                            cursor: 'pointer',
+                            transition: 'all 0.2s ease',
+                            boxShadow: formData.interest === opt ? '0 4px 14px rgba(200, 157, 94, 0.35)' : 'none',
+                          }}
+                        >
+                          {opt}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
@@ -178,27 +172,22 @@ export default function ContactSection() {
           </div>
 
           {/* Join the Aura Community / Collaboration Block */}
-          <div className="community-collaborate-block">
+          <div className="community-collaborate-block" style={{ marginTop: 40, textAlign: 'center' }}>
             <span className="contact-eyebrow">Join the Aura Community</span>
-            <h3 className="collab-heading">
-              Let's build <em>something together.</em>
+            <h3 className="collab-heading" style={{ fontSize: 'clamp(24px, 3.5vw, 36px)', marginBottom: 12 }}>
+              Want to build the <em>future of dating with us?</em>
             </h3>
-            <p className="collab-body">
-              Aura is being built with people, not just for people. Whether you're interested in collaborating, partnering with us, working with our team, creating something meaningful together, or simply have an idea that could make Aura better — we'd love to hear from you.
-            </p>
-            <p className="collab-subtext">
-              Have an idea? Want to collaborate? Let's talk.
+            <p className="collab-body" style={{ maxWidth: 540, margin: '0 auto 24px', fontSize: 15, lineHeight: 1.6 }}>
+              We’re looking for creators, astrologers, designers, developers, and people who believe dating can be more intentional.
             </p>
             <a
-              href={MAIL_URL}
-              target="_blank"
-              rel="noreferrer"
+              href="mailto:hello@auradating.co.in?subject=Let's%20Build%20Something%20Together%20with%20Aura"
               className="btn-outline"
             >
               Join Us — Let's Build Together →
             </a>
-            <p className="collab-mail-direct">
-              Or write to us at{' '}
+            <p className="collab-mail-direct" style={{ marginTop: 14 }}>
+              Or reach out directly at{' '}
               <a href="mailto:hello@auradating.co.in">
                 hello@auradating.co.in
               </a>

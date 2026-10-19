@@ -1,7 +1,6 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
-import { useFlowerReveal } from './hooks/useFlowerReveal';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import PrivacyPage from './pages/PrivacyPage';
@@ -14,8 +13,6 @@ import './App.css';
 export default function App() {
   // Lenis smooth scroll synchronized with GSAP ScrollTrigger
   useSmoothScroll();
-  // Botanical flower reveal intersection observer
-  useFlowerReveal();
 
   return (
     <Routes>

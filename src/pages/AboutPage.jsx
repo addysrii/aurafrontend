@@ -96,7 +96,7 @@ export default function AboutPage() {
             <li><strong>03 — Find your connection.</strong> Explore profiles and discover people who may align with your energy and relationship preferences.</li>
             <li><strong>04 — Start something real.</strong> Connect, chat, and see where the chemistry takes you.</li>
           </ul>
-          <p style={{ marginTop: 24, fontStyle: 'italic', color: 'var(--color-terracotta)' }}>
+          <p style={{ marginTop: 24, fontStyle: 'italic', color: 'var(--delmont-gold)' }}>
             Your story starts with a match. Where it goes is up to you.
           </p>
         </div>
