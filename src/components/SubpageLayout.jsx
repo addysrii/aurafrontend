@@ -56,9 +56,9 @@ export default function SubpageLayout({
   return (
     <div className="delmont-aura-shell delmont-subpage-shell" data-theme={theme}>
       {/* 1. Header with dynamic logo, nav menu, theme toggle & back link */}
-      <header className="delmont-header is-scrolled">
-        <div className="delmont-nav-inner">
-          <Link to="/" className="delmont-brand" aria-label="Aura Dating Home">
+      <header className="delmont-header">
+        <div className="delmont-header-container">
+          <Link to="/" className="delmont-brand-link" aria-label="Aura Dating Home">
             <img 
               src={theme === 'dark' ? '/aura/aura-logo-white.png' : '/aura/aura-logo-transparent.webp'} 
               alt="Aura Dating Logo" 
@@ -71,22 +71,21 @@ export default function SubpageLayout({
             <Link to="/about" className="delmont-nav-link">About</Link>
             <Link to="/#compatibility" className="delmont-nav-link">Compatibility</Link>
             <Link to="/#how-it-works" className="delmont-nav-link">How it Works</Link>
-            <Link to="/#waitlist" className="delmont-nav-link">Join Waitlist</Link>
           </nav>
 
-          <div className="delmont-header-actions" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div className="delmont-header-actions">
             <button
               type="button"
-              className="delmont-theme-btn"
+              className="delmont-theme-toggle"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             >
-              {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+              {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
             </button>
 
-            <Link to="/" className="delmont-btn delmont-btn-outline" style={{ padding: '8px 18px', fontSize: '0.85rem' }}>
-              <ArrowLeft size={15} /> Back to Home
+            <Link to="/" className="delmont-btn delmont-btn-outline" style={{ padding: '10px 20px', fontSize: '0.8rem' }}>
+              <ArrowLeft size={14} /> Back to Home
             </Link>
           </div>
         </div>
