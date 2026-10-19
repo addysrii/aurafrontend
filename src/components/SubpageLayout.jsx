@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Sun, Moon, ArrowLeft, ArrowUpRight, ChevronRight } from 'lucide-react';
+import { Sun, Moon, ArrowLeft, ChevronRight } from 'lucide-react';
+import DelmontFooter from './delmont/DelmontFooter';
 import '../styles/delmont-aura.css';
 
 export default function SubpageLayout({
@@ -156,62 +157,7 @@ export default function SubpageLayout({
       </div>
 
       {/* 4. Luxury Delmont Footer */}
-      <footer className="delmont-footer">
-        <div className="delmont-container">
-          <div className="delmont-footer-top">
-            <div className="delmont-footer-brand-col">
-              <div className="delmont-brand">
-                <img 
-                  src={theme === 'dark' ? '/aura/aura-logo-white.png' : '/aura/aura-logo-transparent.webp'} 
-                  alt="Aura Dating" 
-                  className="delmont-brand-logo" 
-                />
-              </div>
-              <p className="delmont-footer-tagline">
-                India's first AI-astrology powered dating experience. Explore compatibility that goes beyond the surface.
-              </p>
-            </div>
-
-            <div className="delmont-footer-links-grid">
-              <div className="delmont-footer-col">
-                <span className="delmont-footer-heading">Platform</span>
-                <ul>
-                  <li><Link to="/#about">About Aura</Link></li>
-                  <li><Link to="/#how-it-works">How It Works</Link></li>
-                  <li><Link to="/#compatibility">7 Dimensions</Link></li>
-                  <li><Link to="/#waitlist">Join Waitlist</Link></li>
-                </ul>
-              </div>
-
-              <div className="delmont-footer-col">
-                <span className="delmont-footer-heading">Company</span>
-                <ul>
-                  <li><Link to="/about">Our Story</Link></li>
-                  <li><a href="mailto:hello@auradating.co.in">hello@auradating.co.in</a></li>
-                  <li><a href="https://instagram.com/auradating.co.in" target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight size={12} /></a></li>
-                </ul>
-              </div>
-
-              <div className="delmont-footer-col">
-                <span className="delmont-footer-heading">Legal</span>
-                <ul>
-                  <li><Link to="/privacy">Privacy Policy</Link></li>
-                  <li><Link to="/terms">Terms of Service</Link></li>
-                  <li><Link to="/refund-policy">Refund Policy</Link></li>
-                  <li><Link to="/child-policy">Child Policy</Link></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div className="delmont-footer-bottom">
-            <p>© {new Date().getFullYear()} Aura Dating (auradating.co.in). All rights reserved.</p>
-            <p className="delmont-footer-disclaimer">
-              Where compatibility meets the cosmos.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <DelmontFooter theme={theme} />
     </div>
   );
 }
