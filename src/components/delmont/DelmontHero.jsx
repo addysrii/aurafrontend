@@ -4,7 +4,6 @@ import gsap from 'gsap';
 
 export default function DelmontHero({ onApplyClick }) {
   const heroRef = useRef(null);
-  const eyebrowRef = useRef(null);
   const headlineRef = useRef(null);
   const leadRef = useRef(null);
   const ctaRef = useRef(null);
@@ -21,14 +20,7 @@ export default function DelmontHero({ onApplyClick }) {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-      // 1. Eyebrow badge
-      tl.from(eyebrowRef.current, {
-        y: -15,
-        opacity: 0,
-        duration: 0.7,
-      });
-
-      // 2. Editorial headline line reveal
+      // 1. Editorial headline line reveal
       tl.from(
         headlineRef.current ? headlineRef.current.querySelectorAll('.hero-headline-line') : [],
         {
@@ -36,11 +28,10 @@ export default function DelmontHero({ onApplyClick }) {
           opacity: 0,
           duration: 0.9,
           stagger: 0.12,
-        },
-        '-=0.4'
+        }
       );
 
-      // 3. Narrative lead & CTA
+      // 2. Narrative lead & CTA
       tl.from(
         [leadRef.current, ctaRef.current],
         {
@@ -114,11 +105,6 @@ export default function DelmontHero({ onApplyClick }) {
         <div className="delmont-detail-hero-grid">
           {/* LEFT: EDITORIAL TYPOGRAPHY & MANIFESTO */}
           <div className="delmont-detail-hero-copy">
-            <div className="delmont-hero-pill" ref={eyebrowRef} style={{ marginBottom: '22px' }}>
-              <span className="delmont-hero-pill-dot" />
-              <span>Your Cosmic Dating Companion</span>
-            </div>
-
             <h1 className="delmont-detail-hero-title" ref={headlineRef}>
               <span className="hero-headline-line">Attraction starts</span>
               <span className="hero-headline-line">
