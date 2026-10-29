@@ -16,6 +16,11 @@ import '../styles/delmont-aura.css';
 export default function HomePage() {
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlTheme = urlParams.get('theme');
+      if (urlTheme === 'light' || urlTheme === 'dark') {
+        return urlTheme;
+      }
       return localStorage.getItem('aura_theme') || 'dark';
     }
     return 'dark';

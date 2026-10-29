@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { InstagramIcon, TwitterIcon, FacebookIcon } from '../SocialIcons';
+import { InstagramIcon } from '../SocialIcons';
 
 export default function DelmontFooter({ theme }) {
   const currentYear = new Date().getFullYear();
@@ -61,7 +61,7 @@ export default function DelmontFooter({ theme }) {
 
         {/* Bottom Bar */}
         <div className="delmont-footer-bottom">
-          <p>© {currentYear} Aura Dating. All rights reserved. Where compatibility meets the cosmos.</p>
+          <p>© {currentYear} Aura Dating — Your cosmic dating companion. All rights reserved.</p>
           <p>Dating with intention & astrological synastry.</p>
         </div>
       </div>

@@ -1,8 +1,34 @@
-import React, { useRef, useState } from 'react';
-import { Heart, Pause, Play } from 'lucide-react';
+import React, { useRef, useEffect, useState } from 'react';
+import { Pause, Play, ArrowUpRight } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const INTENTION_PILLARS = [
+  {
+    number: '01',
+    label: 'Daily arrivals',
+    text: 'A curated set of profiles selected for you each morning — not an infinite scroll designed to keep you addicted.',
+  },
+  {
+    number: '02',
+    label: 'Prompt reactions',
+    text: 'Skip the generic opener. React to a specific thought, habit, or detail. Your first message already means something.',
+  },
+  {
+    number: '03',
+    label: 'Energy alignment',
+    text: 'Vedic synastry, personality depth, and lived values — three lenses that reveal whether your energies actually harmonise.',
+  },
+];
 
 export default function DelmontRealConnections({ onJoinClick }) {
   const videoRef = useRef(null);
+  const sectionRef = useRef(null);
+  const headlineRef = useRef(null);
+  const leftColRef = useRef(null);
+  const pillarsRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(true);
 
   const togglePlay = () => {
@@ -15,98 +41,160 @@ export default function DelmontRealConnections({ onJoinClick }) {
       setIsPlaying(true);
     }
   };
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      // Headline reveal on scroll
+      gsap.from(headlineRef.current, {
+        y: 50,
+        opacity: 0,
+        duration: 1.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: headlineRef.current,
+          start: 'top 80%',
+          once: true,
+        },
+      });
+
+      // Left column slide in
+      if (leftColRef.current) {
+        gsap.from(leftColRef.current, {
+          x: -40,
+          opacity: 0,
+          duration: 1.0,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: leftColRef.current,
+            start: 'top 78%',
+            once: true,
+          },
+        });
+      }
+
+      // Pillar items stagger
+      if (pillarsRef.current) {
+        gsap.from(pillarsRef.current.querySelectorAll('.rc-pillar-item'), {
+          y: 30,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.15,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: pillarsRef.current,
+            start: 'top 80%',
+            once: true,
+          },
+        });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="delmont-section" id="connections" style={{ background: 'var(--delmont-bg-elevated)' }}>
-      <div className="delmont-split">
-        {/* Left Column: Real Connections Copy */}
-        <div className="delmont-split-info">
-          <div className="delmont-hero-pill" style={{ marginBottom: '16px' }}>
-            <span className="delmont-hero-pill-dot" />
-            <span>Real Connections</span>
+    <section className="delmont-rc-section" id="connections" ref={sectionRef}>
+      {/* Section editorial header */}
+      <div className="delmont-rc-header" ref={headlineRef}>
+        <div className="delmont-hero-pill" style={{ marginBottom: '20px' }}>
+          <span className="delmont-hero-pill-dot" />
+          <span>Dating With Intention</span>
+        </div>
+        <h2 className="delmont-rc-title">
+          Meet people who{' '}
+          <em>match your energy.</em>
+        </h2>
+        <p className="delmont-rc-subtitle">
+          Collecting matches is easy. Aura is built around something harder — 
+          finding someone who genuinely resonates with your pace, your depth, and your story.
+        </p>
+      </div>
+
+      {/* Main editorial grid */}
+      <div className="delmont-rc-grid">
+        {/* LEFT: Editorial video with overlay information */}
+        <div className="delmont-rc-video-panel" ref={leftColRef}>
+          <div className="delmont-rc-video-frame">
+            <video
+              ref={videoRef}
+              src="/aura/hero-video-park.mp4"
+              poster="/aura/hero-poster.webp"
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="delmont-rc-video"
+              aria-label="Two people sharing a quiet, meaningful moment in a sunlit park"
+            />
+            {/* Cinematic overlay gradient */}
+            <div className="delmont-rc-video-overlay" />
+
+            {/* Floating caption bottom-left */}
+            <div className="delmont-rc-video-caption-wrap">
+              <p className="delmont-rc-video-caption">
+                "Your next connection might be closer to the stars than you think."
+              </p>
+              <div className="delmont-rc-video-meta">
+                <span className="delmont-hero-pill-dot" style={{ background: '#22c55e' }} />
+                <span>Connection in Motion</span>
+              </div>
+            </div>
+
+            {/* Play/Pause control */}
+            <button
+              type="button"
+              className="delmont-rc-play-btn"
+              onClick={togglePlay}
+              aria-label={isPlaying ? 'Pause video' : 'Play video'}
+            >
+              {isPlaying ? <Pause size={15} /> : <Play size={15} style={{ marginLeft: '2px' }} />}
+            </button>
           </div>
 
-          <h2 className="delmont-title">
-            Meet people who <em>match your energy</em>.
-          </h2>
-
-          <div className="delmont-text">
+          {/* Editorial pullquote below video */}
+          <blockquote className="delmont-rc-pullquote">
+            <span className="delmont-rc-pullquote-mark">"</span>
             <p>
               Your Aura is unique. Your personality is unique. And the way you connect with someone is unique.
             </p>
-            <p>
-              Aura helps you discover people based not only on who they are, but also on how your energies may align.
-            </p>
-            <div style={{
-              borderLeft: '2px solid var(--delmont-gold)',
-              paddingLeft: '20px',
-              margin: '28px 0',
-              fontStyle: 'italic',
-              color: 'var(--delmont-cream)',
-              fontSize: '1.15rem'
-            }}>
-              Your next connection might be closer to the stars than you think.
-            </div>
-          </div>
-
-          {/* Dating with intention sub-block */}
-          <div style={{ 
-            marginTop: '36px', 
-            paddingTop: '32px', 
-            borderTop: '1px solid var(--delmont-border-subtle)' 
-          }}>
-            <h3 style={{ 
-              fontFamily: 'var(--delmont-font-serif)', 
-              fontSize: '1.8rem', 
-              color: 'var(--delmont-cream)', 
-              marginBottom: '16px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px'
-            }}>
-              <Heart size={22} color="var(--delmont-gold)" /> Dating with intention.
-            </h3>
-            <p className="delmont-text">
-              We believe dating shouldn't be about collecting matches. It should be about finding the right people to connect with.
-            </p>
-            <p className="delmont-text">
-              Aura is built around the idea that compatibility can be explored from more than one perspective — your interests, your personality, your values, and even the stars.
-            </p>
-            <p style={{ color: 'var(--delmont-cream)', fontWeight: 500 }}>
-              Because finding someone is easy. Finding someone who truly connects with you is what matters.
-            </p>
-          </div>
+          </blockquote>
         </div>
 
-        {/* Right Column: High-definition Cinematic Romance Video */}
-        <div className="delmont-video-card">
-          <video 
-            ref={videoRef}
-            src="/aura/hero-video-park.mp4" 
-            poster="/aura/hero-poster.webp"
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="delmont-video-element"
-            aria-label="Aura couple romantic connection in a sunlit park"
-          />
-          <div className="delmont-video-badge">
-            <span className="delmont-hero-pill-dot" style={{ background: '#22c55e' }} />
-            <span>Connection in Motion</span>
+        {/* RIGHT: Three Intention Pillars */}
+        <div className="delmont-rc-copy-col">
+          <div className="delmont-rc-pillars" ref={pillarsRef}>
+            {INTENTION_PILLARS.map((pillar) => (
+              <div className="rc-pillar-item" key={pillar.number}>
+                <div className="rc-pillar-number">{pillar.number}</div>
+                <div className="rc-pillar-body">
+                  <div className="rc-pillar-label">{pillar.label}</div>
+                  <p className="rc-pillar-text">{pillar.text}</p>
+                </div>
+              </div>
+            ))}
           </div>
 
-          <button 
-            type="button" 
-            className="delmont-video-control-btn"
-            onClick={togglePlay}
-            aria-label={isPlaying ? 'Pause video' : 'Play video'}
-            title={isPlaying ? 'Pause' : 'Play'}
-          >
-            {isPlaying ? <Pause size={16} /> : <Play size={16} style={{ marginLeft: '2px' }} />}
-          </button>
-
-          <div className="delmont-video-caption">
-            <span>“Finding someone who truly connects with you is what matters.”</span>
+          {/* Gold accent rule + CTA */}
+          <div className="delmont-rc-cta-wrap">
+            <div className="delmont-rc-gold-rule" />
+            <p className="delmont-rc-manifesto">
+              Because finding someone is easy.{' '}
+              <strong>Finding someone who truly connects with you is what matters.</strong>
+            </p>
+            {onJoinClick && (
+              <button
+                type="button"
+                className="delmont-btn delmont-btn-ghost-gold"
+                onClick={onJoinClick}
+                style={{ marginTop: '24px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+              >
+                <span>Join Aura</span>
+                <ArrowUpRight size={16} />
+              </button>
+            )}
           </div>
         </div>
       </div>

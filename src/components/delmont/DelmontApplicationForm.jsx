@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Sparkles, Send } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 export default function DelmontApplicationForm() {
   const [formData, setFormData] = useState({

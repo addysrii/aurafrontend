@@ -1,55 +1,77 @@
 import React from 'react';
+import { Sparkles, Check } from 'lucide-react';
 
 export default function DelmontEditorialGuidance({ onJoinClick }) {
   return (
-    <section className="delmont-section" style={{ background: 'var(--delmont-bg)' }}>
+    <section className="delmont-section" style={{ background: 'var(--delmont-bg)', padding: '100px 0' }}>
       <div className="delmont-container">
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '40px',
-          maxWidth: '1180px',
-          margin: '0 auto'
-        }}>
-          {/* Card 1: More than a match */}
-          <div className="delmont-apply-box" style={{ padding: '48px 40px', margin: 0 }}>
-            <h2 className="delmont-title" style={{ fontSize: '2.2rem', marginBottom: '18px' }}>
+        <div className="delmont-editorial-split-wrap">
+          {/* Left Feature Card: Editorial Philosophy */}
+          <div className="delmont-editorial-card is-primary">
+            <div className="delmont-hero-pill" style={{ marginBottom: '16px' }}>
+              <span className="delmont-hero-pill-dot" />
+              <span>Dating with Intention</span>
+            </div>
+
+            <h2 className="delmont-title" style={{ fontSize: 'clamp(2rem, 3.8vw, 2.8rem)', marginBottom: '18px' }}>
               More than a <em>match</em>.
             </h2>
-            <p className="delmont-text">
-              A match is easy. A meaningful connection is different.
-            </p>
-            <p className="delmont-text">
-              Aura is designed for people who want to go beyond surface-level dating and discover whether there could be something deeper between two people.
-            </p>
-            <div style={{
-              marginTop: '32px',
-              paddingTop: '20px',
-              borderTop: '1px solid var(--delmont-border-subtle)',
-              fontFamily: 'var(--delmont-font-serif)',
-              fontSize: '1.25rem',
-              color: 'var(--delmont-gold)',
-              fontStyle: 'italic'
-            }}>
-              Less guessing. More understanding.
+
+            <div className="delmont-text" style={{ fontSize: '1.05rem', lineHeight: 1.7 }}>
+              <p>
+                A match is easy to generate. A meaningful connection is entirely different.
+              </p>
+              <p>
+                Aura is designed for people who want to step away from superficial, rapid-fire swiping and discover whether there is genuine resonance between two lives.
+              </p>
+            </div>
+
+            <div className="delmont-editorial-pullquote">
+              “Less guessing. More understanding.”
+            </div>
+
+            <div style={{ display: 'flex', gap: '16px', marginTop: '24px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: 'var(--delmont-cream-muted)' }}>
+                <Check size={15} style={{ color: 'var(--delmont-gold)' }} />
+                <span>No swipe burnout</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: 'var(--delmont-cream-muted)' }}>
+                <Check size={15} style={{ color: 'var(--delmont-gold)' }} />
+                <span>Shared values & pace</span>
+              </div>
             </div>
           </div>
 
-          {/* Card 2: Guided by the Stars */}
-          <div className="delmont-apply-box" style={{ padding: '48px 40px', margin: 0 }}>
+          {/* Right Feature Card: Guided by the Stars */}
+          <div className="delmont-editorial-card is-secondary">
             <div className="delmont-hero-pill" style={{ marginBottom: '16px' }}>
               <span className="delmont-hero-pill-dot" />
-              <span>Guided by the Stars</span>
+              <span>Cosmic Wisdom</span>
             </div>
-            <h2 className="delmont-title" style={{ fontSize: '2.2rem', marginBottom: '18px' }}>
+
+            <h2 className="delmont-title" style={{ fontSize: 'clamp(2rem, 3.8vw, 2.8rem)', marginBottom: '18px' }}>
               Let astrology guide your <em>dating journey</em>.
             </h2>
-            <p className="delmont-text">
-              You don't have to leave everything to chance. Aura combines the familiarity of modern dating with the ancient wisdom of astrology to give you another perspective when meeting someone new.
-            </p>
-            <p className="delmont-text">
-              Whether you're looking for a serious relationship, meaningful companionship, or simply want to explore your compatibility with someone special, Aura gives you a new way to look at dating.
-            </p>
+
+            <div className="delmont-text" style={{ fontSize: '1.05rem', lineHeight: 1.7 }}>
+              <p>
+                You don't have to leave chemistry entirely to chance. Aura combines the warmth of modern connection with the quiet wisdom of Vedic astrology.
+              </p>
+              <p>
+                Whether you're looking for a serious long-term partner or someone to share memorable Sunday mornings with, Aura gives you an honest lens into compatibility.
+              </p>
+            </div>
+
+            <div style={{ marginTop: '28px' }}>
+              <button
+                type="button"
+                className="delmont-btn delmont-btn-primary"
+                onClick={onJoinClick}
+              >
+                <span>See Who You Connect With</span>
+                <Sparkles size={16} />
+              </button>
+            </div>
           </div>
         </div>
       </div>

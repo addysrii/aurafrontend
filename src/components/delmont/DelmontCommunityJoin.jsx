@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowRight, Mail } from 'lucide-react';
 
 const MAIL_URL = "https://mail.google.com/mail/?view=cm&fs=1&to=hello%40auradating.co.in&su=Let's%20Build%20Something%20Together%20with%20Aura";
 

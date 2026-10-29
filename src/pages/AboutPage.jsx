@@ -15,7 +15,7 @@ export default function AboutPage() {
     <SubpageLayout
       title="Where astrology meets attraction."
       eyebrow="About · Aura Dating"
-      subtitle="Aura is a new way to date — one that looks past the surface and explores how two people may actually align."
+      subtitle="Aura Dating is your cosmic dating companion — a new way to date that looks past the surface and explores how two people may actually align."
       badges={['Made in India', 'Astrology + AI', 'Currently in beta']}
       toc={TOC}
     >
