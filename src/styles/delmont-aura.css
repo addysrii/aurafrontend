@@ -90,7 +90,7 @@ body[data-theme="light"],
   color: var(--delmont-cream);
   font-family: var(--delmont-font-sans);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   line-height: 1.6;
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -1365,6 +1365,8 @@ body[data-theme="light"],
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow: visible !important;
+  overflow-x: clip !important;
 }
 
 .delmont-subpage-hero {
@@ -1458,18 +1460,26 @@ body[data-theme="light"],
 }
 
 .delmont-subpage-sidebar {
+  position: -webkit-sticky;
   position: sticky;
   top: 100px;
+  align-self: start;
+  height: fit-content;
+  z-index: 20;
 }
 
 .delmont-subpage-toc-card {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 100px;
   background: var(--delmont-bg-card);
   border: 1px solid var(--delmont-border-subtle);
   border-radius: 16px;
   padding: 24px;
-  max-height: calc(100vh - 140px);
+  max-height: calc(100vh - 120px);
   overflow-y: auto;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  scrollbar-width: thin;
 }
 
 .delmont-subpage-toc-heading {
@@ -1705,7 +1715,7 @@ body[data-theme="light"],
   color: var(--delmont-gold);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .delmont-subpage-grid {
     grid-template-columns: 1fr;
     gap: 40px;
