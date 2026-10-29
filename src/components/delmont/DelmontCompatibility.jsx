@@ -5,44 +5,44 @@ const COMPATIBILITY_ASPECTS = [
   {
     id: 'love',
     icon: <Heart size={20} />,
-    title: 'Affection & Warmth',
-    desc: 'How you express tenderness, make someone feel special, and show care in the everyday quiet moments.',
+    title: 'Love & Relationship Compatibility',
+    desc: 'How you express affection, mutual warmth, and shared romance.',
   },
   {
     id: 'mind',
     icon: <Brain size={20} />,
-    title: 'Conversation & Curiosity',
-    desc: 'Late-night banter, sharing curious thoughts, and navigating disagreements with patience and humor.',
+    title: 'Personality & Communication',
+    desc: 'How your minds connect: sharing ideas, playful banter, and understanding each other.',
   },
   {
     id: 'spark',
     icon: <Flame size={20} />,
-    title: 'Chemistry & Spark',
-    desc: 'Natural attraction and mutual excitement—that instinctive pull when you are in each other’s presence.',
+    title: 'Chemistry & Attraction',
+    desc: 'Natural attraction, mutual excitement, and reciprocal chemistry.',
   },
   {
     id: 'emotion',
     icon: <Moon size={20} />,
-    title: 'Emotional Safety',
-    desc: 'Feeling completely comfortable letting your guard down, being vulnerable, and being understood without words.',
+    title: 'Emotional Compatibility',
+    desc: 'Feeling safe opening up, sharing vulnerability, and mutual comfort.',
   },
   {
     id: 'energy',
     icon: <Sparkles size={20} />,
-    title: 'Life Rhythm & Energy',
-    desc: 'How your daily habits align: whether you recharge in quiet solitude or thrive on spontaneous weekend adventures.',
+    title: 'Energy & Connection',
+    desc: 'Elemental harmony between signs that sustains vitality and peace.',
   },
   {
     id: 'talk',
     icon: <MessageCircle size={20} />,
-    title: 'Communication Cadence',
-    desc: 'Voice notes that feel effortless, no anxiety over response times, and dialogue that never feels forced.',
+    title: 'Communication Styles',
+    desc: 'Pacing of conversations and dialogue that avoids misunderstandings.',
   },
   {
     id: 'longterm',
     icon: <HeartHandshake size={20} />,
-    title: 'Shared Growth & Values',
-    desc: 'Supporting each other’s dreams, standing together through life’s changes, and building a foundation that lasts.',
+    title: 'Long-Term Relationship Potential',
+    desc: 'Mutual growth, shared values, loyalty, and lasting life goals.',
   },
 ];
 
@@ -109,7 +109,7 @@ export default function DelmontCompatibility({ onJoinClick }) {
         <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 60px' }}>
           <div className="delmont-hero-pill" style={{ marginBottom: '16px' }}>
             <span className="delmont-hero-pill-dot" />
-            <span>Astrology With Substance</span>
+            <span>Astrological Compatibility</span>
           </div>
 
           <h2 className="delmont-title">
@@ -117,7 +117,7 @@ export default function DelmontCompatibility({ onJoinClick }) {
           </h2>
 
           <p className="delmont-text" style={{ fontSize: '1.1rem', maxWidth: '640px', margin: '0 auto' }}>
-            Aura moves past generic horoscope clichés. We look at the parts of your chart that actually matter in real life — how you express warmth, how you handle silence, what makes you laugh, and how you feel safe around someone new.
+            Your birth details can reveal more than just your zodiac sign. Aura uses astrological insights to help you explore aspects of compatibility such as:
           </p>
         </div>
 

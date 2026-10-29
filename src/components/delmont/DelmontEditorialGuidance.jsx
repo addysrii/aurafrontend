@@ -19,10 +19,10 @@ export default function DelmontEditorialGuidance({ onJoinClick }) {
 
             <div className="delmont-text" style={{ fontSize: '1.05rem', lineHeight: 1.7 }}>
               <p>
-                A match is easy to generate. A meaningful connection is entirely different.
+                A match is easy. A meaningful connection is different.
               </p>
               <p>
-                Aura is designed for people who want to step away from superficial, rapid-fire swiping and discover whether there is genuine resonance between two lives.
+                Aura is designed for people who want to go beyond surface-level dating and discover whether there could be something deeper between two people.
               </p>
             </div>
 
@@ -33,11 +33,11 @@ export default function DelmontEditorialGuidance({ onJoinClick }) {
             <div style={{ display: 'flex', gap: '16px', marginTop: '24px', flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: 'var(--delmont-cream-muted)' }}>
                 <Check size={15} style={{ color: 'var(--delmont-gold)' }} />
-                <span>No swipe burnout</span>
+                <span>Beyond surface-level dating</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: 'var(--delmont-cream-muted)' }}>
                 <Check size={15} style={{ color: 'var(--delmont-gold)' }} />
-                <span>Shared values & pace</span>
+                <span>Meaningful compatibility</span>
               </div>
             </div>
           </div>
@@ -46,7 +46,7 @@ export default function DelmontEditorialGuidance({ onJoinClick }) {
           <div className="delmont-editorial-card is-secondary">
             <div className="delmont-hero-pill" style={{ marginBottom: '16px' }}>
               <span className="delmont-hero-pill-dot" />
-              <span>Cosmic Wisdom</span>
+              <span>Guided by the Stars</span>
             </div>
 
             <h2 className="delmont-title" style={{ fontSize: 'clamp(2rem, 3.8vw, 2.8rem)', marginBottom: '18px' }}>
@@ -55,10 +55,10 @@ export default function DelmontEditorialGuidance({ onJoinClick }) {
 
             <div className="delmont-text" style={{ fontSize: '1.05rem', lineHeight: 1.7 }}>
               <p>
-                You don't have to leave chemistry entirely to chance. Aura combines the warmth of modern connection with the quiet wisdom of Vedic astrology.
+                You don't have to leave everything to chance. Aura combines the familiarity of modern dating with the ancient wisdom of astrology to give you another perspective when meeting someone new.
               </p>
               <p>
-                Whether you're looking for a serious long-term partner or someone to share memorable Sunday mornings with, Aura gives you an honest lens into compatibility.
+                Whether you're looking for a serious relationship, meaningful companionship, or simply want to explore your compatibility with someone special, Aura gives you a new way to look at dating.
               </p>
             </div>
 
@@ -68,7 +68,7 @@ export default function DelmontEditorialGuidance({ onJoinClick }) {
                 className="delmont-btn delmont-btn-primary"
                 onClick={onJoinClick}
               >
-                <span>See Who You Connect With</span>
+                <span>Join the Waitlist</span>
                 <Sparkles size={16} />
               </button>
             </div>

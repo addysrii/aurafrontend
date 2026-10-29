@@ -106,15 +106,14 @@ export default function DelmontHero({ onApplyClick }) {
           {/* LEFT: EDITORIAL TYPOGRAPHY & MANIFESTO */}
           <div className="delmont-detail-hero-copy">
             <h1 className="delmont-detail-hero-title" ref={headlineRef}>
-              <span className="hero-headline-line">Attraction starts</span>
+              <span className="hero-headline-line">Find Love Written</span>
               <span className="hero-headline-line">
-                with a <em>detail.</em>
+                in the <em>Stars.</em>
               </span>
             </h1>
 
             <p className="delmont-detail-hero-lead" ref={leadRef}>
-              A person is never just a photograph or a sun sign. Aura reveals the expressions, 
-              quiet reflections, Sunday rituals, and astrological rhythms where real chemistry begins.
+              Aura Dating brings astrology and modern dating together — so you can discover people who truly align with your energy.
             </p>
 
             <div className="delmont-detail-hero-actions" ref={ctaRef}>
@@ -123,7 +122,7 @@ export default function DelmontHero({ onApplyClick }) {
                 className="delmont-btn delmont-btn-primary"
                 onClick={onApplyClick}
               >
-                <span>Find Your Person</span>
+                <span>Join the Waitlist</span>
                 <ArrowRight size={17} />
               </button>
 
@@ -131,7 +130,7 @@ export default function DelmontHero({ onApplyClick }) {
                 href="#how-it-works" 
                 className="delmont-detail-secondary-link"
               >
-                <span>See how it works</span>
+                <span>How It Works</span>
                 <span className="delmont-link-arrow">↓</span>
               </a>
             </div>
@@ -140,17 +139,17 @@ export default function DelmontHero({ onApplyClick }) {
             <div className="delmont-detail-trust-strip">
               <div className="delmont-detail-trust-item">
                 <span className="delmont-trust-bullet">✦</span>
-                <span>Handpicked Daily Matches</span>
+                <span>Astrological Insights</span>
               </div>
               <span className="delmont-trust-separator">·</span>
               <div className="delmont-detail-trust-item">
                 <span className="delmont-trust-bullet">✦</span>
-                <span>Replies to Real Stories</span>
+                <span>Meaningful Connections</span>
               </div>
               <span className="delmont-trust-separator">·</span>
               <div className="delmont-detail-trust-item">
                 <span className="delmont-trust-bullet">✦</span>
-                <span>Compatibility With Depth</span>
+                <span>Match Your Energy</span>
               </div>
             </div>
           </div>

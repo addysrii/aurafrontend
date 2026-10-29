@@ -61,17 +61,15 @@ export default function DelmontAbout({ onJoinClick }) {
         <div className="delmont-manifesto-masthead">
           <div className="delmont-hero-pill" style={{ marginBottom: '18px' }}>
             <span className="delmont-hero-pill-dot" />
-            <span>The Philosophy · Why Aura</span>
+            <span>Why Aura</span>
           </div>
 
           <h2 className="delmont-manifesto-title">
-            Most dating apps treat you like a playing card. <br />
-            <em>Aura treats you like an entire universe.</em>
+            Dating, but with a <em>deeper connection</em>.
           </h2>
 
           <p className="delmont-manifesto-lead">
-            Dating apps weren’t built to help you find love—they were built to keep you swiping. 
-            Aura brings back patience, emotional honesty, and a real chance to know someone before you decide.
+            Modern dating can feel overwhelming. Endless profiles, endless swipes, and very little clarity. Aura takes a different approach.
           </p>
         </div>
 
@@ -79,28 +77,24 @@ export default function DelmontAbout({ onJoinClick }) {
         <div className="delmont-manifesto-spread">
           {/* Column 1: Editorial Critique & Quote */}
           <div className="delmont-manifesto-col is-critique" ref={col1Ref}>
-            <div className="delmont-manifesto-label">01 / The Cultural Shift</div>
+            <div className="delmont-manifesto-label">01 / A Different Approach</div>
             <h3 className="delmont-manifesto-subtitle">
-              Beyond the Endless Swipe
+              Beyond the Surface
             </h3>
             
             <p className="delmont-manifesto-text">
-              When every person is reduced to three photos and an algorithm engineered to keep you hooked, 
-              romance becomes exhausting. Ghosting, superficial small talk, and decision paralysis 
-              have replaced real connection.
+              By bringing astrology into the dating experience, Aura helps you understand potential compatibility on a deeper level. Discover how your personalities, energies, and astrological traits may complement each other before taking the next step.
             </p>
 
             <div className="delmont-manifesto-pullquote">
               <Quote size={20} className="delmont-quote-icon" />
               <p>
-                “Chemistry isn’t a game of endless probability. It’s an alignment of pace, values, 
-                and emotional readiness.”
+                “Meet someone. Explore your connection. Let the stars add a little guidance.”
               </p>
             </div>
 
             <p className="delmont-manifesto-text" style={{ marginTop: '16px' }}>
-              Aura introduces intentional pacing. Instead of thousands of fleeting profiles, 
-              we give you curated daily arrivals rooted in real astrological compatibility.
+              Because finding someone is easy. Finding someone who truly connects with you is what matters.
             </p>
           </div>
 
@@ -110,7 +104,7 @@ export default function DelmontAbout({ onJoinClick }) {
               <img 
                 ref={imageRef}
                 src="/aura/real-1.webp" 
-                alt="Two people sharing an intimate, authentic moment over coffee" 
+                alt="Couple laughing together over coffee on a first date" 
                 loading="lazy"
                 className="delmont-manifesto-img"
               />
@@ -118,14 +112,14 @@ export default function DelmontAbout({ onJoinClick }) {
               
               <div className="delmont-manifesto-portrait-caption">
                 <span className="delmont-hero-pill-dot" />
-                <span>Real Presence · Zero Distractions</span>
+                <span>✨ More than a match · Not just a coincidence</span>
               </div>
             </div>
           </div>
 
           {/* Column 3: The 3 Guiding Pillars */}
           <div className="delmont-manifesto-col is-pillars" ref={col3Ref}>
-            <div className="delmont-manifesto-label">02 / The Core Tenets</div>
+            <div className="delmont-manifesto-label">02 / What We Explore</div>
             <h3 className="delmont-manifesto-subtitle">
               How Aura Restores Depth
             </h3>
@@ -137,10 +131,9 @@ export default function DelmontAbout({ onJoinClick }) {
                   <Sparkles size={18} style={{ color: 'var(--delmont-gold)' }} />
                 </div>
                 <div>
-                  <h4 className="delmont-pillar-heading">Deeper Astrological Harmony</h4>
+                  <h4 className="delmont-pillar-heading">Astrological Insights</h4>
                   <p className="delmont-pillar-desc">
-                    Sun signs are fun, but real chemistry lives deeper. We look at your Moon placements 
-                    and communication rhythms to reveal emotional comfort, warmth, and conversation ease.
+                    Understand potential compatibility on a deeper level through your birth charts, elemental energies, and communication traits.
                   </p>
                 </div>
               </div>
@@ -151,10 +144,9 @@ export default function DelmontAbout({ onJoinClick }) {
                   <HeartHandshake size={18} style={{ color: 'var(--delmont-gold)' }} />
                 </div>
                 <div>
-                  <h4 className="delmont-pillar-heading">A Thoughtful Circle, Not an Infinite Feed</h4>
+                  <h4 className="delmont-pillar-heading">Dating With Intention</h4>
                   <p className="delmont-pillar-desc">
-                    No infinite stacks keeping you scrolling late at night. Each morning delivers a small, 
-                    carefully chosen group of people meant to be explored with genuine attention.
+                    We believe dating shouldn’t be about collecting matches. It should be about finding the right people to connect with.
                   </p>
                 </div>
               </div>
@@ -165,10 +157,9 @@ export default function DelmontAbout({ onJoinClick }) {
                   <Shield size={18} style={{ color: 'var(--delmont-gold)' }} />
                 </div>
                 <div>
-                  <h4 className="delmont-pillar-heading">Real People, Verified</h4>
+                  <h4 className="delmont-pillar-heading">Real Connections</h4>
                   <p className="delmont-pillar-desc">
-                    Every member is selfie-verified with candid, authentic photos. No bots, no fake profiles, 
-                    no catfishes—just intentional people ready for honest connection.
+                    Your Aura is unique. Discover people based not only on who they are, but also on how your energies may align.
                   </p>
                 </div>
               </div>
@@ -181,7 +172,7 @@ export default function DelmontAbout({ onJoinClick }) {
                 onClick={onJoinClick}
                 style={{ width: '100%', justifyContent: 'center' }}
               >
-                <span>Find Someone Real</span>
+                <span>Join the Waitlist</span>
                 <ArrowRight size={16} />
               </button>
             </div>

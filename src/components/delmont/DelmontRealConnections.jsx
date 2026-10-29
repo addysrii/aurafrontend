@@ -8,18 +8,18 @@ gsap.registerPlugin(ScrollTrigger);
 const INTENTION_PILLARS = [
   {
     number: '01',
-    label: 'Daily arrivals',
-    text: 'A curated set of profiles selected for you each morning — not an infinite scroll designed to keep you addicted.',
+    label: 'Personality & Values',
+    text: 'Aura is designed for people who want to go beyond surface-level profiles to understand what truly grounds someone.',
   },
   {
     number: '02',
-    label: 'Prompt reactions',
-    text: 'Skip the generic opener. React to a specific thought, habit, or detail. Your first message already means something.',
+    label: 'Energies That Complement',
+    text: 'Discover how your temperaments, communication styles, and natural rhythms align before taking the next step.',
   },
   {
     number: '03',
-    label: 'Energy alignment',
-    text: 'Vedic synastry, personality depth, and lived values — three lenses that reveal whether your energies actually harmonise.',
+    label: 'Guided by the Stars',
+    text: 'Combines the familiarity of modern dating with astrological insights to give you another perspective when meeting someone new.',
   },
 ];
 
@@ -101,15 +101,15 @@ export default function DelmontRealConnections({ onJoinClick }) {
       <div className="delmont-rc-header" ref={headlineRef}>
         <div className="delmont-hero-pill" style={{ marginBottom: '20px' }}>
           <span className="delmont-hero-pill-dot" />
-          <span>Dating With Intention</span>
+          <span>Real Connections</span>
         </div>
         <h2 className="delmont-rc-title">
           Meet people who{' '}
           <em>match your energy.</em>
         </h2>
         <p className="delmont-rc-subtitle">
-          Collecting matches is easy. Aura is built around something harder — 
-          finding someone who genuinely resonates with your pace, your depth, and your story.
+          Your Aura is unique. Your personality is unique. And the way you connect with someone is unique. 
+          Aura helps you discover people based not only on who they are, but also on how your energies may align.
         </p>
       </div>
 
@@ -165,6 +165,15 @@ export default function DelmontRealConnections({ onJoinClick }) {
 
         {/* RIGHT: Three Intention Pillars */}
         <div className="delmont-rc-copy-col">
+          <div style={{ marginBottom: '28px' }}>
+            <h3 style={{ fontFamily: 'var(--delmont-font-serif)', fontSize: '1.75rem', color: 'var(--delmont-cream)', marginBottom: '12px' }}>
+              Dating with intention.
+            </h3>
+            <p style={{ color: 'var(--delmont-cream-muted)', lineHeight: '1.7', fontSize: '1rem', margin: 0 }}>
+              We believe dating shouldn't be about collecting matches. It should be about finding the right people to connect with. Aura is built around the idea that compatibility can be explored from more than one perspective — your interests, your personality, your values, and even the stars.
+            </p>
+          </div>
+
           <div className="delmont-rc-pillars" ref={pillarsRef}>
             {INTENTION_PILLARS.map((pillar) => (
               <div className="rc-pillar-item" key={pillar.number}>

@@ -11,66 +11,62 @@ import gsap from 'gsap';
 
 const PRODUCT_STEPS = [
   {
-    id: 'expression',
+    id: 'create',
     num: '01',
-    category: 'The Expression',
-    tagline: 'See who they really are.',
-    title: 'Profiles that feel like meeting someone in person.',
-    description: 
-      'Rather than rapid-fire swipe decks, Aura presents profiles with genuine presence. You see their verified identity, authentic expressions, and what grounds them before taking a step.',
+    category: 'Create Your Aura',
+    tagline: 'Build your profile.',
+    title: 'Create Your Aura',
+    description: 'Build your profile and share the details that make you, you.',
     screen: '/aura/app_screens/screen-3.webp',
-    alt: 'Aura Candidate Profile Screen showing Anika',
+    alt: 'Aura profile setup screen',
     featureHighlight: {
-      label: 'Verified Presence',
-      text: 'Selfie-verified members only. You always know you are speaking with someone real.',
+      label: 'Authentic Profile',
+      text: 'Share the details that make you, you.',
     },
-    actionLabel: 'See Anika’s Profile',
+    actionLabel: 'Create Your Aura',
   },
   {
-    id: 'prompt',
+    id: 'compatibility',
     num: '02',
-    category: 'The Prompt Like',
-    tagline: 'Connect with a specific thought.',
-    title: 'Attraction starts with a single detail.',
-    description: 
-      'You don’t swipe blindly on a whole person. Aura lets you like a Sunday habit, a candid answer, or a reflection—turning your first reaction into an effortless conversation starter.',
-    screen: '/aura/app_screens/screen-3.webp',
-    alt: 'Liking a specific prompt on Aura profile',
-    featureHighlight: {
-      label: 'Reply to a Detail',
-      text: '“Comfortable silence over morning espresso” — liked with an opening thought.',
-    },
-    actionLabel: 'Experience Detail Liking',
-  },
-  {
-    id: 'synastry',
-    num: '03',
-    category: 'Cosmic Compatibility',
-    tagline: 'Understand the unspoken rhythm.',
-    title: 'Compatibility that goes deeper than small talk.',
-    description: 
-      'Before a word is exchanged, Aura shows you how your energies naturally fit: emotional comfort, communication pacing, and shared life values mapped from your birth charts.',
+    category: 'Discover Compatibility',
+    tagline: 'Astrological insights.',
+    title: 'Discover Your Compatibility',
+    description: 'Aura uses astrological insights to help you understand potential compatibility with other users.',
     screen: '/aura/app_screens/screen-2.webp',
-    alt: 'Vedic Natal Kundli Synastry Chart on Aura',
+    alt: 'Aura compatibility chart screen',
     featureHighlight: {
-      label: 'Deep Cosmic Harmony',
-      text: 'Water meets Earth for natural emotional warmth and mutual grounding.',
+      label: 'Astrological Insights',
+      text: 'Understand potential compatibility with other users.',
     },
-    actionLabel: 'Explore Compatibility',
+    actionLabel: 'Check Compatibility',
   },
   {
-    id: 'exchange',
-    num: '04',
-    category: 'Real Conversation',
-    tagline: 'Skip the awkward small talk.',
-    title: 'Conversations that actually lead somewhere.',
-    description: 
-      'Say goodbye to dead-end “hey” messages. Aura gives you natural conversation openers rooted in shared interests, mutual quirks, and complementary astrological placements.',
-    screen: '/aura/app_screens/screen-4.webp',
-    alt: 'Aura In-App Private Chat with Astrological Icebreaker',
+    id: 'connection',
+    num: '03',
+    category: 'Find Connection',
+    tagline: 'Match with your energy.',
+    title: 'Find Your Connection',
+    description: 'Explore profiles and discover people who may align with your energy and relationship preferences.',
+    screen: '/aura/app_screens/screen-1.webp',
+    alt: 'Aura discover connection screen',
     featureHighlight: {
-      label: 'Thoughtful Icebreakers',
-      text: 'Start with shared curiosities, not awkward weather talk.',
+      label: 'Energy Alignment',
+      text: 'Discover people who may align with your energy and preferences.',
+    },
+    actionLabel: 'Explore Connections',
+  },
+  {
+    id: 'real',
+    num: '04',
+    category: 'Start Something Real',
+    tagline: 'Connect and chat.',
+    title: 'Start Something Real',
+    description: 'Connect, chat, and see where the chemistry takes you.',
+    screen: '/aura/app_screens/screen-4.webp',
+    alt: 'Aura chat and connection screen',
+    featureHighlight: {
+      label: 'Chemistry & Conversation',
+      text: 'Connect, chat, and see where the chemistry takes you.',
     },
     actionLabel: 'Join the Waitlist',
   },
@@ -111,16 +107,15 @@ export default function DelmontHowItWorks({ onStepClick }) {
         <div className="delmont-product-story-header">
           <div className="delmont-hero-pill" style={{ marginBottom: '16px' }}>
             <span className="delmont-hero-pill-dot" />
-            <span>The Product Experience</span>
+            <span>How Aura Works</span>
           </div>
 
           <h2 className="delmont-product-story-title">
-            The Anatomy of a <em>Meaningful Connection</em>
+            Four steps to <em>something real.</em>
           </h2>
 
           <p className="delmont-product-story-subtitle">
-            See how Aura transforms individual expressions, prompt reflections, and astrological rhythm 
-            into conversations with genuine depth.
+            Your story starts with a match. Where it goes is up to you.
           </p>
 
           {/* Interactive Step Navigator */}

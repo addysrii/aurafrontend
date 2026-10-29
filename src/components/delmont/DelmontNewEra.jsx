@@ -7,43 +7,43 @@ gsap.registerPlugin(ScrollTrigger);
 const SCROLL_ACTS = [
   {
     act: '01',
-    phase: 'The Expression',
-    headline: 'It begins with an honest presence.',
-    subtext: 'A real, unhurried portrait. No heavy filters or curated personas. Just someone smiling the way they actually do on a Saturday morning.',
+    phase: 'Curiosity',
+    headline: 'Swipe with curiosity.',
+    subtext: 'A real, unhurried portrait. No endless swiping on superficial facades. Just authentic people who truly align with your energy.',
     image: '/aura/app_screens/screen-3.webp',
-    imageAlt: 'Anika’s candid discovery portrait on Aura',
+    imageAlt: 'Aura profile discovery screen',
     highlightTag: 'Authentic Portrait',
-    highlightDetail: 'Selfie-Verified Member',
+    highlightDetail: 'Verified Profile',
   },
   {
     act: '02',
-    phase: 'The Detail',
-    headline: 'Revealed through a quiet thought.',
-    subtext: 'You don’t swipe blindly on a photograph. You connect with a personal habit: “Comfortable silence over morning espresso.” A single sentence that reveals their rhythm of life.',
-    image: '/aura/app_screens/screen-3.webp',
-    imageAlt: 'Anika’s prompt reflection detail',
-    highlightTag: 'Reply to a Detail',
-    highlightDetail: '“Comfortable silence over morning espresso”',
+    phase: 'Compatibility',
+    headline: 'Your birth chart. Your compatibility.',
+    subtext: 'Aura uses astrological insights to help you understand potential harmony — exploring love, communication, emotional depth, and long-term potential before you take the next step.',
+    image: '/aura/app_screens/screen-2.webp',
+    imageAlt: 'Aura compatibility insights screen',
+    highlightTag: 'Cosmic Harmony',
+    highlightDetail: 'Birth Chart Insights',
   },
   {
     act: '03',
-    phase: 'The Harmony',
-    headline: 'Grounded in natural chemistry.',
-    subtext: 'Why do you feel so strangely at ease around certain people? It’s often how your temperaments align: calm intuitive water meeting steady earth, making vulnerability feel natural.',
-    image: '/aura/app_screens/screen-2.webp',
-    imageAlt: 'Vedic Kundli Synastry Chart on Aura',
-    highlightTag: 'Natural Harmony',
-    highlightDetail: 'Pisces Moon × Taurus Sun',
+    phase: 'Intention',
+    headline: 'Connect with intention.',
+    subtext: 'Dating shouldn’t be about collecting matches. It should be about finding the right people to connect with — exploring compatibility from interests, values, and the stars.',
+    image: '/aura/app_screens/screen-1.webp',
+    imageAlt: 'Aura discover intentional connection screen',
+    highlightTag: 'Intentional Dating',
+    highlightDetail: 'Energy Alignment',
   },
   {
     act: '04',
-    phase: 'The Connection',
-    headline: 'Every detail is a chance to connect.',
-    subtext: 'No awkward one-word greetings that fade away. You already have real things to talk about—shared curiosities, mutual quirks, and an honest spark.',
+    phase: 'Love with Aura',
+    headline: 'Where compatibility meets the cosmos.',
+    subtext: 'Aura brings together technology, astrology, and human connection to create a dating experience that feels personal, meaningful, and grounded in something real.',
     image: '/aura/app_screens/screen-4.webp',
     imageAlt: 'Private Chat Dialogue with Astrological Icebreaker',
-    highlightTag: 'First Conversation',
-    highlightDetail: 'Warm & Private',
+    highlightTag: 'Start Something Real',
+    highlightDetail: 'Your Cosmic Companion',
   },
 ];
 
@@ -128,21 +128,21 @@ export default function DelmontNewEra() {
           <div className="delmont-cinematic-grid">
             {/* LEFT: PROGRESSIVE NARRATIVE STORYTELLING */}
             <div className="delmont-cinematic-copy-col" ref={copyRef}>
-              <div className="delmont-hero-pill" style={{ marginBottom: '22px' }}>
+              <div className="delmont-hero-pill" style={{ marginBottom: '16px' }}>
                 <span className="delmont-hero-pill-dot" />
-                <span>Act {current.act} · {current.phase}</span>
+                <span>A New Era of Dating</span>
               </div>
 
-              <h2 className="delmont-cinematic-headline">
-                {current.headline}
+              <h2 className="delmont-cinematic-headline" style={{ marginBottom: '12px' }}>
+                Dating meets <em>astrology.</em>
               </h2>
 
-              <p className="delmont-cinematic-subtext">
-                {current.subtext}
+              <p className="delmont-cinematic-subtext" style={{ marginBottom: '24px' }}>
+                Aura brings together technology, astrology, and human connection to create a dating experience that feels more personal and intentional.
               </p>
 
               {/* Progress Stepper Bar */}
-              <div className="delmont-cinematic-act-pills">
+              <div className="delmont-cinematic-act-pills" style={{ marginBottom: '24px' }}>
                 {SCROLL_ACTS.map((act, idx) => (
                   <button
                     key={act.act}
@@ -156,24 +156,40 @@ export default function DelmontNewEra() {
                 ))}
               </div>
 
-              {/* Concluding Manifesto Lockup on Final Act */}
-              {activeAct === 3 && (
-                <div className="delmont-cinematic-manifesto-box">
-                  <p className="delmont-cinematic-quote">
-                    “Swipe with curiosity. Connect with intention. Love with Aura.”
-                  </p>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '14px' }}>
-                    <img 
-                      src="/aura/aura-cosmic-logo.webp" 
-                      alt="Aura Logo" 
-                      style={{ height: '32px', width: 'auto', borderRadius: '8px' }}
-                    />
-                    <span style={{ fontSize: '0.84rem', color: 'var(--delmont-cream-muted)', letterSpacing: '0.06em' }}>
-                      Your cosmic dating companion
-                    </span>
-                  </div>
+              <div className="delmont-cinematic-active-act-card" style={{
+                padding: '24px',
+                borderRadius: '16px',
+                background: 'var(--delmont-glass-bg)',
+                border: '1px solid var(--delmont-border-color)',
+                marginBottom: '20px'
+              }}>
+                <div style={{ fontSize: '0.82rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--delmont-gold-rich)', marginBottom: '8px' }}>
+                  {current.act} · {current.phase}
                 </div>
-              )}
+                <h3 style={{ fontFamily: 'var(--delmont-font-serif)', fontSize: '1.45rem', color: 'var(--delmont-cream)', marginBottom: '10px' }}>
+                  {current.headline}
+                </h3>
+                <p style={{ color: 'var(--delmont-cream-muted)', fontSize: '0.96rem', lineHeight: '1.6', margin: 0 }}>
+                  {current.subtext}
+                </p>
+              </div>
+
+              {/* Concluding Manifesto Lockup */}
+              <div className="delmont-cinematic-manifesto-box">
+                <p className="delmont-cinematic-quote">
+                  “Swipe with curiosity. Connect with intention. Love with Aura.”
+                </p>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '14px' }}>
+                  <img 
+                    src="/aura/aura-cosmic-logo.webp" 
+                    alt="Aura Logo" 
+                    style={{ height: '32px', width: 'auto', borderRadius: '8px' }}
+                  />
+                  <span style={{ fontSize: '0.84rem', color: 'var(--delmont-cream-muted)', letterSpacing: '0.06em' }}>
+                    Aura Dating · Your cosmic dating companion
+                  </span>
+                </div>
+              </div>
             </div>
 
             {/* RIGHT: CINEMATIC REVELATION DEVICE CANVAS */}
