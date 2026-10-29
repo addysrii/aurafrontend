@@ -116,7 +116,7 @@ export default function DelmontHero({ onApplyClick }) {
           <div className="delmont-detail-hero-copy">
             <div className="delmont-hero-pill" ref={eyebrowRef} style={{ marginBottom: '22px' }}>
               <span className="delmont-hero-pill-dot" />
-              <span>Aura Dating · Your Cosmic Dating Companion</span>
+              <span>Your Cosmic Dating Companion</span>
             </div>
 
             <h1 className="delmont-detail-hero-title" ref={headlineRef}>

@@ -381,13 +381,17 @@ body[data-theme="light"],
 .delmont-hero-pill {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 6px 16px;
   border-radius: 9999px;
   background: var(--delmont-item-hover);
   border: 1px solid var(--delmont-border);
-  font-size: 0.76rem;
-  letter-spacing: 0.14em;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--delmont-gold);
   margin-bottom: 24px;
@@ -3513,6 +3517,7 @@ body[data-theme="light"],
 .delmont-detail-hero-copy {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
 }
 
 @media (max-width: 1040px) {
