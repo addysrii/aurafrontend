@@ -20,8 +20,8 @@ const PRODUCT_STEPS = [
     screen: '/aura/app_screens/screen-1.webp',
     alt: 'Aura app welcome and profile setup screen',
     featureHighlight: {
-      label: 'Get Started',
-      text: 'Begin your journey with your birth details and authentic personality.',
+      label: 'Create Your Aura',
+      text: 'Build your profile and share the details that make you, you.',
     },
     actionLabel: 'Create Your Aura',
   },
@@ -35,7 +35,7 @@ const PRODUCT_STEPS = [
     screen: '/aura/app_screens/screen-2.webp',
     alt: 'Aura Vedic birth chart and synastry screen',
     featureHighlight: {
-      label: 'Astrological Insights',
+      label: 'Astrological Compatibility',
       text: 'Natal Kundli synastry maps natural emotional and conversational harmony.',
     },
     actionLabel: 'Check Compatibility',
@@ -50,7 +50,7 @@ const PRODUCT_STEPS = [
     screen: '/aura/app_screens/screen-3.webp',
     alt: 'Aura profile discovery screen showing Anika, 29',
     featureHighlight: {
-      label: 'Energy Alignment',
+      label: 'Find Your Connection',
       text: 'Explore verified profiles, lived habits, and candid prompt reflections.',
     },
     actionLabel: 'Explore Connections',
@@ -65,7 +65,7 @@ const PRODUCT_STEPS = [
     screen: '/aura/app_screens/screen-4.webp',
     alt: 'Aura private chat with astrological icebreakers',
     featureHighlight: {
-      label: 'Cosmic Openers',
+      label: 'Start Something Real',
       text: 'Connect, chat, and see where the chemistry takes you.',
     },
     actionLabel: 'Join the Waitlist',
