@@ -192,31 +192,41 @@ export default function DelmontHowItWorks({ onStepClick }) {
             </div>
           </div>
 
-          {/* Right Column: Living Smartphone Centerpiece */}
+          {/* Right Column: Living Card Deck Showcase */}
           <div className="delmont-story-device-col">
-            <div className="delmont-story-device-stage">
-              <div className="delmont-story-device-glow" />
+            <div className="delmont-card-deck-stage" ref={deviceRef}>
+              <div className="delmont-card-deck-glow" />
 
-              {/* Dynamic Lens Overlay Callout */}
-              <div className={`delmont-story-callout is-floating-lens step-${activeStep}`}>
-                <div className="delmont-callout-header">
-                  <span className="delmont-callout-tag">Aura Interaction</span>
-                </div>
-                <div className="delmont-callout-title">{current.featureHighlight.label}</div>
-                <div className="delmont-callout-sub">{current.tagline}</div>
+              {/* Ghost Card Back (Deepest Layer, subtle tilt) */}
+              <div className="delmont-deck-card is-ghost-back" aria-hidden="true">
+                <img 
+                  src={PRODUCT_STEPS[(activeStep + 2) % PRODUCT_STEPS.length].screen} 
+                  alt="" 
+                  className="delmont-deck-img" 
+                />
               </div>
 
-              {/* Realistic Smartphone Frame */}
-              <div className="delmont-story-phone-chassis" ref={deviceRef}>
-                <div className="delmont-phone-screen-container">
-                  <img
-                    key={current.id}
-                    src={current.screen}
-                    alt={current.alt}
-                    className="delmont-story-phone-image"
-                    loading="lazy"
-                  />
-                  <div className="delmont-phone-glass-sheen" />
+              {/* Ghost Card Mid (Middle Layer, tilted offset) */}
+              <div className="delmont-deck-card is-ghost-mid" aria-hidden="true">
+                <img 
+                  src={PRODUCT_STEPS[(activeStep + 1) % PRODUCT_STEPS.length].screen} 
+                  alt="" 
+                  className="delmont-deck-img" 
+                />
+              </div>
+
+              {/* Active Step Card (Frameless & Tactile) */}
+              <div className="delmont-deck-card is-active-card">
+                <img
+                  key={current.id}
+                  src={current.screen}
+                  alt={current.alt}
+                  className="delmont-deck-img"
+                  loading="lazy"
+                />
+                <div className="delmont-deck-floating-badge">
+                  <span className="delmont-deck-badge-dot">✦</span>
+                  <span className="delmont-deck-badge-text">{current.featureHighlight.label} · {current.tagline}</span>
                 </div>
               </div>
             </div>

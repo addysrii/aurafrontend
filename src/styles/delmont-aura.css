@@ -4256,6 +4256,127 @@ body[data-theme="light"],
   line-height: 1.5;
 }
 
+/* =========================================================================
+   TINDER & HINGE INSPIRED CARD-DECK FRAMING (Frameless, Fluid & Tactile)
+   ========================================================================= */
+
+.delmont-card-deck-stage {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  height: 640px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+}
+
+@media (max-width: 768px) {
+  .delmont-card-deck-stage {
+    max-width: 330px;
+    height: 560px;
+  }
+}
+
+.delmont-card-deck-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, var(--delmont-gold-glow) 0%, transparent 68%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.delmont-deck-card {
+  position: absolute;
+  width: clamp(290px, 28vw, 340px);
+  aspect-ratio: 471 / 1024;
+  border-radius: 32px;
+  overflow: hidden;
+  background: var(--delmont-bg-elevated);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.4), 0 0 30px rgba(200, 157, 94, 0.08);
+  border: 1px solid var(--delmont-border);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.delmont-deck-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Background Card 2 (Bottom layer) */
+.delmont-deck-card.is-ghost-back {
+  z-index: 1;
+  transform: translate(22px, 16px) rotate(6deg) scale(0.92);
+  opacity: 0.35;
+  filter: blur(0.5px);
+  pointer-events: none;
+}
+
+/* Background Card 1 (Middle layer) */
+.delmont-deck-card.is-ghost-mid {
+  z-index: 2;
+  transform: translate(-18px, 10px) rotate(-4deg) scale(0.96);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Active Top Card (Hero focus) */
+.delmont-deck-card.is-active-card {
+  z-index: 3;
+  transform: translate(0, 0) rotate(0deg) scale(1);
+  opacity: 1;
+  box-shadow: 0 35px 80px -15px rgba(0, 0, 0, 0.55), 0 0 45px rgba(200, 157, 94, 0.16);
+  border: 1px solid rgba(224, 168, 56, 0.4);
+}
+
+.delmont-deck-card.is-active-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 40px 90px -15px rgba(0, 0, 0, 0.65), 0 0 55px rgba(200, 157, 94, 0.22);
+}
+
+/* Integrated Contextual Pill Badge (Centered cleanly at top) */
+.delmont-deck-floating-badge {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(18, 16, 14, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--delmont-border);
+  border-radius: 9999px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  z-index: 5;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+html[data-theme="light"] .delmont-deck-floating-badge,
+body[data-theme="light"] .delmont-deck-floating-badge {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.delmont-deck-badge-dot {
+  color: var(--delmont-gold);
+  font-size: 0.85rem;
+}
+
+.delmont-deck-badge-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--delmont-cream);
+  letter-spacing: 0.04em;
+}
+
 /* Right Device Showcase */
 .delmont-cinematic-visual-col {
   display: flex;
@@ -4693,12 +4814,12 @@ body[data-theme="light"],
 
 .delmont-triptych-phone {
   position: absolute;
-  width: clamp(210px, 22vw, 255px);
-  border-radius: 44px;
+  width: clamp(220px, 23vw, 265px);
+  border-radius: 30px;
   overflow: hidden;
-  border: 5px solid var(--delmont-phone-border);
-  background: var(--delmont-phone-bg);
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5), 0 0 30px rgba(200, 157, 94, 0.1);
+  border: 1px solid var(--delmont-border);
+  background: var(--delmont-bg-elevated);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.45), 0 0 30px rgba(200, 157, 94, 0.1);
   transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
 }

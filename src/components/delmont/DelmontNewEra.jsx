@@ -121,6 +121,8 @@ export default function DelmontNewEra() {
   }, []);
 
   const current = SCROLL_ACTS[activeAct];
+  const nextIdx = (activeAct + 1) % SCROLL_ACTS.length;
+  const prevIdx = (activeAct + 2) % SCROLL_ACTS.length;
 
   return (
     <section className="delmont-cinematic-scroll-section" id="story-experience" ref={sectionRef}>
@@ -189,33 +191,48 @@ export default function DelmontNewEra() {
             </div>
           </div>
 
-            {/* RIGHT: CINEMATIC REVELATION DEVICE CANVAS */}
-            <div className="delmont-cinematic-visual-col">
-              <div className="delmont-cinematic-stage-wrap" ref={cardRef}>
-                {/* Dynamic Floating Telemetry Tag */}
-                <div className="delmont-cinematic-telemetry-pill">
-                  <span className="delmont-telemetry-tag">{current.highlightTag}</span>
-                  <span className="delmont-telemetry-detail">{current.highlightDetail}</span>
-                </div>
+          {/* RIGHT: TINDER & HINGE STYLE CARD DECK STAGE */}
+          <div className="delmont-cinematic-visual-col">
+            <div className="delmont-card-deck-stage" ref={cardRef}>
+              <div className="delmont-card-deck-glow" />
 
-                {/* Titanium Phone Screen Container */}
-                <div className="delmont-cinematic-phone-chassis">
-                  <div className="delmont-phone-screen-container">
-                    <img 
-                      ref={imgRef}
-                      key={current.act}
-                      src={current.image} 
-                      alt={current.imageAlt}
-                      className="delmont-cinematic-screen-img"
-                      loading="lazy"
-                    />
-                    <div className="delmont-phone-glass-sheen" />
-                  </div>
+              {/* Ghost Card Back (Deepest Layer, subtle tilt) */}
+              <div className="delmont-deck-card is-ghost-back" aria-hidden="true">
+                <img 
+                  src={SCROLL_ACTS[prevIdx].image} 
+                  alt="" 
+                  className="delmont-deck-img" 
+                />
+              </div>
+
+              {/* Ghost Card Mid (Middle Layer, tilted offset) */}
+              <div className="delmont-deck-card is-ghost-mid" aria-hidden="true">
+                <img 
+                  src={SCROLL_ACTS[nextIdx].image} 
+                  alt="" 
+                  className="delmont-deck-img" 
+                />
+              </div>
+
+              {/* Active Top Card (Frameless & Tactile) */}
+              <div className="delmont-deck-card is-active-card">
+                <img 
+                  ref={imgRef}
+                  key={current.act}
+                  src={current.image} 
+                  alt={current.imageAlt}
+                  className="delmont-deck-img"
+                  loading="lazy"
+                />
+                <div className="delmont-deck-floating-badge">
+                  <span className="delmont-deck-badge-dot">✦</span>
+                  <span className="delmont-deck-badge-text">{current.highlightTag} · {current.highlightDetail}</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </section>
-    );
+      </div>
+    </section>
+  );
 }
