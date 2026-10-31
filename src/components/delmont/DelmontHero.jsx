@@ -141,12 +141,10 @@ export default function DelmontHero({ onApplyClick }) {
                 <span className="delmont-trust-bullet">✦</span>
                 <span>Astrological Insights</span>
               </div>
-              <span className="delmont-trust-separator">·</span>
               <div className="delmont-detail-trust-item">
                 <span className="delmont-trust-bullet">✦</span>
                 <span>Meaningful Connections</span>
               </div>
-              <span className="delmont-trust-separator">·</span>
               <div className="delmont-detail-trust-item">
                 <span className="delmont-trust-bullet">✦</span>
                 <span>Match Your Energy</span>

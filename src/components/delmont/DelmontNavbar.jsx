@@ -56,9 +56,10 @@ export default function DelmontNavbar({ onJoinClick, theme, toggleTheme }) {
             <button 
               type="button" 
               className="delmont-btn delmont-btn-primary"
+              style={{ padding: '10px 24px', fontSize: '0.84rem' }}
               onClick={onJoinClick}
             >
-              Join Now
+              Join the Waitlist
             </button>
 
             <button 
