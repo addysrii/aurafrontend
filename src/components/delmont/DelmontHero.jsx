@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowRight, Heart, CheckCircle2, Coffee, MessageSquareHeart } from 'lucide-react';
+import { ArrowRight, Heart, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
 
 export default function DelmontHero({ onApplyClick }) {
@@ -7,11 +7,11 @@ export default function DelmontHero({ onApplyClick }) {
   const headlineRef = useRef(null);
   const leadRef = useRef(null);
   const ctaRef = useRef(null);
-  const mosaicRef = useRef(null);
-  const portraitRef = useRef(null);
-  const promptFragRef = useRef(null);
-  const astroFragRef = useRef(null);
-  const interestFragRef = useRef(null);
+  const cardStageRef = useRef(null);
+  const frontCardRef = useRef(null);
+  const backCardRef = useRef(null);
+  const badgeTopRef = useRef(null);
+  const badgeBottomRef = useRef(null);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -43,52 +43,69 @@ export default function DelmontHero({ onApplyClick }) {
         '-=0.5'
       );
 
-      // 4. Portrait anchor scale & reveal
-      tl.from(
-        portraitRef.current,
-        {
-          scale: 0.94,
-          opacity: 0,
-          duration: 1.1,
-          ease: 'power2.out',
-        },
-        '-=0.7'
-      );
-
-      // 5. Interconnected profile detail fragments
-      tl.from(
-        [promptFragRef.current, astroFragRef.current, interestFragRef.current],
-        {
-          y: 25,
-          scale: 0.92,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.14,
-          ease: 'back.out(1.4)',
-        },
-        '-=0.6'
-      );
-
-      // Continuous subtle out-of-phase floating
-      if (promptFragRef.current) {
-        gsap.to(promptFragRef.current, {
-          y: '-=6',
-          duration: 4.0,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-          delay: 1.0,
-        });
+      // 3. Back Card (Vedic Astrology Kundli) tilt reveal
+      if (backCardRef.current) {
+        tl.from(
+          backCardRef.current,
+          {
+            x: 20,
+            y: 30,
+            opacity: 0,
+            rotation: 0,
+            duration: 1.0,
+            ease: 'power2.out',
+          },
+          '-=0.7'
+        );
       }
 
-      if (astroFragRef.current) {
-        gsap.to(astroFragRef.current, {
-          y: '+=6',
-          duration: 4.6,
+      // 4. Front Card (Authentic Profile & Energy Prompt) reveal
+      if (frontCardRef.current) {
+        tl.from(
+          frontCardRef.current,
+          {
+            y: 40,
+            scale: 0.94,
+            opacity: 0,
+            duration: 1.1,
+            ease: 'power2.out',
+          },
+          '-=0.8'
+        );
+      }
+
+      // 5. Floating pill badges
+      if (badgeTopRef.current && badgeBottomRef.current) {
+        tl.from(
+          [badgeTopRef.current, badgeBottomRef.current],
+          {
+            y: 18,
+            scale: 0.88,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.15,
+            ease: 'back.out(1.5)',
+          },
+          '-=0.5'
+        );
+
+        // Subtle floating animations for the badges
+        gsap.to(badgeTopRef.current, {
+          y: '-=6',
+          duration: 3.8,
           repeat: -1,
           yoyo: true,
           ease: 'sine.inOut',
-          delay: 1.4,
+          delay: 0.8,
+        });
+
+        gsap.to(badgeBottomRef.current, {
+          y: '+=6',
+          duration: 4.4,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: 1.2,
         });
       }
     }, heroRef);
@@ -152,67 +169,49 @@ export default function DelmontHero({ onApplyClick }) {
             </div>
           </div>
 
-          {/* RIGHT: THE ART-DIRECTED PROFILE DETAIL MOSAIC */}
-          <div className="delmont-detail-hero-visual" ref={mosaicRef}>
-            <div className="delmont-profile-mosaic-stage">
-              {/* Central Art-Directed Portrait Window */}
-              <div className="delmont-mosaic-portrait-window" ref={portraitRef}>
+          {/* RIGHT: BUMBLE / TINDER STYLE DUAL-CARD HERO SHOWCASE */}
+          <div className="delmont-detail-hero-visual">
+            <div className="delmont-hero-card-stage" ref={cardStageRef}>
+              <div className="delmont-hero-stage-glow" />
+
+              {/* Back Card: Vedic Astrology Birth Chart & Kundli (Tilted -8deg) */}
+              <div 
+                className="delmont-hero-card is-back-chart" 
+                ref={backCardRef}
+                title="Aura Vedic Birth Chart & Janma Kundli"
+              >
+                <img 
+                  src="/aura/app_screens/real_birthchart_signs.webp" 
+                  alt="Aura Vedic Astrology Birth Chart showing 4 Core Signs and Janma Kundli" 
+                  className="delmont-hero-card-img"
+                  loading="eager"
+                />
+              </div>
+
+              {/* Front Card: Full Uncropped Profile & Energy Prompt */}
+              <div 
+                className="delmont-hero-card is-front-profile" 
+                ref={frontCardRef}
+                title="Aura Authentic Profile Discovery"
+              >
                 <img 
                   src="/aura/app_screens/real_prompt_energy.webp" 
                   alt="Aura Real In-App Profile & Intentional Prompt" 
-                  className="delmont-mosaic-profile-img"
+                  className="delmont-hero-card-img"
                   loading="eager"
                 />
-                <div className="delmont-mosaic-portrait-overlay" />
-                <div className="delmont-mosaic-subject-tag">
-                  <div className="delmont-subject-badge">
-                    <CheckCircle2 size={13} style={{ color: 'var(--delmont-gold)' }} />
-                    <span>Brand Strategist &amp; Stylist</span>
-                  </div>
-                  <span className="delmont-subject-role">Lady Shri Ram College · Long-term relationship</span>
-                </div>
               </div>
 
-              {/* Fragment 1: The Prompt Detail (Top Left) */}
-              <div className="delmont-mosaic-fragment is-prompt" ref={promptFragRef}>
-                <div className="delmont-fragment-header">
-                  <span className="delmont-fragment-label">Aura Prompt</span>
-                  <div className="delmont-fragment-heart-btn" title="Like this specific detail">
-                    <Heart size={14} style={{ color: 'var(--delmont-gold)' }} />
-                  </div>
-                </div>
-                <p className="delmont-fragment-quote">
-                  “The hallmark of a good relationship is... Finding someone who truly matches your energy, sharing comfortable silences, and connecting with intention.”
-                </p>
-                <div className="delmont-fragment-footnote">
-                  <MessageSquareHeart size={12} style={{ color: 'var(--delmont-gold)' }} />
-                  <span>Reply to this thought</span>
-                </div>
+              {/* Floating Pill Badge 1: Top Right */}
+              <div className="delmont-hero-floating-pill is-top-right" ref={badgeTopRef}>
+                <Heart size={14} style={{ color: 'var(--delmont-gold)', fill: 'rgba(200, 157, 94, 0.25)' }} />
+                <span>Verified Match · 83% Synergy</span>
               </div>
 
-              {/* Fragment 2: Astrological Temperament (Bottom Left) */}
-              <div className="delmont-mosaic-fragment is-astrology" ref={astroFragRef}>
-                <div className="delmont-fragment-header">
-                  <span className="delmont-fragment-label">Cosmic Harmony</span>
-                  <span className="delmont-fragment-pill">Natural Fit</span>
-                </div>
-                <div className="delmont-fragment-title">
-                  Pisces Vedic Sun · Sagittarius Moon
-                </div>
-                <p className="delmont-fragment-subtext">
-                  Emotional depth, comfortable silence, and unspoken alignment.
-                </p>
-              </div>
-
-              {/* Fragment 3: The Passion / Habit (Top Right) */}
-              <div className="delmont-mosaic-fragment is-interest" ref={interestFragRef}>
-                <div className="delmont-fragment-header">
-                  <span className="delmont-fragment-label">Lifestyle Alignment</span>
-                  <Coffee size={13} style={{ color: 'var(--delmont-gold)' }} />
-                </div>
-                <p className="delmont-fragment-interest-text">
-                  Curated vinyl listening, bespoke styling &amp; intentional dates.
-                </p>
+              {/* Floating Pill Badge 2: Bottom Left */}
+              <div className="delmont-hero-floating-pill is-bottom-left" ref={badgeBottomRef}>
+                <Sparkles size={14} style={{ color: 'var(--delmont-gold)' }} />
+                <span>Pisces Vedic Sun · Sagittarius Moon</span>
               </div>
             </div>
           </div>

@@ -52,16 +52,16 @@ export default function DelmontVettedSection() {
         <div className="delmont-split-phones">
           <div className="delmont-phone-card is-back">
             <img 
-              src="/aura/app_screens/screen-1.webp" 
-              alt="Aura Welcome Experience" 
+              src="/aura/app_screens/real_birthchart_signs.webp" 
+              alt="Aura Vedic Birth Chart" 
               loading="lazy"
             />
           </div>
 
           <div className="delmont-phone-card is-front">
             <img 
-              src="/aura/app_screens/screen-4.webp" 
-              alt="Aura Deep Chat" 
+              src="/aura/app_screens/real_chat_veronica.webp" 
+              alt="Aura Aligned Chat Connection" 
               loading="lazy"
             />
           </div>
