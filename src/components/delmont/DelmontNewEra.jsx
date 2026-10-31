@@ -51,7 +51,7 @@ export default function DelmontNewEra() {
   const [activeAct, setActiveAct] = useState(0);
   const sectionRef = useRef(null);
   const cardRef = useRef(null);
-  const copyRef = useRef(null);
+  const activeCardRef = useRef(null);
   const imgRef = useRef(null);
   const isFirstRender = useRef(true);
 
@@ -59,39 +59,40 @@ export default function DelmontNewEra() {
     setActiveAct((prev) => (prev === nextIdx ? prev : nextIdx));
   }, []);
 
-  // Subtle crossfade and scale when act changes
+  // Razor-sharp crossfade without subpixel transform blur
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
-    const copyEl = copyRef.current;
-    const imgEl = imgRef.current;
-    if (copyEl) {
-      gsap.fromTo(copyEl,
-        { opacity: 0.3, y: 10 },
-        { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }
+    if (activeCardRef.current) {
+      gsap.fromTo(
+        activeCardRef.current,
+        { opacity: 0.4 },
+        { opacity: 1, duration: 0.28, ease: 'power2.out', clearProps: 'all' }
       );
     }
-    if (imgEl) {
-      gsap.fromTo(imgEl,
-        { opacity: 0.3, scale: 0.98 },
-        { opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out' }
+    if (imgRef.current) {
+      gsap.fromTo(
+        imgRef.current,
+        { opacity: 0.5, scale: 0.98 },
+        { opacity: 1, scale: 1, duration: 0.32, ease: 'power2.out', clearProps: 'all' }
       );
     }
   }, [activeAct]);
 
-  // Entrance reveal on scroll
+  // Entrance reveal on scroll with clearProps to keep text 100% crisp
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.from(copyRef.current, {
-        y: 40,
+      gsap.from('.delmont-cinematic-copy-col', {
+        y: 24,
         opacity: 0,
-        duration: 0.9,
+        duration: 0.8,
         ease: 'power3.out',
+        clearProps: 'all',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 80%',
@@ -101,11 +102,12 @@ export default function DelmontNewEra() {
 
       if (cardRef.current) {
         gsap.from(cardRef.current, {
-          y: 40,
+          y: 24,
           opacity: 0,
-          duration: 1.0,
-          delay: 0.15,
+          duration: 0.9,
+          delay: 0.12,
           ease: 'power3.out',
+          clearProps: 'all',
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top 80%',
@@ -122,75 +124,70 @@ export default function DelmontNewEra() {
 
   return (
     <section className="delmont-cinematic-scroll-section" id="story-experience" ref={sectionRef}>
-        <div className="delmont-cinematic-backdrop-glow" />
+      <div className="delmont-cinematic-backdrop-glow" />
 
-        <div className="delmont-container">
-          <div className="delmont-cinematic-grid">
-            {/* LEFT: PROGRESSIVE NARRATIVE STORYTELLING */}
-            <div className="delmont-cinematic-copy-col" ref={copyRef}>
-              <div className="delmont-hero-pill" style={{ marginBottom: '16px' }}>
-                <span className="delmont-hero-pill-dot" />
-                <span>A New Era of Dating</span>
+      <div className="delmont-container">
+        <div className="delmont-cinematic-grid">
+          {/* LEFT: PROGRESSIVE NARRATIVE STORYTELLING */}
+          <div className="delmont-cinematic-copy-col">
+            <div className="delmont-hero-pill" style={{ marginBottom: '16px' }}>
+              <span className="delmont-hero-pill-dot" />
+              <span>A New Era of Dating</span>
+            </div>
+
+            <h2 className="delmont-cinematic-headline">
+              Dating meets <em>astrology.</em>
+            </h2>
+
+            <p className="delmont-cinematic-subtext">
+              Aura brings together technology, astrology, and human connection to create a dating experience that feels more personal and intentional.
+            </p>
+
+            {/* Progress Stepper Bar */}
+            <div className="delmont-cinematic-act-pills">
+              {SCROLL_ACTS.map((act, idx) => (
+                <button
+                  key={act.act}
+                  type="button"
+                  className={`delmont-act-pill-btn ${activeAct === idx ? 'is-active' : ''}`}
+                  onClick={() => changeAct(idx)}
+                >
+                  <span className="delmont-act-pill-num">{act.act}</span>
+                  <span className="delmont-act-pill-label">{act.phase}</span>
+                </button>
+              ))}
+            </div>
+
+            {/* Crisp Active Act Card */}
+            <div className="delmont-cinematic-active-act-card" ref={activeCardRef}>
+              <div className="delmont-act-phase-tag">
+                {current.act} · {current.phase}
               </div>
-
-              <h2 className="delmont-cinematic-headline" style={{ marginBottom: '12px' }}>
-                Dating meets <em>astrology.</em>
-              </h2>
-
-              <p className="delmont-cinematic-subtext" style={{ marginBottom: '24px' }}>
-                Aura brings together technology, astrology, and human connection to create a dating experience that feels more personal and intentional.
+              <h3 className="delmont-act-headline">
+                {current.headline}
+              </h3>
+              <p className="delmont-act-subtext">
+                {current.subtext}
               </p>
+            </div>
 
-              {/* Progress Stepper Bar */}
-              <div className="delmont-cinematic-act-pills" style={{ marginBottom: '24px' }}>
-                {SCROLL_ACTS.map((act, idx) => (
-                  <button
-                    key={act.act}
-                    type="button"
-                    className={`delmont-act-pill-btn ${activeAct === idx ? 'is-active' : ''}`}
-                    onClick={() => changeAct(idx)}
-                  >
-                    <span>{act.act}</span>
-                    <span className="delmont-act-pill-label">{act.phase}</span>
-                  </button>
-                ))}
-              </div>
-
-              <div className="delmont-cinematic-active-act-card" style={{
-                padding: '24px',
-                borderRadius: '16px',
-                background: 'var(--delmont-glass-bg)',
-                border: '1px solid var(--delmont-border-color)',
-                marginBottom: '20px'
-              }}>
-                <div style={{ fontSize: '0.82rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--delmont-gold-rich)', marginBottom: '8px' }}>
-                  {current.act} · {current.phase}
-                </div>
-                <h3 style={{ fontFamily: 'var(--delmont-font-serif)', fontSize: '1.45rem', color: 'var(--delmont-cream)', marginBottom: '10px' }}>
-                  {current.headline}
-                </h3>
-                <p style={{ color: 'var(--delmont-cream-muted)', fontSize: '0.96rem', lineHeight: '1.6', margin: 0 }}>
-                  {current.subtext}
-                </p>
-              </div>
-
-              {/* Concluding Manifesto Lockup */}
-              <div className="delmont-cinematic-manifesto-box">
-                <p className="delmont-cinematic-quote">
-                  “Swipe with curiosity. Connect with intention. Love with Aura.”
-                </p>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '14px' }}>
-                  <img 
-                    src="/aura/aura-cosmic-logo.webp" 
-                    alt="Aura Logo" 
-                    style={{ height: '32px', width: 'auto', borderRadius: '8px' }}
-                  />
-                  <span style={{ fontSize: '0.84rem', color: 'var(--delmont-cream-muted)', letterSpacing: '0.06em' }}>
-                    Aura Dating · Your cosmic dating companion
-                  </span>
-                </div>
+            {/* Concluding Manifesto Lockup */}
+            <div className="delmont-cinematic-manifesto-box">
+              <p className="delmont-cinematic-quote">
+                “Swipe with curiosity. Connect with intention. Love with Aura.”
+              </p>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '14px' }}>
+                <img 
+                  src="/aura/aura-cosmic-logo.webp" 
+                  alt="Aura Logo" 
+                  style={{ height: '32px', width: 'auto', borderRadius: '8px' }}
+                />
+                <span style={{ fontSize: '0.84rem', color: 'var(--delmont-cream-muted)', letterSpacing: '0.06em' }}>
+                  Aura Dating · Your cosmic dating companion
+                </span>
               </div>
             </div>
+          </div>
 
             {/* RIGHT: CINEMATIC REVELATION DEVICE CANVAS */}
             <div className="delmont-cinematic-visual-col">
