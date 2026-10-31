@@ -17,11 +17,11 @@ const PRODUCT_STEPS = [
     tagline: 'Build your profile.',
     title: 'Create Your Aura',
     description: 'Build your profile and share the details that make you, you.',
-    screen: '/aura/app_screens/screen-1.webp',
-    alt: 'Aura app welcome and profile setup screen',
+    screen: '/aura/app_screens/real_profile_bar.webp',
+    alt: 'Aura profile setup and lifestyle screen',
     featureHighlight: {
-      label: 'Create Your Aura',
-      text: 'Build your profile and share the details that make you, you.',
+      label: 'Authentic Profile',
+      text: 'Share your background, lifestyle, relationship goals, and what grounds you.',
     },
     actionLabel: 'Create Your Aura',
   },
@@ -32,11 +32,11 @@ const PRODUCT_STEPS = [
     tagline: 'Astrological insights.',
     title: 'Discover Your Compatibility',
     description: 'Aura uses astrological insights to help you understand potential compatibility with other users.',
-    screen: '/aura/app_screens/screen-2.webp',
-    alt: 'Aura Vedic birth chart and synastry screen',
+    screen: '/aura/app_screens/real_birthchart_signs.webp',
+    alt: 'Aura Vedic birth chart and 4 core signs screen',
     featureHighlight: {
-      label: 'Astrological Compatibility',
-      text: 'Natal Kundli synastry maps natural emotional and conversational harmony.',
+      label: '4 Core Signs & Kundli',
+      text: 'Vedic Janma Kundali maps Sun, Moon, Rising, and planetary life houses.',
     },
     actionLabel: 'Check Compatibility',
   },
@@ -47,11 +47,11 @@ const PRODUCT_STEPS = [
     tagline: 'Match with your energy.',
     title: 'Find Your Connection',
     description: 'Explore profiles and discover people who may align with your energy and relationship preferences.',
-    screen: '/aura/app_screens/screen-3.webp',
-    alt: 'Aura profile discovery screen showing Anika, 29',
+    screen: '/aura/app_screens/real_prompt_energy.webp',
+    alt: 'Aura profile prompt and energy alignment screen',
     featureHighlight: {
-      label: 'Find Your Connection',
-      text: 'Explore verified profiles, lived habits, and candid prompt reflections.',
+      label: 'Match Your Energy',
+      text: 'Connect over shared values, comfortable silences, and intentional prompts.',
     },
     actionLabel: 'Explore Connections',
   },
@@ -62,11 +62,11 @@ const PRODUCT_STEPS = [
     tagline: 'Connect and chat.',
     title: 'Start Something Real',
     description: 'Connect, chat, and see where the chemistry takes you.',
-    screen: '/aura/app_screens/screen-4.webp',
-    alt: 'Aura private chat with astrological icebreakers',
+    screen: '/aura/app_screens/real_chat_veronica.webp',
+    alt: 'Aura private chat with Veronica showing cosmic connection',
     featureHighlight: {
-      label: 'Start Something Real',
-      text: 'Connect, chat, and see where the chemistry takes you.',
+      label: 'Aligned Chemistry',
+      text: 'Start meaningful conversations in an end-to-end encrypted private celestial space.',
     },
     actionLabel: 'Join the Waitlist',
   },
@@ -208,7 +208,6 @@ export default function DelmontHowItWorks({ onStepClick }) {
 
               {/* Realistic Smartphone Frame */}
               <div className="delmont-story-phone-chassis" ref={deviceRef}>
-                <div className="delmont-phone-island" />
                 <div className="delmont-phone-screen-container">
                   <img
                     key={current.id}

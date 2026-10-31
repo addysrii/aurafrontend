@@ -34,6 +34,18 @@ export default function SubpageLayout({
     }
   }, [theme]);
 
+  useEffect(() => {
+    // Ensure parent scroll context allows sticky sidebar
+    const prevHtmlOverflow = document.documentElement.style.overflowX;
+    const prevBodyOverflow = document.body.style.overflowX;
+    document.documentElement.style.overflowX = 'visible';
+    document.body.style.overflowX = 'visible';
+    return () => {
+      document.documentElement.style.overflowX = prevHtmlOverflow;
+      document.body.style.overflowX = prevBodyOverflow;
+    };
+  }, []);
+
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };

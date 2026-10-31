@@ -1460,31 +1460,33 @@ body[data-theme="light"],
   flex: 1;
 }
 
+.delmont-subpage-shell {
+  overflow: visible !important;
+  overflow-x: visible !important;
+}
+
 .delmont-subpage-grid {
   display: grid;
   grid-template-columns: 280px 1fr;
   gap: 60px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .delmont-subpage-sidebar {
-  position: -webkit-sticky;
-  position: sticky;
-  top: 100px;
-  align-self: start;
-  height: fit-content;
+  position: relative;
+  height: 100%;
   z-index: 20;
 }
 
 .delmont-subpage-toc-card {
   position: -webkit-sticky;
   position: sticky;
-  top: 100px;
+  top: 110px;
   background: var(--delmont-bg-card);
   border: 1px solid var(--delmont-border-subtle);
   border-radius: 16px;
   padding: 24px;
-  max-height: calc(100vh - 120px);
+  max-height: calc(100vh - 140px);
   overflow-y: auto;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
   scrollbar-width: thin;
@@ -1511,12 +1513,13 @@ body[data-theme="light"],
 
 .delmont-subpage-toc-list a {
   display: block;
-  padding: 8px 12px;
+  padding: 10px 14px;
   font-size: 0.88rem;
   color: var(--delmont-cream-dim);
   text-decoration: none;
-  border-radius: 8px;
-  border-left: 2px solid transparent;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
   transition: all 0.2s ease;
   line-height: 1.4;
 }
@@ -1528,9 +1531,10 @@ body[data-theme="light"],
 
 .delmont-subpage-toc-list a.is-active {
   color: var(--delmont-gold);
-  background: var(--delmont-item-hover);
-  border-left-color: var(--delmont-gold);
-  font-weight: 500;
+  background: rgba(224, 168, 56, 0.08);
+  border: 1px solid rgba(224, 168, 56, 0.35);
+  border-left: 3px solid var(--delmont-gold);
+  font-weight: 600;
 }
 
 /* Main Prose Content */
@@ -1779,15 +1783,7 @@ body[data-theme="light"],
 }
 
 .delmont-phone-island {
-  position: absolute;
-  top: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 76px;
-  height: 18px;
-  background: #000000;
-  border-radius: 12px;
-  z-index: 10;
+  display: none !important;
 }
 
 .delmont-hero-float-card {
@@ -3209,16 +3205,16 @@ body[data-theme="light"],
 
 .delmont-story-callout {
   position: absolute;
-  background: var(--delmont-header-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--delmont-bg-elevated);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--delmont-border);
-  border-radius: 14px;
-  padding: 12px 16px;
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+  border-radius: 20px;
+  padding: 14px 20px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28), 0 0 24px rgba(200, 157, 94, 0.12);
   z-index: 5;
-  width: 220px;
-  transition: all 0.4s ease;
+  width: 230px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   text-align: left;
 }
 
@@ -3266,19 +3262,21 @@ body[data-theme="light"],
 }
 
 .delmont-story-phone-chassis {
-  width: 270px;
-  border-radius: 42px;
+  width: clamp(270px, 24vw, 300px);
+  border-radius: 46px;
   overflow: hidden;
-  border: 4px solid var(--delmont-phone-border);
+  border: 5px solid var(--delmont-phone-border);
   background: var(--delmont-phone-bg);
   box-shadow: var(--delmont-phone-shadow);
   position: relative;
   z-index: 2;
+  transition: transform 0.4s ease;
 }
 
 .delmont-phone-screen-container {
   position: relative;
   width: 100%;
+  border-radius: 40px;
   overflow: hidden;
 }
 
@@ -4277,18 +4275,19 @@ body[data-theme="light"],
   position: absolute;
   top: 18%;
   left: -28px;
-  background: var(--delmont-header-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--delmont-bg-elevated);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--delmont-border);
-  border-radius: 14px;
-  padding: 12px 16px;
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+  border-radius: 20px;
+  padding: 14px 20px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28), 0 0 24px rgba(200, 157, 94, 0.12);
   z-index: 5;
   display: flex;
   flex-direction: column;
   text-align: left;
-  max-width: 220px;
+  max-width: 230px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (max-width: 540px) {
@@ -4315,10 +4314,10 @@ body[data-theme="light"],
 }
 
 .delmont-cinematic-phone-chassis {
-  width: 270px;
-  border-radius: 42px;
+  width: clamp(270px, 24vw, 300px);
+  border-radius: 46px;
   overflow: hidden;
-  border: 4px solid var(--delmont-phone-border);
+  border: 5px solid var(--delmont-phone-border);
   background: var(--delmont-phone-bg);
   box-shadow: var(--delmont-phone-shadow);
   position: relative;

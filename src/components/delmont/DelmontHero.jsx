@@ -158,8 +158,8 @@ export default function DelmontHero({ onApplyClick }) {
               {/* Central Art-Directed Portrait Window */}
               <div className="delmont-mosaic-portrait-window" ref={portraitRef}>
                 <img 
-                  src="/aura/app_screens/screen-3.webp" 
-                  alt="Anika, 29 · Profile Discovery on Aura" 
+                  src="/aura/app_screens/real_prompt_energy.webp" 
+                  alt="Aura Real In-App Profile & Intentional Prompt" 
                   className="delmont-mosaic-profile-img"
                   loading="eager"
                 />
@@ -167,22 +167,22 @@ export default function DelmontHero({ onApplyClick }) {
                 <div className="delmont-mosaic-subject-tag">
                   <div className="delmont-subject-badge">
                     <CheckCircle2 size={13} style={{ color: 'var(--delmont-gold)' }} />
-                    <span>Anika, 29 · San Francisco</span>
+                    <span>Brand Strategist &amp; Stylist</span>
                   </div>
-                  <span className="delmont-subject-role">Specialty Coffee Roaster</span>
+                  <span className="delmont-subject-role">Lady Shri Ram College · Long-term relationship</span>
                 </div>
               </div>
 
               {/* Fragment 1: The Prompt Detail (Top Left) */}
               <div className="delmont-mosaic-fragment is-prompt" ref={promptFragRef}>
                 <div className="delmont-fragment-header">
-                  <span className="delmont-fragment-label">Anika’s Prompt</span>
+                  <span className="delmont-fragment-label">Aura Prompt</span>
                   <div className="delmont-fragment-heart-btn" title="Like this specific detail">
                     <Heart size={14} style={{ color: 'var(--delmont-gold)' }} />
                   </div>
                 </div>
                 <p className="delmont-fragment-quote">
-                  “Hallmark of a great connection: Comfortable silence over morning espresso.”
+                  “The hallmark of a good relationship is... Finding someone who truly matches your energy, sharing comfortable silences, and connecting with intention.”
                 </p>
                 <div className="delmont-fragment-footnote">
                   <MessageSquareHeart size={12} style={{ color: 'var(--delmont-gold)' }} />
@@ -197,21 +197,21 @@ export default function DelmontHero({ onApplyClick }) {
                   <span className="delmont-fragment-pill">Natural Fit</span>
                 </div>
                 <div className="delmont-fragment-title">
-                  Moon in Pisces · Intuitive Water
+                  Pisces Vedic Sun · Sagittarius Moon
                 </div>
                 <p className="delmont-fragment-subtext">
-                  Emotional safety, quiet understanding, and unspoken comfort.
+                  Emotional depth, comfortable silence, and unspoken alignment.
                 </p>
               </div>
 
               {/* Fragment 3: The Passion / Habit (Top Right) */}
               <div className="delmont-mosaic-fragment is-interest" ref={interestFragRef}>
                 <div className="delmont-fragment-header">
-                  <span className="delmont-fragment-label">Quiet Habit</span>
+                  <span className="delmont-fragment-label">Lifestyle Alignment</span>
                   <Coffee size={13} style={{ color: 'var(--delmont-gold)' }} />
                 </div>
                 <p className="delmont-fragment-interest-text">
-                  Single-origin pour-overs & Sunday vinyl listening.
+                  Curated vinyl listening, bespoke styling &amp; intentional dates.
                 </p>
               </div>
             </div>

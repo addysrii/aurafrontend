@@ -234,16 +234,16 @@ export default function DelmontCompatibility({ onJoinClick }) {
               {/* Natal Chart Screen Snippet */}
               <div className="delmont-chart-preview-row">
                 <img
-                  src="/aura/app_screens/screen-2.webp"
-                  alt="Aura Birth Chart and Synastry Breakdown"
+                  src="/aura/app_screens/real_synastry_veronica.webp"
+                  alt="Aura 36 Guna Milan and Planetary Synastry Breakdown"
                   className="delmont-chart-thumb"
                 />
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--delmont-cream)', marginBottom: '4px' }}>
-                    Rooted in Real Birth Charts
+                    Rooted in 36 Guna Milan &amp; Vedic Synastry
                   </div>
                   <div style={{ fontSize: '0.78rem', color: 'var(--delmont-cream-muted)', lineHeight: 1.45 }}>
-                    Your exact birth time and place map planetary houses, revealing the deeper truth behind your connection.
+                    Your exact birth time and place map planetary houses, Mulank numerology, and Ashtakoot Milan, revealing the deeper truth behind your connection.
                   </div>
                 </div>
               </div>

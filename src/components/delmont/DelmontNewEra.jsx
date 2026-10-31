@@ -10,40 +10,40 @@ const SCROLL_ACTS = [
     phase: 'Curiosity',
     headline: 'Swipe with curiosity.',
     subtext: 'A real, unhurried portrait. No endless swiping on superficial facades. Just authentic people who truly align with your energy.',
-    image: '/aura/app_screens/screen-3.webp',
-    imageAlt: 'Aura profile discovery screen showing Anika, 29',
-    highlightTag: 'Authentic Discovery',
-    highlightDetail: 'Anika, 29 · 83% Match',
+    image: '/aura/app_screens/real_profile_bar.webp',
+    imageAlt: 'Aura profile discovery showing authentic profile card and swipe buttons',
+    highlightTag: 'Swipe With Curiosity',
+    highlightDetail: 'Authentic Profile',
   },
   {
     act: '02',
     phase: 'Compatibility',
     headline: 'Your birth chart. Your compatibility.',
     subtext: 'Aura uses astrological insights to help you understand potential harmony — exploring love, communication, emotional depth, and long-term potential before you take the next step.',
-    image: '/aura/app_screens/screen-2.webp',
-    imageAlt: 'Aura Vedic astrology birth chart and synastry screen',
-    highlightTag: 'Cosmic Harmony',
-    highlightDetail: 'Vedic Janma Kundali',
+    image: '/aura/app_screens/real_birthchart_signs.webp',
+    imageAlt: 'Aura Vedic astrology birth chart showing 4 Core Signs and Life Houses',
+    highlightTag: 'Vedic Astrology',
+    highlightDetail: '4 Core Signs & Kundli',
   },
   {
     act: '03',
     phase: 'Intention',
     headline: 'Connect with intention.',
-    subtext: 'Dating shouldn’t be about collecting matches. It should be about finding the right people to connect with — skip generic openers with thoughtful synastry intuition and real conversation.',
-    image: '/aura/app_screens/screen-4.webp',
-    imageAlt: 'Aura in-app chat with thoughtful cosmic openers',
-    highlightTag: 'Connect With Intention',
-    highlightDetail: 'Thoughtful Cosmic Openers',
+    subtext: 'Dating shouldn’t be about collecting matches. It should be about finding the right people to connect with — explore 36 Guna Ashtakoot Milan, planetary dynamics, and numerological balance.',
+    image: '/aura/app_screens/real_synastry_veronica.webp',
+    imageAlt: 'Aura Cosmic Synastry report showing 36 Guna Milan and planetary harmony',
+    highlightTag: '36 Guna Milan',
+    highlightDetail: 'Cosmic Synastry',
   },
   {
     act: '04',
     phase: 'Love with Aura',
     headline: 'Where compatibility meets the cosmos.',
     subtext: 'Aura brings together technology, astrology, and human connection to create a dating experience that feels personal, meaningful, and grounded in something real.',
-    image: '/aura/app_screens/screen-1.webp',
-    imageAlt: 'Aura Cosmic Dating - Dating with a higher perspective',
-    highlightTag: 'Love with Aura',
-    highlightDetail: 'A Higher Perspective',
+    image: '/aura/app_screens/real_chat_veronica.webp',
+    imageAlt: 'Aura in-app chat with Veronica showing aligned celestial connection',
+    highlightTag: 'Cosmic Connection',
+    highlightDetail: 'Stars Truly Aligned',
   },
 ];
 
@@ -200,7 +200,6 @@ export default function DelmontNewEra() {
 
                 {/* Titanium Phone Screen Container */}
                 <div className="delmont-cinematic-phone-chassis">
-                  <div className="delmont-phone-island" />
                   <div className="delmont-phone-screen-container">
                     <img 
                       ref={imgRef}
