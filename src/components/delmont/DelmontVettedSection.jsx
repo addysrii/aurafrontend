@@ -52,8 +52,8 @@ export default function DelmontVettedSection() {
         <div className="delmont-split-phones">
           <div className="delmont-phone-card is-back">
             <img 
-              src="/aura/app_screens/real_birthchart_signs.webp" 
-              alt="Aura Vedic Birth Chart" 
+              src="/aura/app_screens/create_aura_welcome.webp" 
+              alt="Aura Welcome & Create Your Aura" 
               loading="lazy"
             />
           </div>
