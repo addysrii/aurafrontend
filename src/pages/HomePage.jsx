@@ -21,12 +21,18 @@ export default function HomePage() {
       if (urlTheme === 'light' || urlTheme === 'dark') {
         return urlTheme;
       }
-      return localStorage.getItem('aura_theme') || 'dark';
+      // Check for user-chosen theme; default to 'light'
+      const savedUserTheme = localStorage.getItem('aura_user_theme');
+      if (savedUserTheme === 'light' || savedUserTheme === 'dark') {
+        return savedUserTheme;
+      }
+      return 'light';
     }
-    return 'dark';
+    return 'light';
   });
 
   useEffect(() => {
+    localStorage.setItem('aura_user_theme', theme);
     localStorage.setItem('aura_theme', theme);
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('data-theme', theme);

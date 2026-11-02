@@ -8,8 +8,6 @@ export default function DelmontHero({ onApplyClick }) {
   const leadRef = useRef(null);
   const ctaRef = useRef(null);
   const cardStageRef = useRef(null);
-  const frontCardRef = useRef(null);
-  const backCardRef = useRef(null);
   const badgeTopRef = useRef(null);
   const badgeBottomRef = useRef(null);
 
@@ -43,38 +41,22 @@ export default function DelmontHero({ onApplyClick }) {
         '-=0.5'
       );
 
-      // 3. Back Card (Vedic Astrology Kundli) tilt reveal
-      if (backCardRef.current) {
+      // 3. Card Stage entrance (Smooth rise & fade-in without touching card-level transforms)
+      if (cardStageRef.current) {
         tl.from(
-          backCardRef.current,
+          cardStageRef.current,
           {
-            x: 20,
-            y: 30,
+            y: 35,
             opacity: 0,
-            rotation: 0,
             duration: 1.0,
             ease: 'power2.out',
+            clearProps: 'all',
           },
-          '-=0.7'
+          '-=0.6'
         );
       }
 
-      // 4. Front Card (Authentic Profile & Energy Prompt) reveal
-      if (frontCardRef.current) {
-        tl.from(
-          frontCardRef.current,
-          {
-            y: 40,
-            scale: 0.94,
-            opacity: 0,
-            duration: 1.1,
-            ease: 'power2.out',
-          },
-          '-=0.8'
-        );
-      }
-
-      // 5. Floating pill badges
+      // 4. Floating pill badges
       if (badgeTopRef.current && badgeBottomRef.current) {
         tl.from(
           [badgeTopRef.current, badgeBottomRef.current],
@@ -174,10 +156,9 @@ export default function DelmontHero({ onApplyClick }) {
             <div className="delmont-hero-card-stage" ref={cardStageRef}>
               <div className="delmont-hero-stage-glow" />
 
-              {/* Back Card: Vedic Astrology Birth Chart & Kundli (Tilted -8deg) */}
+              {/* Left Card: Vedic Astrology Birth Chart & Kundli */}
               <div 
-                className="delmont-hero-card is-back-chart" 
-                ref={backCardRef}
+                className="delmont-hero-card is-chart-card" 
                 title="Aura Vedic Birth Chart & Janma Kundli"
               >
                 <img 
@@ -188,10 +169,9 @@ export default function DelmontHero({ onApplyClick }) {
                 />
               </div>
 
-              {/* Front Card: Full Uncropped Profile & Energy Prompt */}
+              {/* Right Card: Full Profile & Energy Prompt */}
               <div 
-                className="delmont-hero-card is-front-profile" 
-                ref={frontCardRef}
+                className="delmont-hero-card is-profile-card" 
                 title="Aura Authentic Profile Discovery"
               >
                 <img 

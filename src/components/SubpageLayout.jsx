@@ -14,9 +14,18 @@ export default function SubpageLayout({
 }) {
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('aura_theme') || 'dark';
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlTheme = urlParams.get('theme');
+      if (urlTheme === 'light' || urlTheme === 'dark') {
+        return urlTheme;
+      }
+      const savedUserTheme = localStorage.getItem('aura_user_theme');
+      if (savedUserTheme === 'light' || savedUserTheme === 'dark') {
+        return savedUserTheme;
+      }
+      return 'light';
     }
-    return 'dark';
+    return 'light';
   });
 
   const [activeSection, setActiveSection] = useState(toc[0]?.id || '');
@@ -27,6 +36,7 @@ export default function SubpageLayout({
   }, [location.pathname]);
 
   useEffect(() => {
+    localStorage.setItem('aura_user_theme', theme);
     localStorage.setItem('aura_theme', theme);
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('data-theme', theme);

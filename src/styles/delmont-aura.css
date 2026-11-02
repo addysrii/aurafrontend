@@ -19,44 +19,13 @@
 }
 
 /* =========================================================================
-   DARK THEME (Default / True Neutral Black Luxury)
+   LIGHT THEME (Default / Warm Editorial Luxury Cream & White)
    ========================================================================= */
 :root,
-[data-theme="dark"],
 .delmont-aura-shell,
-.delmont-aura-shell[data-theme="dark"] {
-  --delmont-bg: #000000;
-  --delmont-bg-elevated: #0C0C0C;
-  --delmont-bg-card: #141414;
-  --delmont-bg-input: #1B1B1B;
-  --delmont-header-bg: rgba(0, 0, 0, 0.88);
-
-  --delmont-cream: #FFFFFF;
-  --delmont-cream-muted: #B3B3B3;
-  --delmont-cream-dim: #737373;
-
-  --delmont-border: rgba(200, 157, 94, 0.22);
-  --delmont-border-subtle: rgba(255, 255, 255, 0.1);
-  --delmont-item-hover: rgba(200, 157, 94, 0.06);
-
-  --delmont-phone-border: #262626;
-  --delmont-phone-bg: #0D0D0D;
-  --delmont-phone-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.95), 0 0 35px rgba(200, 157, 94, 0.12);
-
-  --delmont-hero-radial: radial-gradient(circle at 75% 30%, rgba(200, 157, 94, 0.08) 0%, transparent 60%);
-  --delmont-apply-radial: radial-gradient(circle at 50% 30%, rgba(200, 157, 94, 0.07) 0%, transparent 70%);
-  
-  --delmont-city-overlay: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
-  --delmont-badge-bg: rgba(255, 255, 255, 0.05);
-  --delmont-badge-border: rgba(255, 255, 255, 0.15);
-}
-
-/* =========================================================================
-   LIGHT THEME (Warm Editorial Luxury Cream & White)
-   ========================================================================= */
+[data-theme="light"],
 html[data-theme="light"],
 body[data-theme="light"],
-[data-theme="light"],
 .delmont-aura-shell[data-theme="light"] {
   --delmont-bg: #FAF7F2;
   --delmont-bg-elevated: #F2ECE1;
@@ -82,6 +51,39 @@ body[data-theme="light"],
   --delmont-city-overlay: linear-gradient(to top, rgba(18, 18, 18, 0.88), transparent);
   --delmont-badge-bg: rgba(0, 0, 0, 0.04);
   --delmont-badge-border: rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================================================
+   DARK THEME (True Neutral Black Luxury)
+   ========================================================================= */
+[data-theme="dark"],
+html[data-theme="dark"],
+body[data-theme="dark"],
+.delmont-aura-shell[data-theme="dark"] {
+  --delmont-bg: #000000;
+  --delmont-bg-elevated: #0C0C0C;
+  --delmont-bg-card: #141414;
+  --delmont-bg-input: #1B1B1B;
+  --delmont-header-bg: rgba(0, 0, 0, 0.88);
+
+  --delmont-cream: #FFFFFF;
+  --delmont-cream-muted: #B3B3B3;
+  --delmont-cream-dim: #737373;
+
+  --delmont-border: rgba(200, 157, 94, 0.22);
+  --delmont-border-subtle: rgba(255, 255, 255, 0.1);
+  --delmont-item-hover: rgba(200, 157, 94, 0.06);
+
+  --delmont-phone-border: #262626;
+  --delmont-phone-bg: #0D0D0D;
+  --delmont-phone-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.95), 0 0 35px rgba(200, 157, 94, 0.12);
+
+  --delmont-hero-radial: radial-gradient(circle at 75% 30%, rgba(200, 157, 94, 0.08) 0%, transparent 60%);
+  --delmont-apply-radial: radial-gradient(circle at 50% 30%, rgba(200, 157, 94, 0.07) 0%, transparent 70%);
+  
+  --delmont-city-overlay: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
+  --delmont-badge-bg: rgba(255, 255, 255, 0.05);
+  --delmont-badge-border: rgba(255, 255, 255, 0.15);
 }
 
 /* Base Body & Layout */
@@ -3687,7 +3689,7 @@ body[data-theme="light"],
 .delmont-hero-card-stage {
   position: relative;
   width: 100%;
-  max-width: 440px;
+  max-width: 480px;
   min-height: 640px;
   display: flex;
   justify-content: center;
@@ -3696,15 +3698,15 @@ body[data-theme="light"],
 
 @media (max-width: 768px) {
   .delmont-hero-card-stage {
-    max-width: 330px;
-    min-height: 540px;
+    max-width: 340px;
+    min-height: 520px;
   }
 }
 
 .delmont-hero-stage-glow {
   position: absolute;
-  inset: -10%;
-  background: radial-gradient(circle at 50% 45%, var(--delmont-gold-glow) 0%, transparent 65%);
+  inset: -15%;
+  background: radial-gradient(circle at 50% 50%, var(--delmont-gold-glow) 0%, transparent 68%);
   filter: blur(48px);
   pointer-events: none;
   z-index: 0;
@@ -3712,21 +3714,27 @@ body[data-theme="light"],
 
 .delmont-hero-card {
   position: absolute;
-  width: clamp(270px, 24vw, 320px);
+  width: clamp(255px, 22vw, 290px);
   aspect-ratio: 471 / 1024;
-  border-radius: 28px;
+  border-radius: 26px;
   overflow: hidden;
-  background: var(--delmont-bg-elevated);
-  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.45), 0 0 30px rgba(200, 157, 94, 0.1);
+  background: var(--delmont-bg-card);
   border: 1px solid var(--delmont-border);
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.45), 0 0 25px rgba(200, 157, 94, 0.08);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
+html[data-theme="light"] .delmont-hero-card,
+body[data-theme="light"] .delmont-hero-card {
+  box-shadow: 0 24px 60px -15px rgba(44, 24, 16, 0.14), 0 0 30px rgba(200, 157, 94, 0.1);
+  border: 1px solid rgba(200, 157, 94, 0.32);
+}
+
 @media (max-width: 768px) {
   .delmont-hero-card {
-    width: clamp(240px, 68vw, 280px);
+    width: clamp(205px, 54vw, 245px);
   }
 }
 
@@ -3741,31 +3749,40 @@ body[data-theme="light"],
   -webkit-backface-visibility: hidden;
 }
 
-/* Back Card: Vedic Astrology Birth Chart & Janma Kundli (Tilted -8deg) */
-.delmont-hero-card.is-back-chart {
+/* Left Card: Vedic Astrology Birth Chart & Janma Kundli (Stable z-index: 1) */
+.delmont-hero-card.is-chart-card {
   z-index: 1;
-  transform: translate(-30px, -10px) rotate(-8deg) scale(0.95);
-  opacity: 0.88;
+  transform: translate(-46px, -12px) rotate(-4deg);
 }
 
-.delmont-hero-card.is-back-chart:hover {
-  transform: translate(-38px, -14px) rotate(-10deg) scale(0.97);
-  opacity: 1;
-  z-index: 3;
-}
-
-/* Front Card: Uncropped Profile & Energy Match Prompt (Upright, Focused) */
-.delmont-hero-card.is-front-profile {
+/* Right Card: Full Profile & Intentional Prompt (Stable z-index: 2 in front) */
+.delmont-hero-card.is-profile-card {
   z-index: 2;
-  transform: translate(16px, 14px) rotate(0deg) scale(1);
-  opacity: 1;
-  box-shadow: 0 35px 80px -15px rgba(0, 0, 0, 0.55), 0 0 45px rgba(200, 157, 94, 0.18);
-  border: 1px solid rgba(224, 168, 56, 0.4);
+  transform: translate(46px, 16px) rotate(3deg);
+  box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.55), 0 0 35px rgba(200, 157, 94, 0.16);
 }
 
-.delmont-hero-card.is-front-profile:hover {
-  transform: translate(16px, 6px) scale(1.02);
-  box-shadow: 0 40px 95px -15px rgba(0, 0, 0, 0.65), 0 0 55px rgba(200, 157, 94, 0.25);
+html[data-theme="light"] .delmont-hero-card.is-profile-card {
+  box-shadow: 0 30px 70px -15px rgba(44, 24, 16, 0.2), 0 0 35px rgba(200, 157, 94, 0.15);
+}
+
+/* Smooth Splay Lift on Stage Hover - NEVER SWAP Z-INDEX */
+.delmont-hero-card-stage:hover .delmont-hero-card.is-chart-card {
+  transform: translate(-60px, -18px) rotate(-6deg);
+  box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.5), 0 0 30px rgba(200, 157, 94, 0.14);
+}
+
+.delmont-hero-card-stage:hover .delmont-hero-card.is-profile-card {
+  transform: translate(58px, 10px) rotate(4deg) scale(1.02);
+  box-shadow: 0 38px 85px -15px rgba(0, 0, 0, 0.65), 0 0 45px rgba(200, 157, 94, 0.22);
+}
+
+html[data-theme="light"] .delmont-hero-card-stage:hover .delmont-hero-card.is-chart-card {
+  box-shadow: 0 28px 65px -12px rgba(44, 24, 16, 0.18), 0 0 30px rgba(200, 157, 94, 0.12);
+}
+
+html[data-theme="light"] .delmont-hero-card-stage:hover .delmont-hero-card.is-profile-card {
+  box-shadow: 0 38px 85px -15px rgba(44, 24, 16, 0.25), 0 0 45px rgba(200, 157, 94, 0.2);
 }
 
 /* Minimalist Bumble/Hinge Style Translucent Badges */
@@ -3793,19 +3810,20 @@ body[data-theme="light"],
 
 html[data-theme="light"] .delmont-hero-floating-pill,
 body[data-theme="light"] .delmont-hero-floating-pill {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   color: #1A1612;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(200, 157, 94, 0.35);
+  box-shadow: 0 12px 30px rgba(44, 24, 16, 0.12);
 }
 
 .delmont-hero-floating-pill.is-top-right {
-  top: 14px;
-  right: -16px;
+  top: -8px;
+  right: 10px;
 }
 
 .delmont-hero-floating-pill.is-bottom-left {
-  bottom: 24px;
-  left: -20px;
+  bottom: -10px;
+  left: 10px;
 }
 
 @media (max-width: 768px) {
