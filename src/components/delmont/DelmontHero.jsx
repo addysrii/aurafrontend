@@ -41,7 +41,7 @@ export default function DelmontHero({ onApplyClick }) {
         '-=0.5'
       );
 
-      // 3. Card Stage entrance (Smooth rise & fade-in without touching card-level transforms)
+      // 3. Card Stage entrance (Smooth rise & fade-in)
       if (cardStageRef.current) {
         tl.from(
           cardStageRef.current,
@@ -151,47 +151,49 @@ export default function DelmontHero({ onApplyClick }) {
             </div>
           </div>
 
-          {/* RIGHT: BUMBLE / TINDER STYLE DUAL-CARD HERO SHOWCASE */}
+          {/* RIGHT: SEAMLESS INTERACTIVE HOVER HERO CARD */}
           <div className="delmont-detail-hero-visual">
             <div className="delmont-hero-card-stage" ref={cardStageRef}>
               <div className="delmont-hero-stage-glow" />
 
-              {/* Left Card: Vedic Astrology Birth Chart & Kundli */}
-              <div 
-                className="delmont-hero-card is-chart-card" 
-                title="Aura Vedic Birth Chart & Janma Kundli"
-              >
-                <img 
-                  src="/aura/app_screens/real_birthchart_signs.webp" 
-                  alt="Aura Vedic Astrology Birth Chart showing 4 Core Signs and Janma Kundli" 
-                  className="delmont-hero-card-img"
-                  loading="eager"
-                />
-              </div>
+              {/* Tactile Ghost Back Card for Realistic Deck Depth */}
+              <div className="delmont-hero-ghost-card" aria-hidden="true" />
 
-              {/* Right Card: Full Profile & Energy Prompt */}
-              <div 
-                className="delmont-hero-card is-profile-card" 
-                title="Aura Authentic Profile Discovery"
-              >
-                <img 
-                  src="/aura/app_screens/real_prompt_energy.webp" 
-                  alt="Aura Real In-App Profile & Intentional Prompt" 
-                  className="delmont-hero-card-img"
-                  loading="eager"
-                />
+              {/* Main Interactive Card: Perfectly Overlapping Layers */}
+              <div className="delmont-hero-interactive-card" title="Hover to view Vedic Astrology Birth Chart">
+                {/* 1. Default Image: Authentic Profile & Energy Alignment */}
+                <div className="delmont-hero-card-layer is-front-layer">
+                  <img 
+                    src="/aura/app_screens/real_prompt_energy.webp" 
+                    alt="Aura Real In-App Profile & Intentional Prompt" 
+                    className="delmont-hero-card-img"
+                    loading="eager"
+                  />
+                </div>
+
+                {/* 2. Hover Image: Vedic Astrology Birth Chart & Janma Kundli (Exact 1:1 Overlap) */}
+                <div className="delmont-hero-card-layer is-hover-layer">
+                  <img 
+                    src="/aura/app_screens/real_birthchart_signs.webp" 
+                    alt="Aura Vedic Astrology Birth Chart showing 4 Core Signs and Janma Kundli" 
+                    className="delmont-hero-card-img"
+                    loading="eager"
+                  />
+                </div>
               </div>
 
               {/* Floating Pill Badge 1: Top Right */}
               <div className="delmont-hero-floating-pill is-top-right" ref={badgeTopRef}>
                 <Heart size={14} style={{ color: 'var(--delmont-gold)', fill: 'rgba(200, 157, 94, 0.25)' }} />
-                <span>Verified Match · 83% Synergy</span>
+                <span className="pill-text-default">Verified Match · 83% Synergy</span>
+                <span className="pill-text-hover">Cosmic Synastry Aligned</span>
               </div>
 
               {/* Floating Pill Badge 2: Bottom Left */}
               <div className="delmont-hero-floating-pill is-bottom-left" ref={badgeBottomRef}>
                 <Sparkles size={14} style={{ color: 'var(--delmont-gold)' }} />
-                <span>Pisces Vedic Sun · Sagittarius Moon</span>
+                <span className="pill-text-default">Pisces Vedic Sun · Sagittarius Moon</span>
+                <span className="pill-text-hover">Janma Kundli · 4 Core Signs</span>
               </div>
             </div>
           </div>

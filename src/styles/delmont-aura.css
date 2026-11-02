@@ -3686,19 +3686,32 @@ body[data-theme="dark"],
   width: 100%;
 }
 
+/* =========================================================================
+   AURA HERO SIGNATURE INTERACTIVE CARD (Hover Image Transition)
+   ========================================================================= */
+
+.delmont-detail-hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
 .delmont-hero-card-stage {
   position: relative;
   width: 100%;
-  max-width: 480px;
+  max-width: 440px;
   min-height: 640px;
   display: flex;
   justify-content: center;
   align-items: center;
+  cursor: pointer;
 }
 
 @media (max-width: 768px) {
   .delmont-hero-card-stage {
-    max-width: 340px;
+    max-width: 320px;
     min-height: 520px;
   }
 }
@@ -3712,30 +3725,108 @@ body[data-theme="dark"],
   z-index: 0;
 }
 
-.delmont-hero-card {
+/* Subtle Tactile Deck Backing for Authentic Bumble Card Feel */
+.delmont-hero-ghost-card {
   position: absolute;
-  width: clamp(255px, 22vw, 290px);
+  width: clamp(265px, 23vw, 305px);
   aspect-ratio: 471 / 1024;
-  border-radius: 26px;
+  border-radius: 28px;
+  background: var(--delmont-bg-elevated);
+  border: 1px solid var(--delmont-border-subtle);
+  transform: translate(14px, 16px) rotate(4deg);
+  opacity: 0.6;
+  z-index: 1;
+  pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+}
+
+html[data-theme="light"] .delmont-hero-ghost-card {
+  background: #EFE8DC;
+  border-color: rgba(200, 157, 94, 0.2);
+  box-shadow: 0 15px 35px rgba(44, 24, 16, 0.08);
+}
+
+.delmont-hero-card-stage:hover .delmont-hero-ghost-card {
+  transform: translate(20px, 22px) rotate(6deg);
+  opacity: 0.8;
+}
+
+/* Main Interactive Card (Exact same bounding box for both screens) */
+.delmont-hero-interactive-card {
+  position: relative;
+  width: clamp(275px, 24vw, 315px);
+  aspect-ratio: 471 / 1024;
+  border-radius: 28px;
   overflow: hidden;
   background: var(--delmont-bg-card);
   border: 1px solid var(--delmont-border);
-  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.45), 0 0 25px rgba(200, 157, 94, 0.08);
+  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.45), 0 0 30px rgba(200, 157, 94, 0.1);
+  z-index: 2;
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
-html[data-theme="light"] .delmont-hero-card,
-body[data-theme="light"] .delmont-hero-card {
-  box-shadow: 0 24px 60px -15px rgba(44, 24, 16, 0.14), 0 0 30px rgba(200, 157, 94, 0.1);
-  border: 1px solid rgba(200, 157, 94, 0.32);
+html[data-theme="light"] .delmont-hero-interactive-card {
+  box-shadow: 0 24px 60px -15px rgba(44, 24, 16, 0.16), 0 0 30px rgba(200, 157, 94, 0.12);
+  border: 1px solid rgba(200, 157, 94, 0.35);
+}
+
+.delmont-hero-card-stage:hover .delmont-hero-interactive-card {
+  transform: translateY(-8px) scale(1.015);
+  box-shadow: 0 35px 85px -15px rgba(0, 0, 0, 0.6), 0 0 45px rgba(200, 157, 94, 0.22);
+}
+
+html[data-theme="light"] .delmont-hero-card-stage:hover .delmont-hero-interactive-card {
+  box-shadow: 0 35px 85px -15px rgba(44, 24, 16, 0.22), 0 0 45px rgba(200, 157, 94, 0.18);
 }
 
 @media (max-width: 768px) {
-  .delmont-hero-card {
-    width: clamp(205px, 54vw, 245px);
+  .delmont-hero-ghost-card {
+    width: clamp(210px, 58vw, 250px);
+    transform: translate(10px, 12px) rotate(3deg);
   }
+  .delmont-hero-interactive-card {
+    width: clamp(220px, 60vw, 260px);
+  }
+}
+
+/* Layer 1: Front Profile & Intentional Prompt (Default State) */
+.delmont-hero-card-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.delmont-hero-card-layer.is-front-layer {
+  opacity: 1;
+  z-index: 2;
+  transform: scale(1);
+}
+
+/* Layer 2: Vedic Birth Chart & Kundli (Hover State - 100% pixel-perfect overlap) */
+.delmont-hero-card-layer.is-hover-layer {
+  opacity: 0;
+  z-index: 3;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+/* ON HOVER: Smooth Image Transition */
+.delmont-hero-card-stage:hover .delmont-hero-card-layer.is-front-layer {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+.delmont-hero-card-stage:hover .delmont-hero-card-layer.is-hover-layer {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .delmont-hero-card-img {
@@ -3747,42 +3838,6 @@ body[data-theme="light"] .delmont-hero-card {
   image-rendering: high-quality;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-}
-
-/* Left Card: Vedic Astrology Birth Chart & Janma Kundli (Stable z-index: 1) */
-.delmont-hero-card.is-chart-card {
-  z-index: 1;
-  transform: translate(-46px, -12px) rotate(-4deg);
-}
-
-/* Right Card: Full Profile & Intentional Prompt (Stable z-index: 2 in front) */
-.delmont-hero-card.is-profile-card {
-  z-index: 2;
-  transform: translate(46px, 16px) rotate(3deg);
-  box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.55), 0 0 35px rgba(200, 157, 94, 0.16);
-}
-
-html[data-theme="light"] .delmont-hero-card.is-profile-card {
-  box-shadow: 0 30px 70px -15px rgba(44, 24, 16, 0.2), 0 0 35px rgba(200, 157, 94, 0.15);
-}
-
-/* Smooth Splay Lift on Stage Hover - NEVER SWAP Z-INDEX */
-.delmont-hero-card-stage:hover .delmont-hero-card.is-chart-card {
-  transform: translate(-60px, -18px) rotate(-6deg);
-  box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.5), 0 0 30px rgba(200, 157, 94, 0.14);
-}
-
-.delmont-hero-card-stage:hover .delmont-hero-card.is-profile-card {
-  transform: translate(58px, 10px) rotate(4deg) scale(1.02);
-  box-shadow: 0 38px 85px -15px rgba(0, 0, 0, 0.65), 0 0 45px rgba(200, 157, 94, 0.22);
-}
-
-html[data-theme="light"] .delmont-hero-card-stage:hover .delmont-hero-card.is-chart-card {
-  box-shadow: 0 28px 65px -12px rgba(44, 24, 16, 0.18), 0 0 30px rgba(200, 157, 94, 0.12);
-}
-
-html[data-theme="light"] .delmont-hero-card-stage:hover .delmont-hero-card.is-profile-card {
-  box-shadow: 0 38px 85px -15px rgba(44, 24, 16, 0.25), 0 0 45px rgba(200, 157, 94, 0.2);
 }
 
 /* Minimalist Bumble/Hinge Style Translucent Badges */
@@ -3805,7 +3860,7 @@ html[data-theme="light"] .delmont-hero-card-stage:hover .delmont-hero-card.is-pr
   z-index: 4;
   white-space: nowrap;
   pointer-events: none;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 html[data-theme="light"] .delmont-hero-floating-pill,
@@ -3817,13 +3872,48 @@ body[data-theme="light"] .delmont-hero-floating-pill {
 }
 
 .delmont-hero-floating-pill.is-top-right {
-  top: -8px;
-  right: 10px;
+  top: 14px;
+  right: -16px;
 }
 
 .delmont-hero-floating-pill.is-bottom-left {
-  bottom: -10px;
-  left: 10px;
+  bottom: 14px;
+  left: -20px;
+}
+
+/* Seamless text swap in pill badges on hover */
+.pill-text-default {
+  display: inline;
+  transition: opacity 0.3s ease;
+}
+
+.pill-text-hover {
+  display: none;
+  color: var(--delmont-gold);
+  transition: opacity 0.3s ease;
+}
+
+.delmont-hero-card-stage:hover .pill-text-default {
+  display: none;
+}
+
+.delmont-hero-card-stage:hover .pill-text-hover {
+  display: inline;
+}
+
+@media (max-width: 768px) {
+  .delmont-hero-floating-pill.is-top-right {
+    top: 4px;
+    right: -10px;
+    font-size: 0.72rem;
+    padding: 6px 14px;
+  }
+  .delmont-hero-floating-pill.is-bottom-left {
+    bottom: 6px;
+    left: -10px;
+    font-size: 0.72rem;
+    padding: 6px 14px;
+  }
 }
 
 @media (max-width: 768px) {
