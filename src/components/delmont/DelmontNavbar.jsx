@@ -20,7 +20,7 @@ export default function DelmontNavbar({ onJoinClick, theme, toggleTheme }) {
         <div className="delmont-header-container">
           <a href="#top" className="delmont-brand-link" aria-label="Aura Dating — Your Cosmic Dating Companion">
             <img 
-              src={isDark ? "/aura/aura-logo-white.png" : "/aura/aura-logo-transparent.webp"} 
+              src={isDark ? "/aura/aura-dating-logo-white.webp" : "/aura/aura-dating-logo-dark.webp"} 
               alt="Aura Dating — Your Cosmic Dating Companion" 
               className="delmont-brand-logo"
             />

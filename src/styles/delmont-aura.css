@@ -4309,6 +4309,18 @@ body[data-theme="light"] .delmont-hero-floating-pill {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
+.delmont-manifesto-logo {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+  transition: filter 0.3s ease;
+}
+
+html[data-theme="dark"] .delmont-manifesto-logo,
+body[data-theme="dark"] .delmont-manifesto-logo {
+  filter: brightness(0) invert(1);
+}
+
 .delmont-cinematic-quote {
   font-family: var(--delmont-font-serif);
   font-size: 1.22rem;

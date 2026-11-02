@@ -180,9 +180,10 @@ export default function DelmontNewEra() {
               </p>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '14px' }}>
                 <img 
-                  src="/aura/aura-cosmic-logo.webp" 
-                  alt="Aura Logo" 
-                  style={{ height: '32px', width: 'auto', borderRadius: '8px' }}
+                  src="/aura/aura-dating-logo-dark.webp" 
+                  alt="Aura Dating Logo" 
+                  className="delmont-manifesto-logo"
+                  style={{ height: '30px', width: 'auto', objectFit: 'contain' }}
                 />
                 <span style={{ fontSize: '0.84rem', color: 'var(--delmont-cream-muted)', letterSpacing: '0.06em' }}>
                   Aura Dating · Your cosmic dating companion

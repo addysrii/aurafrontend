@@ -13,7 +13,7 @@ export default function DelmontFooter({ theme }) {
           {/* Brand */}
           <div style={{ display: 'flex', alignItems: 'center' }}>
             <img 
-              src={isDark ? "/aura/aura-logo-white.png" : "/aura/aura-logo-transparent.webp"} 
+              src={isDark ? "/aura/aura-dating-logo-white.webp" : "/aura/aura-dating-logo-dark.webp"} 
               alt="Aura Dating" 
               style={{ height: '42px', width: 'auto', objectFit: 'contain' }}
             />

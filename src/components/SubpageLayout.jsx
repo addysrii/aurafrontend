@@ -83,7 +83,7 @@ export default function SubpageLayout({
         <div className="delmont-header-container">
           <Link to="/" className="delmont-brand-link" aria-label="Aura Dating Home">
             <img 
-              src={theme === 'dark' ? '/aura/aura-logo-white.png' : '/aura/aura-logo-transparent.webp'} 
+              src={theme === 'dark' ? '/aura/aura-dating-logo-white.webp' : '/aura/aura-dating-logo-dark.webp'} 
               alt="Aura Dating Logo" 
               className="delmont-brand-logo" 
             />
