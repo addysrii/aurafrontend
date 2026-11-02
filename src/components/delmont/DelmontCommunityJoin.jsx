@@ -35,8 +35,7 @@ export default function DelmontCommunityJoin() {
               href={MAIL_URL}
               target="_blank" 
               rel="noopener noreferrer" 
-              className="delmont-btn delmont-btn-primary"
-              style={{ padding: '16px 36px', fontSize: '0.96rem' }}
+              className="delmont-btn delmont-btn-primary delmont-community-btn"
             >
               Join Us — Let's Build Together →
             </a>

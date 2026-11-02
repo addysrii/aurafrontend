@@ -292,6 +292,22 @@ body[data-theme="dark"],
   box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.3);
 }
 
+.delmont-community-btn {
+  padding: 16px 36px;
+  font-size: 0.96rem;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .delmont-community-btn {
+    padding: 14px 20px;
+    font-size: 0.88rem;
+    width: 100%;
+  }
+}
+
 .delmont-burger-btn {
   display: none;
   background: none;
@@ -1286,6 +1302,13 @@ body[data-theme="dark"],
   .delmont-header-actions .delmont-btn {
     display: none;
   }
+
+  .delmont-subpage-shell .delmont-header-actions .delmont-btn {
+    display: inline-flex;
+    padding: 8px 14px !important;
+    font-size: 0.75rem !important;
+    gap: 4px;
+  }
   
   .delmont-burger-btn {
     display: block;
@@ -1332,9 +1355,73 @@ body[data-theme="dark"],
   }
 }
 
+@media (max-width: 768px) {
+  .delmont-header {
+    height: 68px;
+  }
+
+  .delmont-header-container {
+    padding: 0 20px;
+  }
+
+  .delmont-brand-logo {
+    height: 38px;
+  }
+
+  .delmont-mobile-drawer {
+    top: 68px;
+  }
+
+  .delmont-footer-grid {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .delmont-footer-links {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .delmont-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .delmont-input,
+  .delmont-select,
+  .delmont-textarea,
+  .delmont-sign-dropdown {
+    font-size: 16px;
+  }
+}
+
 @media (max-width: 640px) {
+  .delmont-container {
+    padding: 0 16px;
+  }
+
+  .delmont-header {
+    height: 64px;
+  }
+
+  .delmont-header-container {
+    padding: 0 16px;
+  }
+
+  .delmont-brand-logo {
+    height: 34px;
+  }
+
+  .delmont-mobile-drawer {
+    top: 64px;
+    padding: 20px 16px 28px;
+  }
+
   .delmont-section {
-    padding: 70px 0;
+    padding: 60px 0;
   }
 
   .delmont-form-grid {
@@ -1342,7 +1429,52 @@ body[data-theme="dark"],
   }
 
   .delmont-apply-box {
-    padding: 32px 20px;
+    padding: 28px 18px;
+    border-radius: 20px;
+  }
+
+  .delmont-editorial-card {
+    padding: 28px 20px;
+    border-radius: 20px;
+  }
+
+  .delmont-manifesto-col.is-critique {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+
+  .delmont-manifesto-portrait-frame {
+    min-height: 280px;
+    aspect-ratio: 16 / 10;
+    border-radius: 20px;
+  }
+
+  .delmont-cinematic-scroll-section {
+    padding: 60px 16px 50px;
+  }
+
+  .delmont-cinematic-active-act-card {
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+
+  .delmont-cinematic-manifesto-box {
+    padding: 20px 18px;
+    border-radius: 16px;
+    width: 100%;
+  }
+
+  .delmont-subpage-hero {
+    padding: 90px 16px 36px;
+  }
+
+  .delmont-subpage-body {
+    padding: 24px 16px 60px;
+  }
+
+  .delmont-subpage-toc-card {
+    max-height: 240px;
+    padding: 16px 14px;
   }
 
   .delmont-features {
@@ -1983,6 +2115,44 @@ body[data-theme="dark"],
   margin-top: 18px;
 }
 
+@media (max-width: 540px) {
+  .delmont-calculator-card {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+  .delmont-sign-pickers {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .delmont-sign-cross {
+    margin-top: 0;
+    margin: 4px auto;
+    font-size: 1.15rem;
+  }
+  .delmont-sign-dropdown {
+    font-size: 16px;
+    padding: 11px 12px;
+  }
+  .delmont-synergy-banner {
+    padding: 16px 14px;
+    border-radius: 14px;
+  }
+  .delmont-synergy-score {
+    font-size: 2.4rem;
+  }
+  .delmont-compat-item {
+    padding: 12px 14px;
+    gap: 12px;
+    border-radius: 12px;
+  }
+  .delmont-compat-item-title {
+    font-size: 1rem;
+  }
+  .delmont-compat-item-desc {
+    font-size: 0.8rem;
+  }
+}
+
 .delmont-synergy-banner {
   background: var(--delmont-item-hover);
   border: 1px solid var(--delmont-border);
@@ -2384,7 +2554,8 @@ body[data-theme="dark"],
   top: 15%;
   left: 50%;
   transform: translateX(-50%);
-  width: 900px;
+  width: min(900px, 100vw);
+  max-width: 100%;
   height: 500px;
   background: radial-gradient(ellipse at center, var(--delmont-gold-glow) 0%, transparent 65%);
   filter: blur(60px);
@@ -3782,12 +3953,32 @@ html[data-theme="light"] .delmont-hero-card-stage:hover .delmont-hero-interactiv
 }
 
 @media (max-width: 768px) {
+  .delmont-hero-card-stage {
+    max-width: 300px;
+    min-height: 500px;
+  }
   .delmont-hero-ghost-card {
-    width: clamp(210px, 58vw, 250px);
-    transform: translate(10px, 12px) rotate(3deg);
+    width: clamp(205px, 58vw, 245px);
+    transform: translate(8px, 10px) rotate(2.5deg);
   }
   .delmont-hero-interactive-card {
-    width: clamp(220px, 60vw, 260px);
+    width: clamp(215px, 60vw, 255px);
+  }
+}
+
+@media (max-width: 480px) {
+  .delmont-hero-card-stage {
+    max-width: 270px;
+    min-height: 450px;
+  }
+  .delmont-hero-interactive-card {
+    width: clamp(195px, 62vw, 235px);
+    border-radius: 22px;
+  }
+  .delmont-hero-ghost-card {
+    width: clamp(185px, 60vw, 225px);
+    border-radius: 22px;
+    transform: translate(6px, 8px) rotate(2deg);
   }
 }
 
@@ -3903,31 +4094,38 @@ body[data-theme="light"] .delmont-hero-floating-pill {
 
 @media (max-width: 768px) {
   .delmont-hero-floating-pill.is-top-right {
-    top: 4px;
-    right: -10px;
+    top: 6px;
+    right: -4px;
     font-size: 0.72rem;
     padding: 6px 14px;
   }
   .delmont-hero-floating-pill.is-bottom-left {
-    bottom: 6px;
-    left: -10px;
+    bottom: 10px;
+    left: -4px;
     font-size: 0.72rem;
     padding: 6px 14px;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 540px) {
+  .delmont-hero-floating-pill {
+    max-width: calc(100% - 24px);
+    width: fit-content;
+    left: 12px;
+    right: 12px;
+    margin: 0 auto;
+    white-space: normal;
+    text-align: center;
+    font-size: 0.68rem;
+    padding: 5px 12px;
+  }
   .delmont-hero-floating-pill.is-top-right {
-    top: 6px;
-    right: -8px;
-    font-size: 0.72rem;
-    padding: 6px 14px;
+    top: 8px;
+    right: 12px;
   }
   .delmont-hero-floating-pill.is-bottom-left {
-    bottom: 12px;
-    left: -8px;
-    font-size: 0.72rem;
-    padding: 6px 14px;
+    bottom: 8px;
+    left: 12px;
   }
 }
 
@@ -4156,7 +4354,8 @@ body[data-theme="light"] .delmont-hero-floating-pill {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 800px;
+  width: min(800px, 100vw);
+  max-width: 100%;
   height: 600px;
   background: radial-gradient(ellipse at center, var(--delmont-gold-subtle) 0%, transparent 70%);
   pointer-events: none;
@@ -4347,7 +4546,15 @@ body[data-theme="dark"] .delmont-manifesto-logo {
 @media (max-width: 768px) {
   .delmont-card-deck-stage {
     max-width: 320px;
-    min-height: 580px;
+    min-height: 560px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 540px) {
+  .delmont-card-deck-stage {
+    max-width: 280px;
+    min-height: 480px;
   }
 }
 
@@ -4376,7 +4583,26 @@ body[data-theme="dark"] .delmont-manifesto-logo {
 
 @media (max-width: 768px) {
   .delmont-deck-card {
-    width: clamp(245px, 68vw, 280px);
+    width: clamp(235px, 66vw, 275px);
+  }
+  .delmont-deck-card.is-ghost-back {
+    transform: translate(14px, 12px) rotate(4deg) scale(0.93);
+  }
+  .delmont-deck-card.is-ghost-mid {
+    transform: translate(-12px, 8px) rotate(-3deg) scale(0.96);
+  }
+}
+
+@media (max-width: 540px) {
+  .delmont-deck-card {
+    width: clamp(200px, 62vw, 240px);
+    border-radius: 22px;
+  }
+  .delmont-deck-card.is-ghost-back {
+    transform: translate(10px, 8px) rotate(2.5deg) scale(0.94);
+  }
+  .delmont-deck-card.is-ghost-mid {
+    transform: translate(-8px, 6px) rotate(-2deg) scale(0.97);
   }
 }
 
@@ -4440,6 +4666,17 @@ body[data-theme="dark"] .delmont-manifesto-logo {
   z-index: 5;
   white-space: nowrap;
   pointer-events: none;
+  max-width: 90%;
+}
+
+@media (max-width: 540px) {
+  .delmont-deck-floating-badge {
+    top: 10px;
+    padding: 6px 12px;
+    font-size: 0.7rem;
+    white-space: normal;
+    text-align: center;
+  }
 }
 
 html[data-theme="light"] .delmont-deck-floating-badge,
@@ -4882,7 +5119,16 @@ body[data-theme="light"] .delmont-deck-floating-badge {
 
 @media (max-width: 640px) {
   .delmont-triptych-stage {
-    height: 480px;
+    height: 400px;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .delmont-triptych-stage {
+    height: 350px;
+    max-width: 280px;
   }
 }
 
@@ -4905,6 +5151,20 @@ body[data-theme="light"] .delmont-deck-floating-badge {
   box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.45), 0 0 30px rgba(200, 157, 94, 0.1);
   transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .delmont-triptych-phone {
+    width: clamp(165px, 48vw, 195px);
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .delmont-triptych-phone {
+    width: clamp(140px, 45vw, 168px);
+    border-radius: 16px;
+  }
 }
 
 .delmont-triptych-phone img {
@@ -4933,7 +5193,13 @@ body[data-theme="light"] .delmont-deck-floating-badge {
 
 @media (max-width: 640px) {
   .delmont-triptych-phone.is-left {
-    transform: translate(-70px, 15px) rotate(-9deg) scale(0.9);
+    transform: translate(-50px, 12px) rotate(-7deg) scale(0.9);
+  }
+}
+
+@media (max-width: 420px) {
+  .delmont-triptych-phone.is-left {
+    transform: translate(-38px, 10px) rotate(-6deg) scale(0.9);
   }
 }
 
@@ -4952,7 +5218,13 @@ body[data-theme="light"] .delmont-deck-floating-badge {
 
 @media (max-width: 640px) {
   .delmont-triptych-phone.is-right {
-    transform: translate(70px, 15px) rotate(9deg) scale(0.9);
+    transform: translate(50px, 12px) rotate(7deg) scale(0.9);
+  }
+}
+
+@media (max-width: 420px) {
+  .delmont-triptych-phone.is-right {
+    transform: translate(38px, 10px) rotate(6deg) scale(0.9);
   }
 }
 
