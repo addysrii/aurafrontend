@@ -94,7 +94,7 @@ export default function DelmontAbout({ onJoinClick }) {
             </div>
 
             <p className="delmont-manifesto-text" style={{ marginTop: '16px' }}>
-              Because finding someone is easy. Finding someone who truly connects with you is what matters.
+              Finding a match takes seconds. Finding someone who shares your rhythm, values, and energy is what makes it lasting.
             </p>
           </div>
 
@@ -146,7 +146,7 @@ export default function DelmontAbout({ onJoinClick }) {
                 <div>
                   <h4 className="delmont-pillar-heading">Dating With Intention</h4>
                   <p className="delmont-pillar-desc">
-                    We believe dating shouldn’t be about collecting matches. It should be about finding the right people to connect with.
+                    Quality over quantity. Aura is designed for unhurried conversations and natural chemistry, free from endless swipe fatigue.
                   </p>
                 </div>
               </div>
@@ -159,7 +159,7 @@ export default function DelmontAbout({ onJoinClick }) {
                 <div>
                   <h4 className="delmont-pillar-heading">Real Connections</h4>
                   <p className="delmont-pillar-desc">
-                    Your Aura is unique. Discover people based not only on who they are, but also on how your energies may align.
+                    Beyond static bios. Discover people based on shared curiosities, temperaments, and genuine day-to-day compatibility.
                   </p>
                 </div>
               </div>

@@ -178,10 +178,10 @@ export default function DelmontWaitlist() {
           <div className="delmont-triptych-stage">
             <div className="delmont-triptych-glow" />
 
-            {/* Floating Sticker 1: Energy Match */}
+            {/* Floating Sticker 1: Higher Perspective */}
             <div className="delmont-bumble-pill-sticker is-top-left">
               <span style={{ color: 'var(--delmont-gold)' }}>✦</span>
-              <span>Match Your Energy</span>
+              <span>Higher Perspective</span>
             </div>
 
             {/* Floating Sticker 2: Cosmic Synastry */}
@@ -196,11 +196,11 @@ export default function DelmontWaitlist() {
               <span>Dating with Intention</span>
             </div>
 
-            {/* Left Phone: Intentional Profile Prompt (Tilted -11deg) */}
-            <div className="delmont-triptych-phone is-left" title="Aura In-App Intentional Prompts">
+            {/* Left Phone: Aura Welcome Onboarding (Tilted -11deg) */}
+            <div className="delmont-triptych-phone is-left" title="Aura Dating with a Higher Perspective">
               <img 
-                src="/aura/app_screens/real_prompt_energy.webp" 
-                alt="Aura In-App Intentional Prompts"
+                src="/aura/app_screens/create_aura_welcome.webp" 
+                alt="Aura Welcome and Onboarding"
                 loading="lazy"
               />
             </div>

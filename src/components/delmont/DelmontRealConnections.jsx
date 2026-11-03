@@ -108,8 +108,7 @@ export default function DelmontRealConnections({ onJoinClick }) {
           <em>match your energy.</em>
         </h2>
         <p className="delmont-rc-subtitle">
-          Your Aura is unique. Your personality is unique. And the way you connect with someone is unique. 
-          Aura helps you discover people based not only on who they are, but also on how your energies may align.
+          Every connection has its own rhythm. Aura helps you find people who appreciate your quirks, share your wavelength, and make conversation feel effortless.
         </p>
       </div>
 
@@ -158,7 +157,7 @@ export default function DelmontRealConnections({ onJoinClick }) {
           <blockquote className="delmont-rc-pullquote">
             <span className="delmont-rc-pullquote-mark">"</span>
             <p>
-              Your Aura is unique. Your personality is unique. And the way you connect with someone is unique.
+              Chemistry isn't just about what's on paper — it's the quiet comfort of feeling truly understood.
             </p>
           </blockquote>
         </div>
@@ -170,7 +169,7 @@ export default function DelmontRealConnections({ onJoinClick }) {
               Dating with intention.
             </h3>
             <p style={{ color: 'var(--delmont-cream-muted)', lineHeight: '1.7', fontSize: '1rem', margin: 0 }}>
-              We believe dating shouldn't be about collecting matches. It should be about finding the right people to connect with. Aura is built around the idea that compatibility can be explored from more than one perspective — your interests, your personality, your values, and even the stars.
+              Aura is built around the idea that compatibility can be explored from more than one dimension — your lived values, your natural communication style, and your cosmic chemistry.
             </p>
           </div>
 
@@ -190,8 +189,8 @@ export default function DelmontRealConnections({ onJoinClick }) {
           <div className="delmont-rc-cta-wrap">
             <div className="delmont-rc-gold-rule" />
             <p className="delmont-rc-manifesto">
-              Because finding someone is easy.{' '}
-              <strong>Finding someone who truly connects with you is what matters.</strong>
+              Ready for conversations that actually go somewhere?{' '}
+              <strong>Join a community that values intentional dating.</strong>
             </p>
             {onJoinClick && (
               <button

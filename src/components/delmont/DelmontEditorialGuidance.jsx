@@ -19,10 +19,10 @@ export default function DelmontEditorialGuidance({ onJoinClick }) {
 
             <div className="delmont-text" style={{ fontSize: '1.05rem', lineHeight: 1.7 }}>
               <p>
-                A match is easy. A meaningful connection is different.
+                A match is only the beginning. Aura looks at the subtle layers — how you communicate, how your personalities balance, and whether your life visions naturally harmonize.
               </p>
               <p>
-                Aura is designed for people who want to go beyond surface-level dating and discover whether there could be something deeper between two people.
+                We bring depth back to dating by looking past superficial filters, helping you focus on the people you truly resonate with.
               </p>
             </div>
 
@@ -33,11 +33,11 @@ export default function DelmontEditorialGuidance({ onJoinClick }) {
             <div style={{ display: 'flex', gap: '16px', marginTop: '24px', flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: 'var(--delmont-cream-muted)' }}>
                 <Check size={15} style={{ color: 'var(--delmont-gold)' }} />
-                <span>Beyond surface-level dating</span>
+                <span>Personality & communication resonance</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: 'var(--delmont-cream-muted)' }}>
                 <Check size={15} style={{ color: 'var(--delmont-gold)' }} />
-                <span>Meaningful compatibility</span>
+                <span>Values-first compatibility</span>
               </div>
             </div>
           </div>
