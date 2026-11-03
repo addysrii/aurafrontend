@@ -67,7 +67,7 @@ export default function Footer({ onJoin }) {
           <h4>Contact</h4>
           <a href="mailto:hello@auradating.co.in">hello@auradating.co.in</a>
           <a href="mailto:support@auradating.co.in">support@auradating.co.in</a>
-          <a href="https://www.instagram.com/auradating.co" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://www.instagram.com/auradating.app/" target="_blank" rel="noreferrer">Instagram</a>
         </div>
       </div>
 

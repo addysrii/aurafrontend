@@ -121,7 +121,7 @@ export default function MatchHero({ onJoin, onLearnMore }) {
         {/* 3. Bottom-Left Organic Scoop Cutout for Social Circles */}
         <div className="match-hero-social-cutout">
           <a 
-            href="https://www.instagram.com/auradating.co" 
+            href="https://www.instagram.com/auradating.app/" 
             target="_blank" 
             rel="noreferrer" 
             className="match-social-circle-btn" 

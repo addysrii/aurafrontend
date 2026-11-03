@@ -51,7 +51,7 @@ export default function MatchFooter() {
               support@auradating.co.in
             </a>
             <a 
-              href="https://www.instagram.com/auradating.co" 
+              href="https://www.instagram.com/auradating.app/" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="match-footer-link"

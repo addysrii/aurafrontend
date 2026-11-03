@@ -41,7 +41,7 @@ export default function DelmontFooter({ theme }) {
           {/* Social Icons */}
           <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
             <a 
-              href="https://www.instagram.com/auradating.co" 
+              href="https://www.instagram.com/auradating.app/" 
               target="_blank" 
               rel="noreferrer" 
               className="delmont-footer-link" 
