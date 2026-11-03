@@ -1202,7 +1202,7 @@ body[data-theme="dark"],
   cursor: pointer;
 }
 
-/* Success Confirmation Banner */
+/* Success Confirmation Banner & Confirmed Receipt */
 .delmont-success-banner {
   text-align: center;
   padding: 40px 20px;
@@ -1219,6 +1219,120 @@ body[data-theme="dark"],
   align-items: center;
   justify-content: center;
   margin: 0 auto 24px;
+}
+
+.delmont-confirmed-wrap {
+  text-align: center;
+  padding: 20px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: delmontFadeIn 0.5s ease;
+}
+
+@keyframes delmontFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.delmont-confirmed-seal {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(201, 169, 110, 0.12);
+  border: 1.5px solid var(--delmont-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 8px 24px rgba(201, 169, 110, 0.22);
+}
+
+.delmont-confirmed-title {
+  font-family: var(--delmont-font-serif);
+  font-size: clamp(2rem, 3.6vw, 2.6rem);
+  color: var(--delmont-cream);
+  margin: 0 0 12px;
+  line-height: 1.15;
+}
+
+.delmont-confirmed-text {
+  font-size: 1rem;
+  color: var(--delmont-cream-muted);
+  line-height: 1.65;
+  max-width: 440px;
+  margin: 0 auto 24px;
+}
+
+.delmont-confirmed-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--delmont-bg);
+  border: 1px solid var(--delmont-border-subtle);
+  border-radius: 18px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.delmont-confirmed-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+  border-bottom: 1px solid var(--delmont-border-subtle);
+  padding-bottom: 10px;
+}
+
+.delmont-confirmed-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.delmont-confirmed-label {
+  color: var(--delmont-cream-dim);
+  font-size: 0.8rem;
+}
+
+.delmont-confirmed-value {
+  color: var(--delmont-cream);
+  font-weight: 500;
+}
+
+.delmont-confirmed-note {
+  font-size: 0.84rem;
+  color: var(--delmont-cream-dim);
+  line-height: 1.55;
+  max-width: 400px;
+  margin: 0 auto 24px;
+}
+
+.delmont-confirmed-reset-btn {
+  background: transparent;
+  border: none;
+  color: var(--delmont-gold);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  padding: 6px 12px;
+}
+
+.delmont-confirmed-reset-btn:hover {
+  opacity: 0.75;
+  transform: translateX(2px);
 }
 
 /* =========================================================================

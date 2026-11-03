@@ -34,15 +34,16 @@ export default function DelmontWaitlist() {
           'Accept': 'application/json',
         },
         body: JSON.stringify({
-          "Name": formData.fullName,
-          "Email": formData.email,
-          "Age": formData.age || 'Not provided',
-          "City": formData.city || 'Not provided',
-          "Interested In": formData.interestedIn || 'Dating',
-          "_subject": `New Aura Waitlist Request: ${formData.fullName}`,
-          "_replyto": formData.email,
-          "_autoresponse": `Hi ${formData.fullName},\n\nThank you for requesting early access to Aura!\n\nWe have received your details. Aura is designed to bring a deeper, star-aligned perspective to modern romance — pairing celestial synastry with intentional connections.\n\nAs soon as our early access spots open up in your city (${formData.city || 'your area'}), we will send your private onboarding invitation directly to your inbox.\n\nWarm regards,\nThe Aura Team\nhello@auradating.co.in\nhttps://auradating.co.in`,
-          "_template": "table"
+          name: formData.fullName,
+          email: formData.email,
+          age: formData.age || 'Not provided',
+          city: formData.city || 'Not provided',
+          interestedIn: formData.interestedIn || 'Dating',
+          _subject: `New Aura Waitlist Request: ${formData.fullName}`,
+          _replyto: formData.email,
+          _captcha: 'false',
+          _autoresponse: `Hi ${formData.fullName},\n\nThank you for requesting early access to Aura!\n\nWe have received your details. Aura is designed to bring a deeper, star-aligned perspective to modern romance — pairing celestial synastry with intentional connections.\n\nAs soon as our early access spots open up in your city (${formData.city || 'your area'}), we will send your private onboarding invitation directly to your inbox.\n\nWarm regards,\nThe Aura Team\nhello@auradating.co.in\nhttps://auradating.co.in`,
+          _template: 'table',
         }),
       });
 
@@ -72,160 +73,175 @@ export default function DelmontWaitlist() {
         <div className="delmont-bumble-showcase-wrap">
           {/* LEFT: Waitlist Form & Value Proposition */}
           <div className="delmont-apply-box" style={{ maxWidth: '100%', margin: 0 }}>
-            {/* Header */}
-            <div className="delmont-form-header">
-              <div className="delmont-hero-pill" style={{ marginBottom: '14px' }}>
-                <span className="delmont-hero-pill-dot" />
-                <span>Coming Soon</span>
-              </div>
-              <h2>Aura is coming soon.</h2>
-              <p>Be among the first to experience a new way to connect.</p>
-            </div>
-
             {isSuccess ? (
-              <div className="delmont-success-banner">
-                <div className="delmont-success-icon">
-                  <Check size={36} />
+              <div className="delmont-confirmed-wrap">
+                <div className="delmont-hero-pill" style={{ marginBottom: '22px' }}>
+                  <span className="delmont-hero-pill-dot" />
+                  <span>Early Access Reserved</span>
                 </div>
-                <h3 style={{ fontFamily: 'var(--delmont-font-serif)', fontSize: '1.8rem', marginBottom: '12px', color: 'var(--delmont-cream)' }}>
-                  Request submitted successfully.
-                </h3>
-                <p style={{ color: 'var(--delmont-cream-muted)', maxWidth: '480px', margin: '0 auto 18px', fontSize: '1.02rem', lineHeight: 1.6 }}>
-                  Thank you, <strong style={{ color: 'var(--delmont-cream)' }}>{formData.fullName}</strong>. Your request has been dispatched to our team at <strong style={{ color: 'var(--delmont-gold)' }}>hello@auradating.co.in</strong>.
+
+                <div className="delmont-confirmed-seal">
+                  <Check size={32} strokeWidth={2.4} style={{ color: 'var(--delmont-gold)' }} />
+                </div>
+
+                <h2 className="delmont-confirmed-title">
+                  You're on the list.
+                </h2>
+
+                <p className="delmont-confirmed-text">
+                  Thank you, <strong style={{ color: 'var(--delmont-cream)' }}>{formData.fullName}</strong>. We've reserved your spot in our founding community.
                 </p>
 
-                <div style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  background: 'rgba(201, 169, 110, 0.12)',
-                  border: '1px solid rgba(201, 169, 110, 0.28)',
-                  padding: '8px 16px',
-                  borderRadius: '999px',
-                  fontSize: '0.84rem',
-                  color: 'var(--delmont-cream)',
-                  marginBottom: '26px'
-                }}>
-                  <Mail size={15} style={{ color: 'var(--delmont-gold)' }} />
-                  <span>Confirmation sent to <strong style={{ color: 'var(--delmont-gold)' }}>{formData.email}</strong></span>
+                <div className="delmont-confirmed-card">
+                  <div className="delmont-confirmed-row">
+                    <span className="delmont-confirmed-label">Confirmation Email</span>
+                    <span className="delmont-confirmed-value">{formData.email}</span>
+                  </div>
+                  {formData.city && (
+                    <div className="delmont-confirmed-row">
+                      <span className="delmont-confirmed-label">Orbit / City</span>
+                      <span className="delmont-confirmed-value">{formData.city}</span>
+                    </div>
+                  )}
+                  <div className="delmont-confirmed-row">
+                    <span className="delmont-confirmed-label">Priority Status</span>
+                    <span className="delmont-confirmed-value" style={{ color: 'var(--delmont-gold)', fontWeight: 600 }}>
+                      Active Queue ✦
+                    </span>
+                  </div>
                 </div>
 
-                <div>
-                  <button 
-                    type="button" 
-                    className="delmont-btn delmont-btn-light"
-                    onClick={handleReset}
-                  >
-                    Submit another request
-                  </button>
-                </div>
+                <p className="delmont-confirmed-note">
+                  When invitations open in your area, your private access key will arrive directly at your email address.
+                </p>
+
+                <button 
+                  type="button" 
+                  className="delmont-confirmed-reset-btn"
+                  onClick={handleReset}
+                >
+                  <span>Submit with another email</span>
+                  <ArrowRight size={14} />
+                </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit}>
-                <div className="delmont-form-grid">
-                  <div className="delmont-form-group">
-                    <label htmlFor="fullName">Full name</label>
-                    <input
-                      id="fullName"
-                      name="fullName"
-                      type="text"
-                      required
-                      maxLength={100}
-                      placeholder="Your name"
-                      className="delmont-input"
-                      value={formData.fullName}
-                      onChange={handleChange}
-                    />
+              <>
+                {/* Header */}
+                <div className="delmont-form-header">
+                  <div className="delmont-hero-pill" style={{ marginBottom: '14px' }}>
+                    <span className="delmont-hero-pill-dot" />
+                    <span>Coming Soon</span>
                   </div>
-
-                  <div className="delmont-form-group">
-                    <label htmlFor="email">Email</label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      maxLength={255}
-                      placeholder="you@example.com"
-                      className="delmont-input"
-                      value={formData.email}
-                      onChange={handleChange}
-                    />
-                  </div>
-
-                  <div className="delmont-form-group">
-                    <label htmlFor="age">Age</label>
-                    <input
-                      id="age"
-                      name="age"
-                      type="number"
-                      min="18"
-                      max="120"
-                      placeholder="18+"
-                      className="delmont-input"
-                      value={formData.age}
-                      onChange={handleChange}
-                    />
-                  </div>
-
-                  <div className="delmont-form-group">
-                    <label htmlFor="city">City</label>
-                    <input
-                      id="city"
-                      name="city"
-                      type="text"
-                      maxLength={120}
-                      placeholder="Your city"
-                      className="delmont-input"
-                      value={formData.city}
-                      onChange={handleChange}
-                    />
-                  </div>
-
-                  <div className="delmont-form-group is-full">
-                    <label htmlFor="interestedIn">Interested in</label>
-                    <select
-                      id="interestedIn"
-                      name="interestedIn"
-                      className="delmont-select"
-                      value={formData.interestedIn}
-                      onChange={handleChange}
-                    >
-                      <option value="Dating">Dating</option>
-                      <option value="Early Access">Early Access</option>
-                    </select>
-                  </div>
+                  <h2>Aura is coming soon.</h2>
+                  <p>Be among the first to experience a new way to connect.</p>
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="delmont-btn delmont-btn-primary"
-                  style={{ width: '100%', marginTop: '28px', padding: '16px 24px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 size={16} className="delmont-spin" />
-                      <span>Sending Request...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Get Early Access</span>
-                      <ArrowRight size={16} />
-                    </>
-                  )}
-                </button>
+                <form onSubmit={handleSubmit}>
+                  <div className="delmont-form-grid">
+                    <div className="delmont-form-group">
+                      <label htmlFor="fullName">Full name</label>
+                      <input
+                        id="fullName"
+                        name="fullName"
+                        type="text"
+                        required
+                        maxLength={100}
+                        placeholder="Your name"
+                        className="delmont-input"
+                        value={formData.fullName}
+                        onChange={handleChange}
+                      />
+                    </div>
 
-                <p style={{
-                  textAlign: 'center',
-                  fontSize: '0.82rem',
-                  color: 'var(--delmont-cream-dim)',
-                  marginTop: '16px',
-                  marginBottom: 0
-                }}>
-                  We'll only use your details to contact you about Aura.
-                </p>
-              </form>
+                    <div className="delmont-form-group">
+                      <label htmlFor="email">Email</label>
+                      <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        required
+                        maxLength={255}
+                        placeholder="you@example.com"
+                        className="delmont-input"
+                        value={formData.email}
+                        onChange={handleChange}
+                      />
+                    </div>
+
+                    <div className="delmont-form-group">
+                      <label htmlFor="age">Age</label>
+                      <input
+                        id="age"
+                        name="age"
+                        type="number"
+                        min="18"
+                        max="120"
+                        placeholder="18+"
+                        className="delmont-input"
+                        value={formData.age}
+                        onChange={handleChange}
+                      />
+                    </div>
+
+                    <div className="delmont-form-group">
+                      <label htmlFor="city">City</label>
+                      <input
+                        id="city"
+                        name="city"
+                        type="text"
+                        maxLength={120}
+                        placeholder="Your city"
+                        className="delmont-input"
+                        value={formData.city}
+                        onChange={handleChange}
+                      />
+                    </div>
+
+                    <div className="delmont-form-group is-full">
+                      <label htmlFor="interestedIn">Interested in</label>
+                      <select
+                        id="interestedIn"
+                        name="interestedIn"
+                        className="delmont-select"
+                        value={formData.interestedIn}
+                        onChange={handleChange}
+                      >
+                        <option value="Dating">Dating</option>
+                        <option value="Early Access">Early Access</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="delmont-btn delmont-btn-primary"
+                    style={{ width: '100%', marginTop: '28px', padding: '16px 24px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 size={16} className="delmont-spin" />
+                        <span>Sending Request...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Get Early Access</span>
+                        <ArrowRight size={16} />
+                      </>
+                    )}
+                  </button>
+
+                  <p style={{
+                    textAlign: 'center',
+                    fontSize: '0.82rem',
+                    color: 'var(--delmont-cream-dim)',
+                    marginTop: '16px',
+                    marginBottom: 0
+                  }}>
+                    We'll only use your details to contact you about Aura.
+                  </p>
+                </form>
+              </>
             )}
           </div>
 
