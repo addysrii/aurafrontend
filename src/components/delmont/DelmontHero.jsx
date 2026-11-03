@@ -160,22 +160,22 @@ export default function DelmontHero({ onApplyClick }) {
               <div className="delmont-hero-ghost-card" aria-hidden="true" />
 
               {/* Main Interactive Card: Perfectly Overlapping Layers */}
-              <div className="delmont-hero-interactive-card" title="Hover to view Vedic Astrology Birth Chart">
-                {/* 1. Default Image: Authentic Profile & Energy Alignment */}
+              <div className="delmont-hero-interactive-card" title="Hover to explore Cosmic Synastry & Compatibility">
+                {/* 1. Default Image: Authentic Profile Discovery Card */}
                 <div className="delmont-hero-card-layer is-front-layer">
                   <img 
-                    src="/aura/app_screens/real_prompt_energy.webp" 
-                    alt="Aura Real In-App Profile & Intentional Prompt" 
+                    src="/aura/app_screens/real_profile_bar.webp" 
+                    alt="Aura Real In-App Profile Card" 
                     className="delmont-hero-card-img"
                     loading="eager"
                   />
                 </div>
 
-                {/* 2. Hover Image: Vedic Astrology Birth Chart & Janma Kundli (Exact 1:1 Overlap) */}
+                {/* 2. Hover Image: Cosmic Synastry & Compatibility Report (Exact 1:1 Overlap) */}
                 <div className="delmont-hero-card-layer is-hover-layer">
                   <img 
-                    src="/aura/app_screens/real_birthchart_signs.webp" 
-                    alt="Aura Vedic Astrology Birth Chart showing 4 Core Signs and Janma Kundli" 
+                    src="/aura/app_screens/real_synastry_veronica.webp" 
+                    alt="Aura Cosmic Synastry and 83% Compatibility Report" 
                     className="delmont-hero-card-img"
                     loading="eager"
                   />
@@ -192,8 +192,8 @@ export default function DelmontHero({ onApplyClick }) {
               {/* Floating Pill Badge 2: Bottom Left */}
               <div className="delmont-hero-floating-pill is-bottom-left" ref={badgeBottomRef}>
                 <Sparkles size={14} style={{ color: 'var(--delmont-gold)' }} />
-                <span className="pill-text-default">Pisces Vedic Sun · Sagittarius Moon</span>
-                <span className="pill-text-hover">Janma Kundli · 4 Core Signs</span>
+                <span className="pill-text-default">Pisces Sun · Sagittarius Moon</span>
+                <span className="pill-text-hover">Cosmic Chemistry · High Harmony</span>
               </div>
             </div>
           </div>

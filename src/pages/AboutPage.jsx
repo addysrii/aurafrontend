@@ -77,7 +77,7 @@ export default function AboutPage() {
             <li><strong>Emotional compatibility</strong> — Moon sign harmony, vulnerability comfort, and empathy.</li>
             <li><strong>Energy &amp; connection</strong> — Holistic vibrational and auric alignment.</li>
             <li><strong>Communication styles</strong> — Natural dialogue cadence and peaceful conflict navigation.</li>
-            <li><strong>Long-term relationship potential</strong> — Vedic Kundli synastry and enduring life vision.</li>
+            <li><strong>Long-term relationship potential</strong> — Astrological synastry and enduring life vision.</li>
           </ul>
         </div>
       </section>

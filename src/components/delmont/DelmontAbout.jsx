@@ -133,7 +133,7 @@ export default function DelmontAbout({ onJoinClick }) {
                 <div>
                   <h4 className="delmont-pillar-heading">Astrological Insights</h4>
                   <p className="delmont-pillar-desc">
-                    Understand potential compatibility on a deeper level through your birth charts, elemental energies, and communication traits.
+                    Understand potential compatibility on a deeper level through astrological compatibility, elemental energies, and communication traits.
                   </p>
                 </div>
               </div>

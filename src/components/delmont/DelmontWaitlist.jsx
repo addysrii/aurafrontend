@@ -178,29 +178,29 @@ export default function DelmontWaitlist() {
           <div className="delmont-triptych-stage">
             <div className="delmont-triptych-glow" />
 
-            {/* Floating Sticker 1: Vedic Astrology */}
+            {/* Floating Sticker 1: Energy Match */}
             <div className="delmont-bumble-pill-sticker is-top-left">
               <span style={{ color: 'var(--delmont-gold)' }}>✦</span>
-              <span>Pisces Vedic Sun · Sagittarius Moon</span>
+              <span>Match Your Energy</span>
             </div>
 
-            {/* Floating Sticker 2: Synastry Milan */}
+            {/* Floating Sticker 2: Cosmic Synastry */}
             <div className="delmont-bumble-pill-sticker is-top-right">
               <span style={{ color: 'var(--delmont-gold)' }}>✦</span>
-              <span>36 Guna Ashtakoot Milan</span>
+              <span>Cosmic Synastry</span>
             </div>
 
             {/* Floating Sticker 3: Intentional Connection */}
             <div className="delmont-bumble-pill-sticker is-bottom-right">
               <span style={{ color: 'var(--delmont-gold)' }}>✦</span>
-              <span>Match Your Energy</span>
+              <span>Dating with Intention</span>
             </div>
 
-            {/* Left Phone: Birth Chart (Tilted -11deg) */}
-            <div className="delmont-triptych-phone is-left" title="Aura Vedic Birth Chart & Janma Kundli">
+            {/* Left Phone: Intentional Profile Prompt (Tilted -11deg) */}
+            <div className="delmont-triptych-phone is-left" title="Aura In-App Intentional Prompts">
               <img 
-                src="/aura/app_screens/real_birthchart_signs.webp" 
-                alt="Aura Vedic Birth Chart & Janma Kundli"
+                src="/aura/app_screens/real_prompt_energy.webp" 
+                alt="Aura In-App Intentional Prompts"
                 loading="lazy"
               />
             </div>
