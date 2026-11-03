@@ -5,6 +5,7 @@ import DelmontAbout from '../components/delmont/DelmontAbout';
 import DelmontCompatibility from '../components/delmont/DelmontCompatibility';
 import DelmontEditorialGuidance from '../components/delmont/DelmontEditorialGuidance';
 import DelmontHowItWorks from '../components/delmont/DelmontHowItWorks';
+import DelmontAppShowcase from '../components/delmont/DelmontAppShowcase';
 import DelmontRealConnections from '../components/delmont/DelmontRealConnections';
 import DelmontNewEra from '../components/delmont/DelmontNewEra';
 import DelmontWaitlist from '../components/delmont/DelmontWaitlist';
@@ -77,10 +78,13 @@ export default function HomePage() {
         {/* 5. Editorial: "More than a match." & "Let astrology guide your dating journey." */}
         <DelmontEditorialGuidance onJoinClick={scrollToWaitlist} />
 
-        {/* 6. How Aura Works: "Four steps to something real." */}
+        {/* 6. How Aura Works: "Six steps to something real." */}
         <DelmontHowItWorks onStepClick={scrollToWaitlist} />
 
-        {/* 7. Real Connections: "Meet people who match your energy." & "Dating with intention." */}
+        {/* 7. Real App Screenshots Showcase: "Inside the Aura app." */}
+        <DelmontAppShowcase onJoinClick={scrollToWaitlist} />
+
+        {/* 8. Real Connections: "Meet people who match your energy." & "Dating with intention." */}
         <DelmontRealConnections onJoinClick={scrollToWaitlist} />
 
         {/* 8. A New Era of Dating: "Dating meets astrology." */}

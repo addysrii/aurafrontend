@@ -5,7 +5,9 @@ import {
   ArrowRight, 
   Compass, 
   ShieldCheck, 
-  ChevronRight 
+  ChevronRight,
+  Sparkles,
+  SlidersHorizontal
 } from 'lucide-react';
 import gsap from 'gsap';
 
@@ -26,9 +28,24 @@ const PRODUCT_STEPS = [
     actionLabel: 'Create Your Aura',
   },
   {
-    id: 'compatibility',
+    id: 'discovery',
     num: '02',
-    category: 'Discover Compatibility',
+    category: 'Discover Matches',
+    tagline: 'Astrological match scores.',
+    title: 'Discover Matches Aligned With You',
+    description: 'Browse people picked just for you. Every profile displays your celestial alignment, match scores, and fun prompt answers.',
+    screen: '/aura/app_screens/real_discover_matches.webp',
+    alt: 'Aura Discover Matches screen showing celestial alignment and match scores',
+    featureHighlight: {
+      label: 'Discover Matches',
+      text: 'View astrological alignment percentages, elemental chemistry, and prompt answers before swiping.',
+    },
+    actionLabel: 'Discover Matches',
+  },
+  {
+    id: 'compatibility',
+    num: '03',
+    category: 'Cosmic Synastry',
     tagline: 'Cosmic chemistry.',
     title: 'Discover Your Compatibility',
     description: 'Aura uses astrological insights to help you understand potential harmony, emotional depth, and natural chemistry with other users.',
@@ -41,27 +58,42 @@ const PRODUCT_STEPS = [
     actionLabel: 'Check Compatibility',
   },
   {
-    id: 'connection',
-    num: '03',
-    category: 'Find Connection',
-    tagline: 'Match with your energy.',
-    title: 'Find Your Connection',
-    description: 'Explore profiles and discover people who may align with your energy and relationship preferences.',
-    screen: '/aura/app_screens/real_prompt_energy.webp',
-    alt: 'Aura profile prompt and energy alignment screen',
+    id: 'matrix',
+    num: '04',
+    category: 'Alignment Matrix',
+    tagline: 'Earthly & cosmic filters.',
+    title: 'The Celestial Sextant Matrix',
+    description: 'Fine-tune who you meet across the Earthly Realm and Cosmic Blueprint — customize distance, age, and shared soul vibrations.',
+    screen: '/aura/app_screens/real_alignment_matrix.webp',
+    alt: 'Aura Celestial Sextant Alignment Matrix filter screen',
     featureHighlight: {
-      label: 'Match Your Energy',
-      text: 'Connect over shared values, comfortable silences, and intentional prompts.',
+      label: 'Soul Vibrations',
+      text: 'Filter by shared worldly devotions like astrology, travel, music, and fitness.',
     },
-    actionLabel: 'Explore Connections',
+    actionLabel: 'Explore Filters',
+  },
+  {
+    id: 'misshearts',
+    num: '05',
+    category: 'Meet Miss Hearts',
+    tagline: 'Your 24/7 AI guide.',
+    title: 'Your 24/7 AI Dating Helper',
+    description: 'Never worry about what to say first. Tap Miss Hearts anytime for clever opening lines, fun date ideas, and personalized matching advice.',
+    screen: '/aura/app_screens/real_miss_hearts_ai.webp',
+    alt: 'Aura Miss Hearts 24/7 AI dating helper screen',
+    featureHighlight: {
+      label: 'Miss Hearts 💖',
+      text: 'Clever conversation openers, witty date recommendations, and intuitive chemistry advice.',
+    },
+    actionLabel: 'Meet Miss Hearts',
   },
   {
     id: 'real',
-    num: '04',
+    num: '06',
     category: 'Start Something Real',
     tagline: 'Connect and chat.',
     title: 'Start Something Real',
-    description: 'Connect, chat, and see where the chemistry takes you.',
+    description: 'Connect, chat, and see where the chemistry takes you in a private, encrypted celestial space.',
     screen: '/aura/app_screens/real_chat_veronica.webp',
     alt: 'Aura private chat with Veronica showing cosmic connection',
     featureHighlight: {
@@ -141,7 +173,7 @@ export default function DelmontHowItWorks({ onStepClick }) {
           <div className="delmont-story-narrative-col" ref={narrativeRef}>
             <div className="narrative-fade-item delmont-story-tag-row">
               <span className="delmont-story-stage-indicator">
-                Step {current.num} of 04
+                Step {current.num} of 0{PRODUCT_STEPS.length}
               </span>
               <span className="delmont-story-stage-cat">
                 {current.tagline}
@@ -160,9 +192,11 @@ export default function DelmontHowItWorks({ onStepClick }) {
             <div className="narrative-fade-item delmont-story-feature-highlight-card">
               <div className="delmont-highlight-icon-box">
                 {activeStep === 0 && <ShieldCheck size={18} style={{ color: 'var(--delmont-gold)' }} />}
-                {activeStep === 1 && <Heart size={18} style={{ color: 'var(--delmont-gold)' }} />}
-                {activeStep === 2 && <Compass size={18} style={{ color: 'var(--delmont-gold)' }} />}
-                {activeStep === 3 && <MessageSquare size={18} style={{ color: 'var(--delmont-gold)' }} />}
+                {activeStep === 1 && <Compass size={18} style={{ color: 'var(--delmont-gold)' }} />}
+                {activeStep === 2 && <Heart size={18} style={{ color: 'var(--delmont-gold)' }} />}
+                {activeStep === 3 && <SlidersHorizontal size={18} style={{ color: 'var(--delmont-gold)' }} />}
+                {activeStep === 4 && <Sparkles size={18} style={{ color: 'var(--delmont-gold)' }} />}
+                {activeStep === 5 && <MessageSquare size={18} style={{ color: 'var(--delmont-gold)' }} />}
               </div>
               <div>
                 <h4 className="delmont-highlight-title">{current.featureHighlight.label}</h4>

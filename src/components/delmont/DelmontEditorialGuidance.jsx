@@ -1,76 +1,119 @@
 import React from 'react';
-import { Sparkles, Check } from 'lucide-react';
+import { Sparkles, Check, HeartHandshake, Compass } from 'lucide-react';
 
 export default function DelmontEditorialGuidance({ onJoinClick }) {
   return (
     <section className="delmont-section" style={{ background: 'var(--delmont-bg)', padding: '100px 0' }}>
       <div className="delmont-container">
         <div className="delmont-editorial-split-wrap">
-          {/* Left Feature Card: Editorial Philosophy */}
+          {/* Left Feature Card: Alignment Matrix */}
           <div className="delmont-editorial-card is-primary">
-            <div className="delmont-hero-pill" style={{ marginBottom: '16px' }}>
-              <span className="delmont-hero-pill-dot" />
-              <span>Dating with Intention</span>
-            </div>
+            <div className="delmont-editorial-card-grid">
+              <div className="delmont-editorial-card-copy">
+                <div className="delmont-hero-pill" style={{ marginBottom: '16px' }}>
+                  <span className="delmont-hero-pill-dot" />
+                  <span>Celestial Sextant · Alignment Matrix</span>
+                </div>
 
-            <h2 className="delmont-title" style={{ fontSize: 'clamp(2rem, 3.8vw, 2.8rem)', marginBottom: '18px' }}>
-              More than a <em>match</em>.
-            </h2>
+                <h2 className="delmont-title" style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.5rem)', marginBottom: '18px' }}>
+                  Curate who enters your <em>orbit</em>.
+                </h2>
 
-            <div className="delmont-text" style={{ fontSize: '1.05rem', lineHeight: 1.7 }}>
-              <p>
-                A match is only the beginning. Aura looks at the subtle layers — how you communicate, how your personalities balance, and whether your life visions naturally harmonize.
-              </p>
-              <p>
-                We bring depth back to dating by looking past superficial filters, helping you focus on the people you truly resonate with.
-              </p>
-            </div>
+                <div className="delmont-text" style={{ fontSize: '0.98rem', lineHeight: 1.65 }}>
+                  <p>
+                    A match is only the beginning. Aura's Alignment Matrix lets you filter by what truly matters — earthly radius, age preference, and shared soul vibrations like astrology, travel, music, and fitness.
+                  </p>
+                  <p>
+                    Switch seamlessly between your Earthly Realm and Cosmic Blueprint to discover people who truly harmonize with your lifestyle.
+                  </p>
+                </div>
 
-            <div className="delmont-editorial-pullquote">
-              “Less guessing. More understanding.”
-            </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '20px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: 'var(--delmont-cream-muted)' }}>
+                    <Check size={15} style={{ color: 'var(--delmont-gold)', flexShrink: 0 }} />
+                    <span>Earthly Realm &amp; Cosmic Blueprint</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: 'var(--delmont-cream-muted)' }}>
+                    <Check size={15} style={{ color: 'var(--delmont-gold)', flexShrink: 0 }} />
+                    <span>Soul vibrations &amp; lifestyle alignment</span>
+                  </div>
+                </div>
 
-            <div style={{ display: 'flex', gap: '16px', marginTop: '24px', flexWrap: 'wrap' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: 'var(--delmont-cream-muted)' }}>
-                <Check size={15} style={{ color: 'var(--delmont-gold)' }} />
-                <span>Personality & communication resonance</span>
+                <div className="delmont-editorial-pullquote">
+                  “Less guessing. More understanding.”
+                </div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: 'var(--delmont-cream-muted)' }}>
-                <Check size={15} style={{ color: 'var(--delmont-gold)' }} />
-                <span>Values-first compatibility</span>
+
+              {/* Phone Mockup */}
+              <div className="delmont-editorial-phone-wrap">
+                <div className="delmont-editorial-phone-glow" />
+                <div className="delmont-editorial-phone-mockup">
+                  <img 
+                    src="/aura/app_screens/real_alignment_matrix.webp" 
+                    alt="Aura Celestial Sextant and Alignment Matrix filter screen" 
+                    loading="lazy"
+                  />
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Right Feature Card: Guided by the Stars */}
+          {/* Right Feature Card: Meet Miss Hearts AI */}
           <div className="delmont-editorial-card is-secondary">
-            <div className="delmont-hero-pill" style={{ marginBottom: '16px' }}>
-              <span className="delmont-hero-pill-dot" />
-              <span>Guided by the Stars</span>
-            </div>
+            <div className="delmont-editorial-card-grid">
+              <div className="delmont-editorial-card-copy">
+                <div className="delmont-hero-pill" style={{ marginBottom: '16px' }}>
+                  <span className="delmont-hero-pill-dot" />
+                  <span>24/7 AI Dating Helper · Miss Hearts</span>
+                </div>
 
-            <h2 className="delmont-title" style={{ fontSize: 'clamp(2rem, 3.8vw, 2.8rem)', marginBottom: '18px' }}>
-              Let astrology guide your <em>dating journey</em>.
-            </h2>
+                <h2 className="delmont-title" style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.5rem)', marginBottom: '18px' }}>
+                  Meet Miss Hearts, your <em>wing-guide</em>.
+                </h2>
 
-            <div className="delmont-text" style={{ fontSize: '1.05rem', lineHeight: 1.7 }}>
-              <p>
-                You don't have to leave everything to chance. Aura combines the familiarity of modern dating with the ancient wisdom of astrology to give you another perspective when meeting someone new.
-              </p>
-              <p>
-                Whether you're looking for a serious relationship, meaningful companionship, or simply want to explore your compatibility with someone special, Aura gives you a new way to look at dating.
-              </p>
-            </div>
+                <div className="delmont-text" style={{ fontSize: '0.98rem', lineHeight: 1.65 }}>
+                  <p>
+                    Never wonder what to say next. Meet Miss Hearts 💖 — your 24/7 AI companion built directly into Aura for clever opening lines, fun date ideas, and advice on how well you two match.
+                  </p>
+                  <p>
+                    Whether you're looking for an effortless icebreaker or thoughtful guidance on your cosmic compatibility, Miss Hearts is always just a tap away.
+                  </p>
+                </div>
 
-            <div style={{ marginTop: '28px' }}>
-              <button
-                type="button"
-                className="delmont-btn delmont-btn-primary"
-                onClick={onJoinClick}
-              >
-                <span>Join the Waitlist</span>
-                <Sparkles size={16} />
-              </button>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '20px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: 'var(--delmont-cream-muted)' }}>
+                    <Check size={15} style={{ color: 'var(--delmont-gold)', flexShrink: 0 }} />
+                    <span>Clever opening lines &amp; fun date ideas</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: 'var(--delmont-cream-muted)' }}>
+                    <Check size={15} style={{ color: 'var(--delmont-gold)', flexShrink: 0 }} />
+                    <span>Real-time cosmic compatibility advice</span>
+                  </div>
+                </div>
+
+                <div style={{ marginTop: '24px' }}>
+                  <button
+                    type="button"
+                    className="delmont-btn delmont-btn-primary"
+                    onClick={onJoinClick}
+                  >
+                    <span>Join the Waitlist</span>
+                    <Sparkles size={16} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Phone Mockup */}
+              <div className="delmont-editorial-phone-wrap">
+                <div className="delmont-editorial-phone-glow" />
+                <div className="delmont-editorial-phone-mockup">
+                  <img 
+                    src="/aura/app_screens/real_miss_hearts_ai.webp" 
+                    alt="Aura Meet Miss Hearts 24/7 AI dating helper screen" 
+                    loading="lazy"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
