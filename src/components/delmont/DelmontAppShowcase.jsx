@@ -105,6 +105,51 @@ const SHOWCASE_ITEMS = [
     ]
   },
   {
+    id: 'admirers',
+    badge: 'Cosmic Admirers',
+    title: 'Admirers & Your Orbit 🪐',
+    subtitle: 'See who swiped right and resonated with your astrological chart.',
+    description: 'When someone likes your profile or aligns with your chart, they appear in your orbit so you can match and chat instantly. Filter easily by 80%+ Harmony, 24+ Gunas, or Super Auras.',
+    screen: '/aura/app_screens/real_admirers_orbit.webp',
+    alt: 'Aura Cosmic Admirers screen showing Your Orbit and harmony filters',
+    icon: <Heart size={16} />,
+    features: [
+      'Filter admirers by 80%+ Harmony, 24+ Gunas, or Super Auras',
+      'Artistic hand-drawn celestial orbit and tranquil ambiance',
+      'Instant matching when romantic charts naturally align'
+    ]
+  },
+  {
+    id: 'synastry_match',
+    badge: '36-Guna Synastry',
+    title: 'Align Your Cosmic Match 🌌',
+    subtitle: 'Vedic compatibility, Bhakoot, and planetary chemistry.',
+    description: 'Connect on Discover to unveil your live 36-Guna Kundali Milan, Bhakoot, and planetary harmony right within your synastry deck.',
+    screen: '/aura/app_screens/real_synastry_illustration.webp',
+    alt: 'Aura 36-Guna Vedic Synastry and planetary harmony screen',
+    icon: <Sparkles size={16} />,
+    features: [
+      'Authentic 36-Guna Kundali Milan synastry calculations',
+      'Detailed Bhakoot and planetary harmony breakdowns',
+      'Unified multi-tab view across Chart, Synastry, and Prompts'
+    ]
+  },
+  {
+    id: 'profile_preview',
+    badge: 'Profile Preview',
+    title: 'Discover Profile Preview 👤',
+    subtitle: 'How other members experience you in Discover.',
+    description: 'Enjoy a clean, high-resolution profile showcase highlighting your astrological harmony (98% Sagittarius), verified location, passions, and authentic moments.',
+    screen: '/aura/app_screens/real_profile_preview_aditya.webp',
+    alt: 'Aura Discover Profile Preview showing Aditya 22 and 98% Sagittarius synergy',
+    icon: <Compass size={16} />,
+    features: [
+      '98% Astrological synergy score indicator',
+      'Verified location and authentic landscape photography',
+      'One-tap toggle between light and dark discovery view'
+    ]
+  },
+  {
     id: 'plans',
     badge: 'Membership Tiers',
     title: 'Aura Membership Plans 🌟',
@@ -290,3 +335,4 @@ export default function DelmontAppShowcase({ onJoinClick }) {
     </section>
   );
 }
+

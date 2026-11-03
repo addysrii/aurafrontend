@@ -178,47 +178,47 @@ export default function DelmontWaitlist() {
           <div className="delmont-triptych-stage">
             <div className="delmont-triptych-glow" />
 
-            {/* Floating Sticker 1: Higher Perspective */}
+            {/* Floating Sticker 1: Orbit Harmony */}
             <div className="delmont-bumble-pill-sticker is-top-left">
               <span style={{ color: 'var(--delmont-gold)' }}>✦</span>
-              <span>Higher Perspective</span>
+              <span>80%+ Cosmic Harmony</span>
             </div>
 
             {/* Floating Sticker 2: Cosmic Synastry */}
             <div className="delmont-bumble-pill-sticker is-top-right">
               <span style={{ color: 'var(--delmont-gold)' }}>✦</span>
-              <span>Cosmic Synastry</span>
+              <span>36-Guna Synastry</span>
             </div>
 
             {/* Floating Sticker 3: Intentional Connection */}
             <div className="delmont-bumble-pill-sticker is-bottom-right">
               <span style={{ color: 'var(--delmont-gold)' }}>✦</span>
-              <span>Dating with Intention</span>
+              <span>98% Synergy Aligned</span>
             </div>
 
-            {/* Left Phone: Aura Welcome Onboarding (Tilted -11deg) */}
-            <div className="delmont-triptych-phone is-left" title="Aura Dating with a Higher Perspective">
+            {/* Left Phone: Cosmic Admirers & Orbit (Tilted -11deg) */}
+            <div className="delmont-triptych-phone is-left" title="Aura Cosmic Admirers & Orbit">
               <img 
-                src="/aura/app_screens/create_aura_welcome.webp" 
-                alt="Aura Welcome and Onboarding"
+                src="/aura/app_screens/real_admirers_orbit.webp" 
+                alt="Aura Cosmic Admirers and Orbit"
                 loading="lazy"
               />
             </div>
 
-            {/* Center Phone: Authentic Profile Discovery (Upright) */}
-            <div className="delmont-triptych-phone is-center" title="Aura Authentic Profile Card">
+            {/* Center Phone: Authentic Profile Preview (Upright) */}
+            <div className="delmont-triptych-phone is-center" title="Aura Authentic Profile Preview">
               <img 
-                src="/aura/app_screens/real_profile_bar.webp" 
-                alt="Aura Profile Discovery Card"
+                src="/aura/app_screens/real_profile_preview_aditya.webp" 
+                alt="Aura Authentic Profile Preview - 98% Sagittarius"
                 loading="lazy"
               />
             </div>
 
-            {/* Right Phone: Private Celestial Chat with Veronica (Tilted +11deg) */}
-            <div className="delmont-triptych-phone is-right" title="Aura Private Celestial Chat">
+            {/* Right Phone: Live Synastry Alignment (Tilted +11deg) */}
+            <div className="delmont-triptych-phone is-right" title="Aura 36-Guna Synastry Alignment">
               <img 
-                src="/aura/app_screens/real_chat_veronica.webp" 
-                alt="Aura Private Celestial Chat with Veronica"
+                src="/aura/app_screens/real_synastry_illustration.webp" 
+                alt="Aura Live 36-Guna Synastry Alignment"
                 loading="lazy"
               />
             </div>
