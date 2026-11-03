@@ -2203,6 +2203,15 @@ body[data-theme="dark"],
   border: 1px solid var(--delmont-border);
 }
 
+@keyframes delmont-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.delmont-spin {
+  animation: delmont-spin 1s linear infinite;
+}
+
 /* =========================================================================
    Interactive Step-and-Reveal Product Stage (How It Works)
    ========================================================================= */

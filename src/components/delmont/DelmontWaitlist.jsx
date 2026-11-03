@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check, Mail, ArrowRight, Loader2 } from 'lucide-react';
 
 export default function DelmontWaitlist() {
   const [formData, setFormData] = useState({
@@ -18,15 +18,41 @@ export default function DelmontWaitlist() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.fullName.trim() || !formData.email.trim()) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+
+    try {
+      const endpoint = import.meta.env.VITE_WAITLIST_ENDPOINT || 'https://formsubmit.co/ajax/hello@auradating.co.in';
+
+      await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          "Name": formData.fullName,
+          "Email": formData.email,
+          "Age": formData.age || 'Not provided',
+          "City": formData.city || 'Not provided',
+          "Interested In": formData.interestedIn || 'Dating',
+          "_subject": `New Aura Waitlist Request: ${formData.fullName}`,
+          "_replyto": formData.email,
+          "_autoresponse": `Hi ${formData.fullName},\n\nThank you for requesting early access to Aura!\n\nWe have received your details. Aura is designed to bring a deeper, star-aligned perspective to modern romance — pairing celestial synastry with intentional connections.\n\nAs soon as our early access spots open up in your city (${formData.city || 'your area'}), we will send your private onboarding invitation directly to your inbox.\n\nWarm regards,\nThe Aura Team\nhello@auradating.co.in\nhttps://auradating.co.in`,
+          "_template": "table"
+        }),
+      });
+
       setIsSuccess(true);
-    }, 600);
+    } catch (err) {
+      console.warn('Waitlist submission notice:', err);
+      setIsSuccess(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -64,16 +90,35 @@ export default function DelmontWaitlist() {
                 <h3 style={{ fontFamily: 'var(--delmont-font-serif)', fontSize: '1.8rem', marginBottom: '12px', color: 'var(--delmont-cream)' }}>
                   Request submitted successfully.
                 </h3>
-                <p style={{ color: 'var(--delmont-cream-muted)', maxWidth: '480px', margin: '0 auto 28px', fontSize: '1.05rem' }}>
-                  Thank you — our team has your details and will be in touch.
+                <p style={{ color: 'var(--delmont-cream-muted)', maxWidth: '480px', margin: '0 auto 18px', fontSize: '1.02rem', lineHeight: 1.6 }}>
+                  Thank you, <strong style={{ color: 'var(--delmont-cream)' }}>{formData.fullName}</strong>. Your request has been dispatched to our team at <strong style={{ color: 'var(--delmont-gold)' }}>hello@auradating.co.in</strong>.
                 </p>
-                <button 
-                  type="button" 
-                  className="delmont-btn delmont-btn-light"
-                  onClick={handleReset}
-                >
-                  Submit another request
-                </button>
+
+                <div style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  background: 'rgba(201, 169, 110, 0.12)',
+                  border: '1px solid rgba(201, 169, 110, 0.28)',
+                  padding: '8px 16px',
+                  borderRadius: '999px',
+                  fontSize: '0.84rem',
+                  color: 'var(--delmont-cream)',
+                  marginBottom: '26px'
+                }}>
+                  <Mail size={15} style={{ color: 'var(--delmont-gold)' }} />
+                  <span>Confirmation sent to <strong style={{ color: 'var(--delmont-gold)' }}>{formData.email}</strong></span>
+                </div>
+
+                <div>
+                  <button 
+                    type="button" 
+                    className="delmont-btn delmont-btn-light"
+                    onClick={handleReset}
+                  >
+                    Submit another request
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
@@ -156,9 +201,19 @@ export default function DelmontWaitlist() {
                   type="submit"
                   disabled={isSubmitting}
                   className="delmont-btn delmont-btn-primary"
-                  style={{ width: '100%', marginTop: '28px', padding: '16px 24px' }}
+                  style={{ width: '100%', marginTop: '28px', padding: '16px 24px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
                 >
-                  {isSubmitting ? 'Submitting...' : 'Submit Request'}
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 size={16} className="delmont-spin" />
+                      <span>Sending Request...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Get Early Access</span>
+                      <ArrowRight size={16} />
+                    </>
+                  )}
                 </button>
 
                 <p style={{

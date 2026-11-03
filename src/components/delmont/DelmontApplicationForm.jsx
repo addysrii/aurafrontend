@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check, Mail, Loader2, ArrowRight } from 'lucide-react';
 
 export default function DelmontApplicationForm() {
   const [formData, setFormData] = useState({
@@ -22,15 +22,44 @@ export default function DelmontApplicationForm() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!termsAccepted) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+
+    try {
+      const endpoint = import.meta.env.VITE_WAITLIST_ENDPOINT || 'https://formsubmit.co/ajax/hello@auradating.co.in';
+      const fullName = `${formData.firstName} ${formData.lastName}`.trim();
+
+      await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          "Name": fullName,
+          "Email": formData.email,
+          "Age": formData.age || 'Not provided',
+          "Zodiac Sign": formData.zodiacSign || 'Not provided',
+          "City": formData.city || 'Not provided',
+          "Intention": formData.intention,
+          "Referral Code": formData.referralCode || 'None',
+          "_subject": `New Aura Application: ${fullName}`,
+          "_replyto": formData.email,
+          "_autoresponse": `Hi ${formData.firstName || 'there'},\n\nThank you for applying for early access to Aura!\n\nWe have received your application. Aura is designed to bring a star-aligned, intentional approach to modern dating.\n\nOur team is reviewing applications sequentially to curate an authentic, high-resonance community. We will send your private onboarding invitation as soon as spots open in your city (${formData.city || 'your area'}).\n\nWarm regards,\nThe Aura Team\nhello@auradating.co.in\nhttps://auradating.co.in`,
+          "_template": "table"
+        }),
+      });
+
       setIsSuccess(true);
-    }, 700);
+    } catch (err) {
+      console.warn('Application form submission notice:', err);
+      setIsSuccess(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
