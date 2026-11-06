@@ -4824,54 +4824,9 @@ body[data-theme="dark"] .delmont-manifesto-logo {
   box-shadow: 0 40px 90px -15px rgba(0, 0, 0, 0.65), 0 0 55px rgba(200, 157, 94, 0.22);
 }
 
-/* Integrated Contextual Pill Badge (Centered cleanly at top) */
+/* Integrated Contextual Pill Badge (Deprecated - removed to keep real screenshots clean & unblocked) */
 .delmont-deck-floating-badge {
-  position: absolute;
-  top: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(18, 16, 14, 0.82);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--delmont-border);
-  border-radius: 9999px;
-  padding: 8px 18px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-  z-index: 5;
-  white-space: nowrap;
-  pointer-events: none;
-  max-width: 90%;
-}
-
-@media (max-width: 540px) {
-  .delmont-deck-floating-badge {
-    top: 10px;
-    padding: 6px 12px;
-    font-size: 0.7rem;
-    white-space: normal;
-    text-align: center;
-  }
-}
-
-html[data-theme="light"] .delmont-deck-floating-badge,
-body[data-theme="light"] .delmont-deck-floating-badge {
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-}
-
-.delmont-deck-badge-dot {
-  color: var(--delmont-gold);
-  font-size: 0.85rem;
-}
-
-.delmont-deck-badge-text {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--delmont-cream);
-  letter-spacing: 0.04em;
+  display: none !important;
 }
 
 /* Right Device Showcase */

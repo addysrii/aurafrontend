@@ -225,10 +225,6 @@ export default function DelmontNewEra() {
                   className="delmont-deck-img"
                   loading="lazy"
                 />
-                <div className="delmont-deck-floating-badge">
-                  <span className="delmont-deck-badge-dot">✦</span>
-                  <span className="delmont-deck-badge-text">{current.highlightTag} · {current.highlightDetail}</span>
-                </div>
               </div>
             </div>
           </div>

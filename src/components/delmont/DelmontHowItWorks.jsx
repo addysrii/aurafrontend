@@ -258,10 +258,6 @@ export default function DelmontHowItWorks({ onStepClick }) {
                   className="delmont-deck-img"
                   loading="lazy"
                 />
-                <div className="delmont-deck-floating-badge">
-                  <span className="delmont-deck-badge-dot">✦</span>
-                  <span className="delmont-deck-badge-text">{current.featureHighlight.label} · {current.tagline}</span>
-                </div>
               </div>
             </div>
           </div>
