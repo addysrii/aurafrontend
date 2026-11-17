@@ -29,28 +29,23 @@ export default function DelmontApplicationForm() {
     setIsSubmitting(true);
 
     try {
-      const endpoint = import.meta.env.VITE_WAITLIST_ENDPOINT || 'https://formsubmit.co/ajax/hello@auradating.co.in';
       const fullName = `${formData.firstName} ${formData.lastName}`.trim();
+      const googleFormUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdTa97UvK1PMcJTWzlUZKOVTWozKS2L-PSy_5CEj3z2VCaZpg/formResponse';
 
-      await fetch(endpoint, {
+      const formBody = new URLSearchParams();
+      formBody.append('entry.291116823', fullName);
+      formBody.append('entry.873076073', formData.email.trim());
+      formBody.append('entry.425314842', formData.age.trim() || 'Not provided');
+      formBody.append('entry.244039822', formData.city.trim() || 'Not provided');
+      formBody.append('entry.1454489149', 'Everyone');
+
+      await fetch(googleFormUrl, {
         method: 'POST',
+        mode: 'no-cors',
         headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded',
         },
-        body: JSON.stringify({
-          "Name": fullName,
-          "Email": formData.email,
-          "Age": formData.age || 'Not provided',
-          "Zodiac Sign": formData.zodiacSign || 'Not provided',
-          "City": formData.city || 'Not provided',
-          "Intention": formData.intention,
-          "Referral Code": formData.referralCode || 'None',
-          "_subject": `New Aura Application: ${fullName}`,
-          "_replyto": formData.email,
-          "_autoresponse": `Hi ${formData.firstName || 'there'},\n\nThank you for applying for early access to Aura!\n\nWe have received your application. Aura is designed to bring a star-aligned, intentional approach to modern dating.\n\nOur team is reviewing applications sequentially to curate an authentic, high-resonance community. We will send your private onboarding invitation as soon as spots open in your city (${formData.city || 'your area'}).\n\nWarm regards,\nThe Aura Team\nhello@auradating.co.in\nhttps://auradating.co.in`,
-          "_template": "table"
-        }),
+        body: formBody.toString(),
       });
 
       setIsSuccess(true);

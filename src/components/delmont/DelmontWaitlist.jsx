@@ -7,7 +7,7 @@ export default function DelmontWaitlist() {
     email: '',
     age: '',
     city: '',
-    interestedIn: 'Dating',
+    interestedIn: 'Everyone',
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -25,26 +25,22 @@ export default function DelmontWaitlist() {
     setIsSubmitting(true);
 
     try {
-      const endpoint = import.meta.env.VITE_WAITLIST_ENDPOINT || 'https://formsubmit.co/ajax/hello@auradating.co.in';
+      const googleFormUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdTa97UvK1PMcJTWzlUZKOVTWozKS2L-PSy_5CEj3z2VCaZpg/formResponse';
 
-      await fetch(endpoint, {
+      const formBody = new URLSearchParams();
+      formBody.append('entry.291116823', formData.fullName.trim());
+      formBody.append('entry.873076073', formData.email.trim());
+      formBody.append('entry.425314842', formData.age.trim() || 'Not provided');
+      formBody.append('entry.244039822', formData.city.trim() || 'Not provided');
+      formBody.append('entry.1454489149', formData.interestedIn || 'Everyone');
+
+      await fetch(googleFormUrl, {
         method: 'POST',
+        mode: 'no-cors',
         headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded',
         },
-        body: JSON.stringify({
-          name: formData.fullName,
-          email: formData.email,
-          age: formData.age || 'Not provided',
-          city: formData.city || 'Not provided',
-          interestedIn: formData.interestedIn || 'Dating',
-          _subject: `New Aura Waitlist Request: ${formData.fullName}`,
-          _replyto: formData.email,
-          _captcha: 'false',
-          _autoresponse: `Hi ${formData.fullName},\n\nThank you for requesting early access to Aura!\n\nWe have received your details. Aura is designed to bring a deeper, star-aligned perspective to modern romance — pairing celestial synastry with intentional connections.\n\nAs soon as our early access spots open up in your city (${formData.city || 'your area'}), we will send your private onboarding invitation directly to your inbox.\n\nWarm regards,\nThe Aura Team\nhello@auradating.co.in\nhttps://auradating.co.in`,
-          _template: 'table',
-        }),
+        body: formBody.toString(),
       });
 
       setIsSuccess(true);
@@ -62,7 +58,7 @@ export default function DelmontWaitlist() {
       email: '',
       age: '',
       city: '',
-      interestedIn: 'Dating',
+      interestedIn: 'Everyone',
     });
     setIsSuccess(false);
   };
@@ -206,8 +202,9 @@ export default function DelmontWaitlist() {
                         value={formData.interestedIn}
                         onChange={handleChange}
                       >
-                        <option value="Dating">Dating</option>
-                        <option value="Early Access">Early Access</option>
+                        <option value="Everyone">Everyone</option>
+                        <option value="Female">Women</option>
+                        <option value="Male">Men</option>
                       </select>
                     </div>
                   </div>
