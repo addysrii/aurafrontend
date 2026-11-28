@@ -104,6 +104,28 @@ export default function DelmontHero({ onApplyClick }) {
         <div className="delmont-detail-hero-grid">
           {/* LEFT: EDITORIAL TYPOGRAPHY & MANIFESTO */}
           <div className="delmont-detail-hero-copy">
+            <div 
+              className="delmont-hero-eyebrow-pill" 
+              style={{ 
+                display: 'inline-flex', 
+                alignItems: 'center', 
+                gap: '8px', 
+                padding: '6px 14px', 
+                borderRadius: '9999px', 
+                background: 'rgba(225, 113, 86, 0.08)', 
+                border: '1px solid rgba(225, 113, 86, 0.22)', 
+                fontSize: '0.8rem', 
+                fontWeight: 600, 
+                color: '#E17156', 
+                marginBottom: '18px', 
+                letterSpacing: '0.04em', 
+                textTransform: 'uppercase' 
+              }}
+            >
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#E17156' }} />
+              <span>The Astrology Dating App &amp; Cosmic Dating Companion</span>
+            </div>
+
             <h1 className="delmont-detail-hero-title" ref={headlineRef}>
               <span className="hero-headline-line">Find Love Written</span>
               <span className="hero-headline-line">
@@ -112,7 +134,7 @@ export default function DelmontHero({ onApplyClick }) {
             </h1>
 
             <p className="delmont-detail-hero-lead" ref={leadRef}>
-              Aura Dating brings astrology and modern dating together — so you can discover people who truly align with your energy.
+              Aura is the premier astrology dating app and cosmic dating companion — bringing celestial synastry, birth chart compatibility, and modern romance together so you can discover people who truly align with your energy.
             </p>
 
             <div className="delmont-detail-hero-actions" ref={ctaRef}>

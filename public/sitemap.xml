@@ -3,13 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://auradating.co.in/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://auradating.co.in/aura/og-banner.png</image:loc>
-      <image:title>Aura Dating — Your Cosmic Dating Companion</image:title>
-      <image:caption>Find meaningful relationships through birth chart compatibility and intentional conversations.</image:caption>
+      <image:title>Aura — The Astrology Dating App &amp; Cosmic Dating Companion</image:title>
+      <image:caption>The premier astrology dating app and cosmic dating companion pairing celestial synastry, birth charts, and Miss Hearts 24/7 AI dating helper.</image:caption>
     </image:image>
   </url>
   <url>

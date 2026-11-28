@@ -6,8 +6,8 @@ const FAQ_DATA = [
     category: 'About Aura',
     questions: [
       {
-        q: 'What makes Aura different from other dating apps?',
-        a: 'Aura replaces superficial, photo-only swiping with genuine astrological depth. Every connection is backed by precision natal charts and synastry aspects — analyzing Sun, Moon, Venus, and Mars placements to understand real emotional rapport and chemistry before you even say hello.',
+        q: 'What makes Aura the leading astrology dating app?',
+        a: 'Aura is designed as the premier cosmic dating companion, replacing superficial swiping with genuine astrological depth. Every connection is backed by precision natal charts and synastry aspects — analyzing Sun, Moon, Venus, and Mars placements to understand real emotional rapport and chemistry before you even say hello.',
       },
       {
         q: 'Is Aura free to join?',
