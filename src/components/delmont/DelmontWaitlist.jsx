@@ -107,10 +107,6 @@ export default function DelmontWaitlist() {
                   </div>
                 </div>
 
-                <p className="delmont-confirmed-note">
-                  When invitations open in your area, your private access key will arrive directly at your email address.
-                </p>
-
                 <button 
                   type="button" 
                   className="delmont-confirmed-reset-btn"
