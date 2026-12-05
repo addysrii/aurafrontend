@@ -16,20 +16,20 @@ export default function DelmontAbout({ onJoinClick }) {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      // Image reveal on scroll
+      // Portrait parallax: photo drifts inside its frame as you scroll
       if (imageRef.current) {
         gsap.fromTo(
           imageRef.current,
-          { scale: 1.12, opacity: 0.8 },
+          { yPercent: -9, scale: 1.2 },
           {
-            scale: 1,
-            opacity: 1,
+            yPercent: 9,
+            scale: 1.2,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: 'top 80%',
-              end: 'bottom 20%',
-              scrub: 1,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
             },
           }
         );

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/aura/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FEFCF3" />
+    <meta name="theme-color" content="#171419" />
 
     <!-- Primary Search Engine Optimization (SEO) -->
     <title>Aura — The Astrology Dating App &amp; Cosmic Dating Companion</title>
@@ -138,7 +138,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="preload" as="image" href="/aura/app_screens/real_prompt_energy.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/get_started_bg.jpg" type="image/jpeg" fetchpriority="high" />
 
     <!-- Theme Initializer -->
     <script>
@@ -146,15 +146,13 @@
         try {
           var params = new URLSearchParams(window.location.search);
           var themeParam = params.get('theme');
-          var saved = localStorage.getItem('aura_user_theme');
-          var theme = themeParam || saved || 'light';
-          if (theme !== 'dark' && theme !== 'light') theme = 'light';
+          var theme = (themeParam === 'light' || themeParam === 'dark') ? themeParam : 'dark';
           document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="antialiased selection:bg-[#E17156] selection:text-[#FFFFFF]">
+  <body class="antialiased">
     <noscript>
       <div style="padding: 2rem; text-align: center; font-family: sans-serif;">
         <h1>Aura Dating — Your Cosmic Dating Companion</h1>
