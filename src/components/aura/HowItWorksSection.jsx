@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -14,14 +14,33 @@ const STEPS = [
 export default function HowItWorksSection() {
   const sectionRef = useRef(null);
   const pathRef = useRef(null);
+  const headRef = useRef(null);
   const leftPhotoRef = useRef(null);
   const rightPhotoRef = useRef(null);
+  const [activeStep, setActiveStep] = useState(0);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
+      // Smooth headline entrance
+      if (headRef.current) {
+        gsap.from(headRef.current, {
+          y: 28,
+          opacity: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: headRef.current,
+            start: 'top 84%',
+            once: true,
+          },
+        });
+      }
+
+      // Self-drawing constellation line scrubbed on scroll
       if (pathRef.current) {
         const len = pathRef.current.getTotalLength();
         gsap.set(pathRef.current, { strokeDasharray: len, strokeDashoffset: len });
@@ -37,6 +56,7 @@ export default function HowItWorksSection() {
         });
       }
 
+      // Staggered step card entrance + scroll progress highlight
       gsap.from('.ar-orbit-pill', {
         y: 26,
         opacity: 0,
@@ -51,29 +71,32 @@ export default function HowItWorksSection() {
         },
       });
 
-      if (leftPhotoRef.current) {
-        gsap.fromTo(
-          leftPhotoRef.current,
-          { y: 36 },
-          {
-            y: -36,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-            },
-          }
-        );
-      }
+      // Scroll-triggered clip-path reveal + scale transition + gentle parallax on both couple photos
+      [leftPhotoRef.current, rightPhotoRef.current].forEach((frame, idx) => {
+        if (!frame) return;
+        const img = frame.querySelector('img');
+        const dir = idx === 0 ? -1 : 1;
 
-      if (rightPhotoRef.current) {
         gsap.fromTo(
-          rightPhotoRef.current,
-          { y: -36 },
+          frame,
+          { clipPath: 'inset(12% 0% 12% 0% round 16px)' },
           {
-            y: 36,
+            clipPath: 'inset(0% 0% 0% 0% round 16px)',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: frame,
+              start: 'top 90%',
+              end: 'top 45%',
+              scrub: 0.6,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          frame,
+          { y: -dir * 32 },
+          {
+            y: dir * 32,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -83,7 +106,24 @@ export default function HowItWorksSection() {
             },
           }
         );
-      }
+
+        if (img) {
+          gsap.fromTo(
+            img,
+            { scale: 1.14 },
+            {
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: frame,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true,
+              },
+            }
+          );
+        }
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -107,13 +147,18 @@ export default function HowItWorksSection() {
       </svg>
 
       <div className="ar-container ar-constellation-inner">
-        <div className="ar-constellation-head">
+        <div className="ar-constellation-head" ref={headRef}>
           <h2 className="ar-h2 ar-h2-light">How Aura works.</h2>
         </div>
 
         <div className="ar-steps-orbit">
-          {STEPS.map((step) => (
-            <article className="ar-orbit-pill" key={step.num}>
+          {STEPS.map((step, idx) => (
+            <article
+              className={`ar-orbit-pill ${activeStep === idx ? 'is-focused' : ''}`}
+              key={step.num}
+              onMouseEnter={() => setActiveStep(idx)}
+              onClick={() => setActiveStep(idx)}
+            >
               <div className="ar-orbit-num">{step.num}</div>
               <h3 className="ar-orbit-title">{step.title}</h3>
               <p className="ar-orbit-short">{step.short}</p>

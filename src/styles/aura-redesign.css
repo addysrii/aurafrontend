@@ -122,6 +122,18 @@
   transform: translateY(-2px);
 }
 
+.ar-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.ar-btn-arrow {
+  transition: transform 0.25s var(--ar-ease);
+}
+
+.ar-btn-magnetic:hover .ar-btn-arrow {
+  transform: translateX(3px);
+}
+
 .ar-btn-dark {
   background: var(--ar-ink);
   color: var(--ar-paper);
@@ -264,13 +276,16 @@
 }
 
 @media (max-width: 900px) {
+
   .ar-nav-links,
   .ar-nav-actions-desktop {
     display: none;
   }
+
   .ar-burger {
     display: inline-flex;
   }
+
   .ar-nav-inner {
     padding: 0 20px;
   }
@@ -303,7 +318,7 @@
 .ar-hero {
   position: relative;
   padding: 54px 0 88px;
-  background: var(--ar-stone);
+  background: transparent;
   overflow: hidden;
   border-bottom: 1px solid var(--ar-rule);
 }
@@ -322,6 +337,19 @@
   letter-spacing: -0.032em;
   color: var(--ar-ink);
   margin: 0 0 18px;
+}
+
+.ar-hero-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+
+.ar-hero-word-inner {
+  display: inline-block;
+  will-change: transform;
 }
 
 .ar-hero-sub {
@@ -349,6 +377,7 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 8px 0;
+  perspective: 1100px;
 }
 
 .ar-k-tile {
@@ -381,6 +410,20 @@
   max-width: 245px;
   justify-self: center;
   width: 100%;
+  transform-style: preserve-3d;
+  transition: box-shadow 0.3s var(--ar-ease);
+}
+
+.ar-k-phone:hover {
+  box-shadow: 0 36px 70px -16px rgba(20, 18, 16, 0.36);
+}
+
+.ar-k-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .ar-k-phone img {
@@ -408,6 +451,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 14px;
   }
+
   .ar-k-phone {
     max-width: 200px;
   }
@@ -417,13 +461,16 @@
   .ar-hero {
     padding: 36px 0 64px;
   }
+
   .ar-hero-center {
     margin-bottom: 34px;
   }
+
   .ar-kinetic-stage {
     grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
+
   .ar-k-hide-sm {
     display: none;
   }
@@ -434,7 +481,7 @@
    ========================================================================= */
 .ar-reel-section {
   padding: 96px 0;
-  background: var(--ar-paper);
+  background: rgba(252, 251, 248, 0.38);
   border-bottom: 1px solid var(--ar-rule);
   overflow: hidden;
 }
@@ -462,7 +509,8 @@
   animation: arReelGlide 34s linear infinite;
 }
 
-.ar-reel-viewport:hover .ar-reel-track {
+.ar-reel-viewport:hover .ar-reel-track,
+.ar-reel-viewport.is-paused .ar-reel-track {
   animation-play-state: paused;
 }
 
@@ -470,6 +518,7 @@
   from {
     transform: translate3d(0, 0, 0);
   }
+
   to {
     transform: translate3d(-50%, 0, 0);
   }
@@ -477,11 +526,17 @@
 
 .ar-reel-card {
   margin: 0;
-  width: 270px;
+  width: 264px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  cursor: pointer;
+  transition: transform 0.35s var(--ar-ease);
+}
+
+.ar-reel-card:hover {
+  transform: translateY(-6px);
 }
 
 .ar-reel-frame {
@@ -494,6 +549,13 @@
   align-items: center;
   justify-content: center;
   padding: 14px;
+  transition: border-color 0.28s ease, box-shadow 0.35s var(--ar-ease), background-color 0.28s ease;
+}
+
+.ar-reel-card:hover .ar-reel-frame,
+.ar-reel-card.is-selected .ar-reel-frame {
+  border-color: var(--ar-gold);
+  box-shadow: 0 20px 38px -18px rgba(20, 18, 16, 0.22);
 }
 
 .ar-reel-frame.is-photo {
@@ -506,17 +568,128 @@
   object-fit: cover;
   border-radius: 16px;
   display: block;
+  transition: transform 0.45s var(--ar-ease);
+}
+
+.ar-reel-card:hover .ar-reel-frame img {
+  transform: scale(1.03);
 }
 
 .ar-reel-frame.is-photo img {
   border-radius: 0;
 }
 
+.ar-reel-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ar-reel-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ar-stone);
+  border: 1px solid var(--ar-rule);
+  color: var(--ar-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s var(--ar-ease), background-color 0.25s ease, color 0.25s ease;
+}
+
+.ar-reel-card:hover .ar-reel-icon,
+.ar-reel-card.is-selected .ar-reel-icon {
+  transform: rotate(-8deg) scale(1.1);
+  background: var(--ar-ink);
+  color: var(--ar-paper);
+  border-color: var(--ar-ink);
+}
+
 .ar-reel-label {
   font-family: var(--ar-font-serif);
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   color: var(--ar-ink);
   text-align: center;
+}
+
+.ar-reel-inspector {
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ar-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ar-reel-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ar-reel-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--ar-rule);
+  background: var(--ar-stone);
+  color: var(--ar-taupe);
+  font-family: var(--ar-font-sans);
+  font-size: 0.79rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ar-ease);
+}
+
+.ar-reel-tab:hover {
+  border-color: var(--ar-ink);
+  color: var(--ar-ink);
+  transform: translateY(-1px);
+}
+
+.ar-reel-tab.is-active {
+  background: var(--ar-ink);
+  color: var(--ar-paper);
+  border-color: var(--ar-ink);
+}
+
+.ar-reel-detail-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--ar-stone);
+  border: 1px solid var(--ar-rule);
+}
+
+.ar-reel-detail-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ar-paper);
+  border: 1px solid var(--ar-rule);
+  color: var(--ar-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ar-reel-detail-text {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ar-taupe);
+  line-height: 1.5;
+}
+
+.ar-reel-detail-text strong {
+  color: var(--ar-ink);
+  font-weight: 600;
 }
 
 .ar-cursor-pill {
@@ -544,12 +717,15 @@
   .ar-reel-section {
     padding: 68px 0;
   }
+
   .ar-reel-viewport {
     cursor: auto;
   }
+
   .ar-cursor-pill {
     display: none;
   }
+
   .ar-reel-card {
     width: 220px;
   }
@@ -560,7 +736,7 @@
    ========================================================================= */
 .ar-stack-section {
   padding: 96px 0 112px;
-  background: var(--ar-stone);
+  background: transparent;
   border-bottom: 1px solid var(--ar-rule);
 }
 
@@ -649,6 +825,230 @@
   box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.35);
 }
 
+/* Interactive compatibility widgets inside existing cards */
+.ar-zodiac-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.ar-zodiac-glyph {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(243, 238, 230, 0.04);
+  border: 1px solid rgba(203, 176, 130, 0.24);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(203, 176, 130, 0.78);
+  animation: arGlyphFloat 3.8s ease-in-out infinite;
+  transition: border-color 0.28s ease, background-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.ar-zodiac-glyph.is-highlighted {
+  background: rgba(203, 176, 130, 0.16);
+  border-color: var(--ar-gold-bright);
+  color: var(--ar-parchment);
+  box-shadow: 0 0 16px rgba(203, 176, 130, 0.22);
+}
+
+@keyframes arGlyphFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+.ar-astro-tabs {
+  position: relative;
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: rgba(243, 238, 230, 0.08);
+  border: 1px solid var(--ar-rule-dark);
+  margin-top: 18px;
+}
+
+.ar-astro-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 6px 15px;
+  border-radius: 9999px;
+  font-family: var(--ar-font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ar-parchment-muted);
+  cursor: pointer;
+}
+
+.ar-astro-tab.is-active {
+  color: var(--ar-ink);
+}
+
+.ar-astro-tab-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--ar-parchment);
+  z-index: 0;
+}
+
+.ar-astro-tab-label {
+  position: relative;
+  z-index: 1;
+}
+
+.ar-astro-readout {
+  margin-top: 14px;
+  max-width: 360px;
+}
+
+.ar-astro-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ar-rule-dark);
+  font-size: 0.82rem;
+}
+
+.ar-astro-row span {
+  color: var(--ar-parchment-dim);
+}
+
+.ar-astro-row strong {
+  color: var(--ar-parchment);
+  font-weight: 500;
+}
+
+.ar-compat-widget {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(252, 251, 248, 0.56);
+  border: 1px solid var(--ar-rule);
+  max-width: 390px;
+}
+
+.ar-ring-box {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ar-ring-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ar-ring-val {
+  position: absolute;
+  font-family: var(--ar-font-serif);
+  font-size: 1.28rem;
+  color: var(--ar-ink);
+}
+
+.ar-connect-pair {
+  flex: 1;
+  min-width: 0;
+}
+
+.ar-connect-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ar-ink);
+}
+
+.ar-connect-sign {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ar-ink);
+}
+
+.ar-connect-sign svg {
+  color: var(--ar-gold);
+}
+
+.ar-connect-caption {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ar-taupe-light);
+  font-weight: 500;
+}
+
+.ar-connect-svg {
+  width: 100%;
+  height: 22px;
+  display: block;
+  margin: 4px 0;
+}
+
+.ar-connect-note {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--ar-taupe);
+}
+
+.ar-chat-hints {
+  margin-top: 22px;
+  max-width: 380px;
+}
+
+.ar-hint-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ar-hint-chip {
+  padding: 6px 13px;
+  border-radius: 9999px;
+  border: 1px solid var(--ar-rule);
+  background: var(--ar-stone);
+  color: var(--ar-taupe);
+  font-family: var(--ar-font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ar-hint-chip.is-active {
+  background: var(--ar-ink);
+  color: var(--ar-paper);
+  border-color: var(--ar-ink);
+}
+
+.ar-hint-copy {
+  margin: 12px 0 0;
+  font-size: 0.88rem;
+  color: var(--ar-taupe);
+}
+
 .ar-stack-phone img,
 .ar-stack-photo img {
   width: 100%;
@@ -668,6 +1068,7 @@
   .ar-stack-section {
     padding: 68px 0 80px;
   }
+
   .ar-stack-card {
     position: relative;
     top: 0;
@@ -676,6 +1077,7 @@
     min-height: auto;
     gap: 24px;
   }
+
   .ar-stack-phone {
     width: 190px;
   }
@@ -687,7 +1089,12 @@
 .ar-constellation-band {
   position: relative;
   padding: 120px 0;
-  background: var(--ar-espresso);
+  background-color: var(--ar-espresso);
+  background-image:
+    linear-gradient(180deg, rgba(20, 18, 16, 0.92) 0%, rgba(20, 18, 16, 0.88) 50%, rgba(20, 18, 16, 0.94) 100%),
+    url('/assets/transparent-celestial-dark.png');
+  background-size: auto, 520px 520px;
+  background-attachment: scroll, fixed;
   color: var(--ar-parchment);
   overflow: hidden;
 }
@@ -723,12 +1130,15 @@
   border-radius: 18px;
   background: rgba(243, 238, 230, 0.04);
   border: 1px solid var(--ar-rule-dark);
-  transition: transform 0.3s var(--ar-ease), border-color 0.3s ease;
+  cursor: pointer;
+  transition: transform 0.35s var(--ar-ease), border-color 0.3s ease, background-color 0.3s ease;
 }
 
-.ar-orbit-pill:hover {
+.ar-orbit-pill:hover,
+.ar-orbit-pill.is-focused {
   transform: translateY(-4px);
   border-color: var(--ar-gold-bright);
+  background: rgba(243, 238, 230, 0.075);
 }
 
 .ar-orbit-num {
@@ -787,6 +1197,7 @@
   .ar-constellation-band {
     padding: 80px 0;
   }
+
   .ar-steps-orbit,
   .ar-constellation-photos {
     grid-template-columns: 1fr;
@@ -798,7 +1209,7 @@
    ========================================================================= */
 .ar-download-section {
   padding: 104px 0;
-  background: var(--ar-stone);
+  background: transparent;
   border-bottom: 1px solid var(--ar-rule);
 }
 
@@ -884,14 +1295,20 @@
 }
 
 @keyframes arSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (max-width: 960px) {
   .ar-download-section {
     padding: 72px 0;
   }
+
   .ar-download-grid {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -899,10 +1316,12 @@
 }
 
 @media (max-width: 560px) {
+
   .ar-input-grid,
   .ar-waitlist-footer-row {
     grid-template-columns: 1fr;
   }
+
   .ar-mockup-pair {
     padding: 22px 14px;
     gap: 12px;
@@ -1081,10 +1500,13 @@
 }
 
 @keyframes arSparklePulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.35;
     transform: scale(0.85) rotate(0deg);
   }
+
   50% {
     opacity: 1;
     transform: scale(1.2) rotate(22deg);
@@ -1153,6 +1575,7 @@
     width: 78px;
     height: 78px;
   }
+
   .ar-mh-bubble {
     top: auto;
     bottom: calc(100% + 8px);
@@ -1160,12 +1583,217 @@
     font-size: 0.76rem;
     padding: 8px 10px 8px 12px;
   }
+
   .ar-mh-bubble.is-left-of-mascot {
     right: 0;
     left: auto;
   }
+
   .ar-mh-bubble.is-right-of-mascot {
     left: 0;
     right: auto;
   }
+}
+
+/* =========================================================================
+   9. PARALLAX BACKDROP + GLASSMORPHISM (AURA CELESTIAL STATIONERY)
+   ========================================================================= */
+.ar-shell > main,
+.ar-shell > .ar-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.ar-nav {
+  background: rgba(250, 248, 243, 0.78);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  border-bottom: 1px solid rgba(20, 18, 16, 0.08);
+  box-shadow: 0 4px 24px -14px rgba(20, 18, 16, 0.08);
+}
+
+.ar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #F7F4ED;
+}
+
+.ar-bd-paper-light {
+  position: absolute;
+  inset: -15% 0;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 18%, rgba(255, 255, 255, 0.88) 0%, transparent 72%),
+    radial-gradient(ellipse 65% 50% at 85% 75%, rgba(234, 224, 205, 0.45) 0%, transparent 70%);
+  will-change: transform;
+}
+
+.ar-bd-pattern-scroll {
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  right: -40px;
+  bottom: -340px;
+  will-change: transform;
+}
+
+.ar-bd-pattern-tile {
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/transparent-celestial-light@2x.png');
+  background-repeat: repeat;
+  background-size: 540px 540px;
+  opacity: 0.095;
+  will-change: transform;
+}
+
+.ar-bd-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 62% 44% at 50% 24%, rgba(247, 244, 237, 0.62) 0%, rgba(247, 244, 237, 0) 75%);
+}
+
+/* Frosted glass surfaces over the celestial stationery */
+.ar-reel-frame,
+.ar-waitlist-panel,
+.ar-reel-detail-bar,
+.ar-compat-widget,
+.ar-mockup-pair,
+.ar-stack-card.tone-paper,
+.ar-stack-card.tone-sand {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.74), rgba(252, 250, 245, 0.52));
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow:
+    0 18px 42px -22px rgba(20, 18, 16, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.ar-stack-card.tone-sand {
+  background: linear-gradient(145deg, rgba(238, 231, 218, 0.78), rgba(234, 226, 212, 0.56));
+}
+
+.ar-stack-card.tone-dark {
+  background: linear-gradient(145deg, rgba(26, 23, 20, 0.94), rgba(18, 16, 14, 0.88));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(243, 238, 230, 0.15);
+  box-shadow:
+    0 24px 56px -24px rgba(20, 18, 16, 0.5),
+    inset 0 1px 0 rgba(243, 238, 230, 0.12);
+}
+
+.ar-reel-tab,
+.ar-hint-chip,
+.ar-k-tag,
+.ar-reel-icon,
+.ar-reel-detail-badge,
+.ar-mh-bubble {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(20, 18, 16, 0.1);
+}
+
+.ar-reel-tab.is-active,
+.ar-hint-chip.is-active {
+  background: var(--ar-ink);
+  border-color: var(--ar-ink);
+}
+
+.ar-input,
+.ar-select {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(20, 18, 16, 0.12);
+}
+
+.ar-orbit-pill {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(243, 238, 230, 0.1);
+}
+
+.ar-k-tile.ar-k-photo {
+  box-shadow: 0 22px 48px -24px rgba(20, 18, 16, 0.3);
+}
+
+@media (max-width: 768px) {
+  .ar-bd-pattern-tile {
+    background-size: 380px 380px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-bd-pattern-scroll,
+  .ar-bd-pattern-tile {
+    transition: none !important;
+  }
+}
+
+/* =========================================================================
+   10. EDITORIAL CURTAIN LOADER
+   ========================================================================= */
+.ar-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background-color: #F7F4ED;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ar-rule);
+}
+
+.ar-loader-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/transparent-celestial-light@2x.png');
+  background-repeat: repeat;
+  background-size: 520px 520px;
+  opacity: 0.085;
+  pointer-events: none;
+}
+
+.ar-loader-core {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.ar-loader-logo {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.ar-loader-bar-track {
+  width: 156px;
+  height: 1.5px;
+  background: rgba(20, 18, 16, 0.12);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.ar-loader-bar-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--ar-gold);
+  transform-origin: left center;
+}
+
+.ar-loader-caption {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ar-taupe-light);
 }

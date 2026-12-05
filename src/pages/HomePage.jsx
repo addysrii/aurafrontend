@@ -9,6 +9,8 @@ import DownloadAuraSection from '../components/aura/DownloadAuraSection';
 import AuraFooter from '../components/aura/AuraFooter';
 import MemberAccessModal from '../components/aura/MemberAccessModal';
 import MissHeartsGuide from '../components/aura/MissHeartsGuide';
+import ParallaxBackdrop from '../components/aura/ParallaxBackdrop';
+import AuraLoader from '../components/aura/AuraLoader';
 
 import '../styles/aura-redesign.css';
 
@@ -42,6 +44,8 @@ export default function HomePage() {
 
   return (
     <div className="ar-shell">
+      <AuraLoader />
+      <ParallaxBackdrop />
       <AuraHeader
         onLoginClick={() => setLoginModalOpen(true)}
         onDownloadClick={() => scrollToSection('download')}
