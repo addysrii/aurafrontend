@@ -21,7 +21,28 @@ import '../styles/aura-redesign.css';
  */
 export default function HomePage() {
   const [loginModalOpen, setLoginModalOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === 'undefined') return 'light';
+    const params = new URLSearchParams(window.location.search);
+    const paramTheme = params.get('theme');
+    if (paramTheme === 'dark' || paramTheme === 'light') return paramTheme;
+    const saved = window.localStorage.getItem('aura-theme');
+    return saved === 'dark' ? 'dark' : 'light';
+  });
   const location = useLocation();
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-ar-theme', theme);
+    try {
+      window.localStorage.setItem('aura-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   useEffect(() => {
     if (!location.hash) return;
@@ -43,18 +64,21 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="ar-shell">
-      <AuraLoader />
+    <div className="ar-shell" data-ar-theme={theme}>
+      <AuraLoader theme={theme} />
       <ParallaxBackdrop />
       <AuraHeader
+        theme={theme}
+        onToggleTheme={toggleTheme}
         onLoginClick={() => setLoginModalOpen(true)}
-        onDownloadClick={() => scrollToSection('download')}
+        onDownloadClick={handleGoToWaitlist}
       />
 
       <main>
         <AuraHeroSection
           onDiscoverClick={() => scrollToSection('discover')}
           onCompatClick={() => scrollToSection('compatibility')}
+          onWaitlistClick={handleGoToWaitlist}
         />
         <DiscoverShowcaseSection />
         <CompatibilitySection />

@@ -185,13 +185,14 @@ export default function CompatibilitySection() {
         if (!nextCard) return;
 
         gsap.to(card, {
-          scale: 0.94,
-          opacity: 0.48,
+          scale: 0.91,
+          rotateX: -4,
+          opacity: 0.42,
           ease: 'none',
           scrollTrigger: {
             trigger: nextCard,
             start: 'top 90%',
-            end: 'top 22%',
+            end: 'top 20%',
             scrub: true,
           },
         });

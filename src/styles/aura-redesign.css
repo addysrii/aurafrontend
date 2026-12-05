@@ -317,39 +317,89 @@
    ========================================================================= */
 .ar-hero {
   position: relative;
-  padding: 54px 0 88px;
+  padding: 0 0 104px;
   background: transparent;
   overflow: hidden;
   border-bottom: 1px solid var(--ar-rule);
 }
 
 .ar-hero-center {
+  position: relative;
+  min-height: calc(100svh - 66px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  max-width: 760px;
-  margin: 0 auto 52px;
+  max-width: 960px;
+  margin: 0 auto 24px;
+  padding: 40px 0 64px;
 }
 
 .ar-hero-title {
   font-family: var(--ar-font-serif);
-  font-size: clamp(3rem, 6.6vw, 5.6rem);
+  font-size: clamp(3.2rem, 7.2vw, 6.2rem);
   font-weight: 400;
-  line-height: 0.96;
-  letter-spacing: -0.032em;
+  line-height: 1;
+  letter-spacing: -0.028em;
   color: var(--ar-ink);
-  margin: 0 0 18px;
+  margin: 0 0 26px;
 }
 
-.ar-hero-word-mask {
+.ar-hero-scroll-cue {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ar-taupe-light);
+}
+
+.ar-hero-scroll-line {
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, var(--ar-gold), transparent);
+  animation: arScrollPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes arScrollPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scaleY(0.75);
+    transform-origin: top;
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+
+.ar-hero-line-mask {
   display: inline-block;
   overflow: hidden;
-  vertical-align: bottom;
-  padding-bottom: 0.18em;
-  margin-bottom: -0.18em;
+  vertical-align: top;
 }
 
 .ar-hero-word-inner {
   display: inline-block;
   will-change: transform;
+}
+
+.ar-hl-flush-dark {
+  display: inline-block;
+  background: var(--ar-ink);
+  color: #F7F4ED;
+  padding: 0.03em 0.09em 0.1em;
+  border-radius: 0;
+  line-height: 0.96;
 }
 
 .ar-hero-sub {
@@ -416,6 +466,39 @@
 
 .ar-k-phone:hover {
   box-shadow: 0 36px 70px -16px rgba(20, 18, 16, 0.36);
+}
+
+.ar-k-phone-interactive {
+  cursor: pointer;
+}
+
+.ar-phone-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background: rgba(20, 18, 16, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.ar-phone-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transition: width 0.25s var(--ar-ease), background-color 0.25s ease;
+}
+
+.ar-phone-dot.is-active {
+  width: 14px;
+  border-radius: 9999px;
+  background: #F7F4ED;
 }
 
 .ar-k-sheen {
@@ -1764,19 +1847,63 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 28px;
+}
+
+.ar-loader-emblem {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ar-loader-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: arLoaderSpin 9s linear infinite;
+}
+
+@keyframes arLoaderSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .ar-loader-logo {
-  height: 44px;
+  position: relative;
+  z-index: 2;
+  height: 62px;
   width: auto;
   object-fit: contain;
   display: block;
 }
 
+.ar-loader-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.ar-loader-percent {
+  font-family: var(--ar-font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ar-ink);
+  font-variant-numeric: tabular-nums;
+}
+
 .ar-loader-bar-track {
-  width: 156px;
-  height: 1.5px;
+  width: 240px;
+  height: 2.5px;
   background: rgba(20, 18, 16, 0.12);
   border-radius: 9999px;
   overflow: hidden;
@@ -1785,15 +1912,395 @@
 .ar-loader-bar-fill {
   width: 100%;
   height: 100%;
-  background: var(--ar-gold);
+  background: linear-gradient(90deg, var(--ar-gold), var(--ar-ink));
   transform-origin: left center;
+  will-change: transform;
 }
 
 .ar-loader-caption {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ar-taupe-light);
+  color: var(--ar-taupe);
+}
+
+/* =========================================================================
+   11. THEATRICAL 3D PHONE STAGE & TOP SCROLL PROGRESS RAIL
+   ========================================================================= */
+.ar-nav-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ar-gold), var(--ar-ink));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.ar-stack-deck {
+  perspective: 1200px;
+}
+
+.ar-theater-section {
+  position: relative;
+  min-height: calc(100svh - 66px);
+  display: flex;
+  align-items: center;
+  padding: 44px 0 48px;
+  background: rgba(252, 251, 248, 0.36);
+  border-bottom: 1px solid var(--ar-rule);
+  overflow: hidden;
+}
+
+.ar-theater-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ar-theater-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.ar-theater-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 150px;
+}
+
+.ar-theater-act {
+  font-family: var(--ar-font-serif);
+  font-size: 1.25rem;
+  color: var(--ar-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ar-theater-rail {
+  width: 150px;
+  height: 2.5px;
+  background: rgba(20, 18, 16, 0.12);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.ar-theater-rail-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--ar-gold), var(--ar-ink));
+  transform-origin: left center;
+  transition: transform 0.25s var(--ar-ease);
+}
+
+.ar-theater-stage {
+  position: relative;
+  height: clamp(360px, 50vh, 470px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.ar-theater-phone {
+  position: absolute;
+  width: clamp(185px, 16.5vw, 232px);
+  aspect-ratio: 9 / 19.3;
+  padding: 0;
+  border-radius: 30px;
+  border: 6px solid #1C1917;
+  background: #141210;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 28px 60px -20px rgba(20, 18, 16, 0.32);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.ar-theater-phone.is-center {
+  box-shadow:
+    0 36px 76px -20px rgba(20, 18, 16, 0.42),
+    0 0 0 1px rgba(203, 176, 130, 0.45);
+}
+
+.ar-theater-phone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ar-theater-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 45%);
+}
+
+.ar-theater-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.ar-theater-caption {
+  width: 100%;
+  max-width: 680px;
+  justify-content: center;
+}
+
+.ar-theater-pills {
+  justify-content: center;
+}
+
+.ar-coming-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--ar-rule);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ar-taupe);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* =========================================================================
+   12. THEME TOGGLE & DARK MODE ([data-ar-theme="dark"])
+   ========================================================================= */
+.ar-theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--ar-rule-strong);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--ar-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s var(--ar-ease), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ar-theme-toggle:hover {
+  transform: rotate(15deg) scale(1.06);
+  border-color: var(--ar-ink);
+}
+
+.ar-nav-mobile-right {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .ar-nav-mobile-right {
+    display: inline-flex;
+  }
+}
+
+.ar-shell[data-ar-theme="dark"] {
+  --ar-stone: #110F0D;
+  --ar-paper: #191613;
+  --ar-sand: #221E1A;
+  --ar-ink: #F3EEE6;
+  --ar-taupe: rgba(243, 238, 230, 0.72);
+  --ar-taupe-light: rgba(243, 238, 230, 0.48);
+  --ar-gold: #CBB082;
+  --ar-rule: rgba(243, 238, 230, 0.12);
+  --ar-rule-strong: rgba(243, 238, 230, 0.24);
+
+  background-color: #110F0D;
+  color: #F3EEE6;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-nav {
+  background: rgba(17, 15, 13, 0.78);
+  border-bottom-color: rgba(243, 238, 230, 0.1);
+  box-shadow: 0 4px 24px -12px rgba(0, 0, 0, 0.45);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-nav-cta,
+.ar-shell[data-ar-theme="dark"] .ar-btn-dark {
+  background: #F3EEE6;
+  color: #141210;
+  border-color: #F3EEE6;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-nav-cta:hover,
+.ar-shell[data-ar-theme="dark"] .ar-btn-dark:hover {
+  background: #FFFFFF;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-btn-outline {
+  color: #F3EEE6;
+  border-color: rgba(243, 238, 230, 0.28);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-btn-outline:hover {
+  border-color: #F3EEE6;
+  background: rgba(243, 238, 230, 0.08);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-theme-toggle {
+  background: rgba(243, 238, 230, 0.08);
+  border-color: rgba(243, 238, 230, 0.2);
+  color: #CBB082;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-nav-progress,
+.ar-shell[data-ar-theme="dark"] .ar-theater-rail-fill,
+.ar-shell[data-ar-theme="dark"] .ar-loader-bar-fill {
+  background: linear-gradient(90deg, #CBB082, #F3EEE6);
+}
+
+/* Dark celestial stationery backdrop */
+.ar-shell[data-ar-theme="dark"] .ar-backdrop {
+  background-color: #110F0D;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-bd-paper-light {
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 16%, rgba(42, 35, 28, 0.55) 0%, transparent 72%),
+    radial-gradient(ellipse 65% 50% at 85% 75%, rgba(203, 176, 130, 0.08) 0%, transparent 70%);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-bd-pattern-tile {
+  background-image: url('/assets/transparent-celestial-dark.png');
+  opacity: 0.085;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-bd-vignette {
+  background: radial-gradient(ellipse 62% 44% at 50% 24%, rgba(17, 15, 13, 0.58) 0%, rgba(17, 15, 13, 0) 75%);
+}
+
+/* Dark stepped flush hero headline */
+.ar-shell[data-ar-theme="dark"] .ar-hl-flush-dark {
+  background: #F3EEE6;
+  color: #141210;
+}
+
+/* Dark theatrical stage & glass cards */
+.ar-shell[data-ar-theme="dark"] .ar-theater-section {
+  background: rgba(17, 15, 13, 0.42);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-theater-rail {
+  background: rgba(243, 238, 230, 0.14);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-reel-frame,
+.ar-shell[data-ar-theme="dark"] .ar-waitlist-panel,
+.ar-shell[data-ar-theme="dark"] .ar-reel-detail-bar,
+.ar-shell[data-ar-theme="dark"] .ar-compat-widget,
+.ar-shell[data-ar-theme="dark"] .ar-mockup-pair,
+.ar-shell[data-ar-theme="dark"] .ar-stack-card.tone-paper {
+  background: linear-gradient(145deg, rgba(32, 28, 24, 0.8), rgba(20, 17, 15, 0.66));
+  border: 1px solid rgba(243, 238, 230, 0.14);
+  box-shadow:
+    0 20px 48px -22px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(243, 238, 230, 0.1);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-stack-card.tone-sand {
+  background: linear-gradient(145deg, rgba(44, 36, 28, 0.84), rgba(26, 21, 17, 0.72));
+  border: 1px solid rgba(203, 176, 130, 0.22);
+  color: #F3EEE6;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-stack-card.tone-dark {
+  background: linear-gradient(145deg, rgba(24, 21, 18, 0.94), rgba(14, 12, 10, 0.9));
+  border: 1px solid rgba(243, 238, 230, 0.14);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-reel-tab,
+.ar-shell[data-ar-theme="dark"] .ar-hint-chip,
+.ar-shell[data-ar-theme="dark"] .ar-coming-pill,
+.ar-shell[data-ar-theme="dark"] .ar-reel-detail-badge,
+.ar-shell[data-ar-theme="dark"] .ar-mh-bubble {
+  background: rgba(28, 24, 21, 0.82);
+  border-color: rgba(243, 238, 230, 0.16);
+  color: #F3EEE6;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-reel-tab.is-active,
+.ar-shell[data-ar-theme="dark"] .ar-hint-chip.is-active {
+  background: #F3EEE6;
+  color: #141210;
+  border-color: #F3EEE6;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-input,
+.ar-shell[data-ar-theme="dark"] .ar-select {
+  background: rgba(17, 15, 13, 0.78);
+  border-color: rgba(243, 238, 230, 0.16);
+  color: #F3EEE6;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-input:focus,
+.ar-shell[data-ar-theme="dark"] .ar-select:focus {
+  border-color: #CBB082;
+  background: rgba(24, 21, 18, 0.95);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-modal-card {
+  background: #1B1815;
+  color: #F3EEE6;
+  border-color: rgba(243, 238, 230, 0.15);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-loader {
+  background-color: #110F0D;
+  border-bottom-color: rgba(243, 238, 230, 0.1);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-loader-pattern {
+  background-image: url('/assets/transparent-celestial-dark.png');
+  opacity: 0.08;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-loader-bar-track {
+  background: rgba(243, 238, 230, 0.14);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-mh-bubble-close {
+  background: rgba(243, 238, 230, 0.12);
+  color: #F3EEE6;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-mobile-drawer {
+  background: #110F0D;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-constellation-band {
+  border-top: 1px solid rgba(243, 238, 230, 0.08);
+  border-bottom: 1px solid rgba(243, 238, 230, 0.08);
+}
+
+@media (max-width: 859px) {
+  .ar-theater-section {
+    min-height: auto;
+    padding: 64px 0;
+  }
+  .ar-theater-counter {
+    align-items: flex-start;
+  }
+  .ar-theater-stage {
+    height: 390px;
+  }
+  .ar-theater-phone {
+    width: 185px;
+  }
 }

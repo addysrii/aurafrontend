@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { InstagramIcon } from '../SocialIcons';
-import { PLAY_STORE_URL } from './DownloadAuraSection';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -43,13 +42,8 @@ export default function AuraFooter() {
                 <Link to="/about" className="ar-footer-link">About Aura</Link>
               </li>
               <li>
-                <a
-                  href={PLAY_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ar-footer-link"
-                >
-                  Google Play Store
+                <a href="/#waitlist" className="ar-footer-link">
+                  Join Waitlist
                 </a>
               </li>
               <li>

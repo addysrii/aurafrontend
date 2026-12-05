@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.addysrii.astrodatingapp';
 const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdTa97UvK1PMcJTWzlUZKOVTWozKS2L-PSy_5CEj3z2VCaZpg/formResponse';
 
-export default function DownloadAuraSection({ selectedPlanHint }) {
+export default function DownloadAuraSection() {
   const sectionRef = useRef(null);
   const leftPhoneRef = useRef(null);
   const rightPhoneRef = useRef(null);
@@ -31,9 +31,10 @@ export default function DownloadAuraSection({ selectedPlanHint }) {
       if (leftPhoneRef.current) {
         gsap.fromTo(
           leftPhoneRef.current,
-          { y: 24 },
+          { y: 34, rotate: -6 },
           {
-            y: -24,
+            y: -30,
+            rotate: -1.5,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -48,9 +49,10 @@ export default function DownloadAuraSection({ selectedPlanHint }) {
       if (rightPhoneRef.current) {
         gsap.fromTo(
           rightPhoneRef.current,
-          { y: -24 },
+          { y: -30, rotate: 6 },
           {
-            y: 24,
+            y: 34,
+            rotate: 1.5,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -103,38 +105,20 @@ export default function DownloadAuraSection({ selectedPlanHint }) {
       <div className="ar-container">
         <div className="ar-download-grid">
           <div>
-            <h2 className="ar-h2">Get Aura.</h2>
+            <h2 className="ar-h2">Early Access.</h2>
             <p className="ar-sub" style={{ marginTop: '12px' }}>
-              {selectedPlanHint
-                ? `Download Aura on Google Play to activate ${selectedPlanHint} or reserve your city invite below.`
-                : 'Download Aura on Android via Google Play, or join our early-access list for upcoming city launches and iOS release notifications.'}
+              Aura is launching soon on iOS and Android. Join the waitlist below to receive your early-access invite when we open in your city.
             </p>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '24px' }}>
-              <a
-                href={PLAY_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ar-btn ar-btn-dark"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M3.609 1.814L13.793 12 3.61 22.186c-.35-.23-.61-.63-.61-1.186V3c0-.556.26-.956.609-1.186zm11.3 9.07l2.25-2.25L5.42 2.054l9.489 8.83zm0 2.232l-9.49 8.83 11.74-6.58-2.25-2.25zm1.184-1.184l3.15 1.767c.92.516.92 1.353 0 1.869l-3.15 1.767-2.18-2.18 2.18-3.223z" />
-                </svg>
-                <span>Google Play</span>
-                <ArrowRight size={15} />
-              </a>
-
-              <a
-                href="#waitlist"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('fullName')?.focus();
-                }}
-                className="ar-btn ar-btn-outline"
-              >
-                <Smartphone size={15} />
-                <span>Early Access / iOS</span>
-              </a>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '20px' }}>
+              <span className="ar-coming-pill">
+                <Smartphone size={14} />
+                <span>iOS · Coming Soon</span>
+              </span>
+              <span className="ar-coming-pill">
+                <Smartphone size={14} />
+                <span>Android · Coming Soon</span>
+              </span>
             </div>
 
             <div className="ar-waitlist-panel" id="waitlist">

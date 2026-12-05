@@ -1,5 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   MessageSquareHeart,
   RotateCcw,
@@ -9,9 +11,12 @@ import {
   Lock,
 } from 'lucide-react';
 
-const REEL_ITEMS = [
+gsap.registerPlugin(ScrollTrigger);
+
+const STAGE_ITEMS = [
   {
     id: 'prompts',
+    num: '01',
     label: 'Discover Prompts',
     icon: MessageSquareHeart,
     detail: 'Every profile pairs photos with prompt answers and astrological match scores.',
@@ -20,6 +25,7 @@ const REEL_ITEMS = [
   },
   {
     id: 'rewind',
+    num: '02',
     label: 'Rewind & Filters',
     icon: RotateCcw,
     detail: 'Tap Rewind to revisit passes, or filter by age, distance, and horoscope compatibility.',
@@ -28,6 +34,7 @@ const REEL_ITEMS = [
   },
   {
     id: 'birthchart',
+    num: '03',
     label: 'Birth Chart',
     icon: Compass,
     detail: 'Explore your Vedic Sun, Moon sign, Western Sun, and Rising Sign & Life Houses.',
@@ -36,6 +43,7 @@ const REEL_ITEMS = [
   },
   {
     id: 'synastry',
+    num: '04',
     label: '36-Guna Synastry',
     icon: Orbit,
     detail: 'See Ashtakoot Milan scores, planetary aspects, and Mulank birth root compatibility.',
@@ -44,6 +52,7 @@ const REEL_ITEMS = [
   },
   {
     id: 'misshearts',
+    num: '05',
     label: 'Miss Hearts AI',
     icon: Sparkles,
     detail: 'Your 24/7 AI dating helper for clever opening lines, fun date ideas, and match advice.',
@@ -52,6 +61,7 @@ const REEL_ITEMS = [
   },
   {
     id: 'chat',
+    num: '06',
     label: 'Encrypted Chat',
     icon: Lock,
     detail: 'End-to-end encrypted conversations with your compatibility report one tap away.',
@@ -61,119 +71,130 @@ const REEL_ITEMS = [
 ];
 
 export default function DiscoverShowcaseSection() {
-  const viewportRef = useRef(null);
-  const pillRef = useRef(null);
-  const [hovered, setHovered] = useState(false);
-  const [selectedId, setSelectedId] = useState('prompts');
-  const [pausedBySelect, setPausedBySelect] = useState(false);
+  const sectionRef = useRef(null);
+  const triggerRef = useRef(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [scrollProg, setScrollProg] = useState(0);
 
-  const handleMouseMove = (e) => {
-    if (!viewportRef.current || !pillRef.current) return;
-    const rect = viewportRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    pillRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !sectionRef.current || window.innerWidth < 860) return;
+
+    const ctx = gsap.context(() => {
+      const st = ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top top+=66',
+        end: '+=2200',
+        pin: true,
+        anticipatePin: 1,
+        scrub: 0.35,
+        onUpdate: (self) => {
+          setScrollProg(self.progress);
+          const idx = Math.min(
+            STAGE_ITEMS.length - 1,
+            Math.floor(self.progress * STAGE_ITEMS.length)
+          );
+          setActiveIdx(idx);
+        },
+      });
+      triggerRef.current = st;
+    }, sectionRef);
+
+    return () => {
+      triggerRef.current = null;
+      ctx.revert();
+    };
+  }, []);
+
+  const jumpTo = (idx) => {
+    setActiveIdx(idx);
+    const st = triggerRef.current;
+    if (st && window.innerWidth >= 860) {
+      const targetProgress = (idx + 0.15) / STAGE_ITEMS.length;
+      const targetY = st.start + (st.end - st.start) * targetProgress;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    }
   };
 
-  const activeItem = REEL_ITEMS.find((item) => item.id === selectedId) || REEL_ITEMS[0];
+  const activeItem = STAGE_ITEMS[activeIdx];
   const ActiveIcon = activeItem.icon;
-  const loop = [...REEL_ITEMS, ...REEL_ITEMS];
 
   return (
-    <section className="ar-reel-section" id="discover">
-      <div className="ar-container">
-        <div className="ar-reel-head">
+    <section className="ar-theater-section" id="discover" ref={sectionRef}>
+      <div className="ar-container ar-theater-wrap">
+        <div className="ar-theater-head">
           <div>
             <h2 className="ar-h2">Inside Aura.</h2>
+            <p className="ar-sub" style={{ marginTop: '6px' }}>
+              Birth charts, astrological match scores, prompts, and Miss Hearts.
+            </p>
           </div>
-          <p className="ar-sub">Birth charts, astrological match scores, prompts, and Miss Hearts.</p>
-        </div>
-      </div>
 
-      <div
-        className={`ar-reel-viewport ${pausedBySelect ? 'is-paused' : ''}`}
-        ref={viewportRef}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => {
-          setHovered(false);
-          setPausedBySelect(false);
-        }}
-        onMouseMove={handleMouseMove}
-      >
-        <div className="ar-reel-track">
-          {loop.map((item, i) => {
-            const Icon = item.icon;
-            const isSelected = item.id === selectedId;
-            return (
-              <figure
-                className={`ar-reel-card ${isSelected ? 'is-selected' : ''}`}
-                key={`${item.label}-${i}`}
-                aria-hidden={i >= REEL_ITEMS.length}
-                onMouseEnter={() => setSelectedId(item.id)}
-                onClick={() => {
-                  setSelectedId(item.id);
-                  setPausedBySelect((p) => !p);
+          <div className="ar-theater-counter">
+            <span className="ar-theater-act">
+              {activeItem.num} / 0{STAGE_ITEMS.length}
+            </span>
+            <div className="ar-theater-rail">
+              <div
+                className="ar-theater-rail-fill"
+                style={{
+                  transform: `scaleX(${Math.max(
+                    (activeIdx + 1) / STAGE_ITEMS.length,
+                    scrollProg
+                  )})`,
                 }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* 3D Theatrical Carousel Stage */}
+        <div className="ar-theater-stage">
+          {STAGE_ITEMS.map((item, idx) => {
+            const offset = idx - activeIdx;
+            const abs = Math.abs(offset);
+            const visible = abs <= 2;
+
+            const x = offset === 0 ? 0 : offset * 235 + (offset > 0 ? 22 : -22);
+            const scale = offset === 0 ? 1 : abs === 1 ? 0.8 : 0.64;
+            const rotateY = offset === 0 ? 0 : offset > 0 ? -24 - abs * 6 : 24 + abs * 6;
+            const opacity = !visible ? 0 : offset === 0 ? 1 : abs === 1 ? 0.72 : 0.28;
+            const zIndex = 10 - abs * 2;
+
+            return (
+              <motion.button
+                key={item.id}
+                type="button"
+                className={`ar-theater-phone ${offset === 0 ? 'is-center' : ''}`}
+                onClick={() => jumpTo(idx)}
+                aria-label={`Inspect ${item.label}`}
+                animate={{
+                  x,
+                  scale,
+                  rotateY,
+                  opacity,
+                  y: offset === 0 ? -6 : abs * 14,
+                }}
+                transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+                style={{ zIndex, pointerEvents: visible ? 'auto' : 'none' }}
               >
-                <div className="ar-reel-frame">
-                  <img
-                    src={item.src}
-                    alt={i < REEL_ITEMS.length ? item.alt : ''}
-                    loading="lazy"
-                    draggable="false"
-                  />
-                </div>
-                <figcaption className="ar-reel-caption">
-                  <span className="ar-reel-icon" aria-hidden="true">
-                    <Icon size={14} />
-                  </span>
-                  <span className="ar-reel-label">{item.label}</span>
-                </figcaption>
-              </figure>
+                <img src={item.src} alt={item.alt} loading="lazy" draggable="false" />
+                {offset === 0 && <span className="ar-theater-glow" aria-hidden="true" />}
+              </motion.button>
             );
           })}
         </div>
 
-        <div
-          ref={pillRef}
-          className={`ar-cursor-pill ${hovered ? 'is-visible' : ''}`}
-          aria-hidden="true"
-        >
-          {pausedBySelect ? 'Resume glide' : 'Inspect feature'}
-        </div>
-      </div>
-
-      {/* Progressive feature detail bar + interactive selector pills */}
-      <div className="ar-container">
-        <div className="ar-reel-inspector">
-          <div className="ar-reel-pills" role="tablist" aria-label="Inside Aura features">
-            {REEL_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const isActive = item.id === selectedId;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`ar-reel-tab ${isActive ? 'is-active' : ''}`}
-                  onClick={() => setSelectedId(item.id)}
-                >
-                  <Icon size={13} />
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
+        {/* Spotlight Caption + Interactive Feature Switcher */}
+        <div className="ar-theater-footer">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeItem.id}
-              className="ar-reel-detail-bar"
-              initial={{ opacity: 0, y: 6 }}
+              className="ar-reel-detail-bar ar-theater-caption"
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             >
               <span className="ar-reel-detail-badge">
                 <ActiveIcon size={15} />
@@ -183,6 +204,26 @@ export default function DiscoverShowcaseSection() {
               </p>
             </motion.div>
           </AnimatePresence>
+
+          <div className="ar-reel-pills ar-theater-pills" role="tablist" aria-label="Inside Aura features">
+            {STAGE_ITEMS.map((item, idx) => {
+              const Icon = item.icon;
+              const isActive = idx === activeIdx;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`ar-reel-tab ${isActive ? 'is-active' : ''}`}
+                  onClick={() => jumpTo(idx)}
+                >
+                  <Icon size={13} />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

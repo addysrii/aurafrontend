@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { Menu, X, Sun, Moon } from 'lucide-react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 
-export default function AuraHeader({ onLoginClick, onDownloadClick }) {
+export default function AuraHeader({ theme = 'light', onToggleTheme, onLoginClick, onDownloadClick }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
@@ -24,13 +26,18 @@ export default function AuraHeader({ onLoginClick, onDownloadClick }) {
     { id: 'how-it-works', label: 'How it works' },
   ];
 
+  const logoSrc =
+    theme === 'dark'
+      ? '/aura/aura-dating-logo-white.webp'
+      : '/aura/aura-dating-logo-dark.webp';
+
   return (
     <>
       <header className="ar-nav">
         <div className="ar-nav-inner">
           <a href="#top" className="ar-logo-link" aria-label="Aura Dating">
             <img
-              src="/aura/aura-dating-logo-dark.webp"
+              src={logoSrc}
               alt="Aura Dating"
               className="ar-logo-img"
             />
@@ -61,24 +68,48 @@ export default function AuraHeader({ onLoginClick, onDownloadClick }) {
           </nav>
 
           <div className="ar-nav-actions ar-nav-actions-desktop">
+            {onToggleTheme && (
+              <button
+                type="button"
+                className="ar-theme-toggle"
+                onClick={onToggleTheme}
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+              >
+                {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+              </button>
+            )}
             <button type="button" className="ar-nav-login" onClick={onLoginClick}>
               Member Login
             </button>
             <button type="button" className="ar-nav-cta" onClick={onDownloadClick}>
-              Get the App
+              Join Waitlist
             </button>
           </div>
 
-          <button
-            type="button"
-            className="ar-burger"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X size={19} /> : <Menu size={19} />}
-          </button>
+          <div className="ar-nav-mobile-right">
+            {onToggleTheme && (
+              <button
+                type="button"
+                className="ar-theme-toggle ar-theme-toggle-mobile"
+                onClick={onToggleTheme}
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              >
+                {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+              </button>
+            )}
+            <button
+              type="button"
+              className="ar-burger"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <X size={19} /> : <Menu size={19} />}
+            </button>
+          </div>
         </div>
+        <motion.div className="ar-nav-progress" style={{ scaleX }} aria-hidden="true" />
       </header>
 
       <AnimatePresence>
@@ -127,7 +158,7 @@ export default function AuraHeader({ onLoginClick, onDownloadClick }) {
                 className="ar-btn ar-btn-dark"
                 onClick={() => scrollTo('download')}
               >
-                Get the App
+                Join Waitlist
               </button>
             </div>
           </motion.div>

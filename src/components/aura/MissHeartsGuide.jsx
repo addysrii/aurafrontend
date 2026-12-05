@@ -54,7 +54,7 @@ const SECTION_CUES = [
     rot: -5,
     pose: 'wink',
     darkBg: false,
-    line: 'Download on Android or join early access!',
+    line: 'Launching soon—join the early access list!',
     nextId: 'top',
   },
 ];

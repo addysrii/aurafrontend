@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
-import { X, ArrowRight, Smartphone } from 'lucide-react';
+import { X, ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { PLAY_STORE_URL } from './DownloadAuraSection';
 
 export default function MemberAccessModal({ isOpen, onClose, onGoToWaitlist }) {
   useEffect(() => {
@@ -72,36 +71,25 @@ export default function MemberAccessModal({ isOpen, onClose, onGoToWaitlist }) {
                 margin: '0 0 12px',
               }}
             >
-              Sign in inside the mobile app
+              Launching soon on iOS &amp; Android
             </h3>
 
             <p style={{ fontSize: '0.94rem', lineHeight: 1.65, color: 'var(--ar-taupe)', margin: '0 0 24px' }}>
-              Aura profiles, encrypted conversations, and biometric verification live exclusively inside the mobile app for your privacy and security.
+              Aura is not yet live on the App Store or Google Play. Join our early-access waitlist to be notified first when member sign-in opens.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <a
-                href={PLAY_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ar-btn ar-btn-dark"
-                style={{ width: '100%' }}
-              >
-                <span>Open on Google Play (Android)</span>
-                <ArrowRight size={15} />
-              </a>
-
               <button
                 type="button"
-                className="ar-btn ar-btn-outline"
+                className="ar-btn ar-btn-dark"
                 style={{ width: '100%' }}
                 onClick={() => {
                   onClose();
                   onGoToWaitlist();
                 }}
               >
-                <Smartphone size={15} />
-                <span>Join iOS &amp; City Waitlist</span>
+                <span>Join Early Access Waitlist</span>
+                <ArrowRight size={15} />
               </button>
             </div>
           </motion.div>
