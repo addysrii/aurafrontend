@@ -104,12 +104,13 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
 
       // Subtle atmospheric sky drift throughout the entire pinned scroll (0.03x)
       tl.to(bgRef.current, { y: 28, ease: 'none', duration: 10 }, 0)
-        // Miss Hearts welcome overlay swoops out as user begins scrolling
+        // Miss Hearts welcome overlay swoops out & disables clicks as user begins scrolling
         .to(
           '.ar-ch-scroll-hint',
-          { opacity: 0, y: -48, scale: 0.94, duration: 0.85, ease: 'power2.in' },
+          { autoAlpha: 0, y: -48, scale: 0.94, duration: 0.85, ease: 'power2.in' },
           0
         )
+        .set('.ar-ch-roaming-mascot', { pointerEvents: 'none' }, 0.35)
 
         // Stage 1: Branches & flowers glide in (0 -> 2.4)
         .to('.ar-blossom-left-img', { x: 0, opacity: 1, duration: 1.6, ease: 'power2.out' }, 0.2)

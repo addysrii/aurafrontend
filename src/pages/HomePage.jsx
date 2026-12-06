@@ -7,7 +7,6 @@ import CompatibilitySection from '../components/aura/CompatibilitySection';
 import HowItWorksSection from '../components/aura/HowItWorksSection';
 import DownloadAuraSection from '../components/aura/DownloadAuraSection';
 import AuraFooter from '../components/aura/AuraFooter';
-import MemberAccessModal from '../components/aura/MemberAccessModal';
 import MissHeartsGuide from '../components/aura/MissHeartsGuide';
 import ParallaxBackdrop from '../components/aura/ParallaxBackdrop';
 import AuraLoader from '../components/aura/AuraLoader';
@@ -20,7 +19,6 @@ import '../styles/aura-redesign.css';
  * Login, waitlist, Play Store, legal routes and footer remain intact.
  */
 export default function HomePage() {
-  const [loginModalOpen, setLoginModalOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'light';
     const params = new URLSearchParams(window.location.search);
@@ -70,7 +68,6 @@ export default function HomePage() {
       <AuraHeader
         theme={theme}
         onToggleTheme={toggleTheme}
-        onLoginClick={() => setLoginModalOpen(true)}
         onDownloadClick={handleGoToWaitlist}
       />
 
@@ -89,12 +86,6 @@ export default function HomePage() {
       <AuraFooter />
 
       <MissHeartsGuide />
-
-      <MemberAccessModal
-        isOpen={loginModalOpen}
-        onClose={() => setLoginModalOpen(false)}
-        onGoToWaitlist={handleGoToWaitlist}
-      />
     </div>
   );
 }

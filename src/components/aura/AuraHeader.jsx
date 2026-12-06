@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 
-export default function AuraHeader({ theme = 'light', onToggleTheme, onLoginClick, onDownloadClick }) {
+export default function AuraHeader({ theme = 'light', onToggleTheme, onDownloadClick }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
@@ -79,9 +79,6 @@ export default function AuraHeader({ theme = 'light', onToggleTheme, onLoginClic
                 {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
               </button>
             )}
-            <button type="button" className="ar-nav-login" onClick={onLoginClick}>
-              Member Login
-            </button>
             <button type="button" className="ar-nav-cta" onClick={onDownloadClick}>
               Join Waitlist
             </button>
@@ -143,16 +140,6 @@ export default function AuraHeader({ theme = 'light', onToggleTheme, onLoginClic
             </Link>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '24px' }}>
-              <button
-                type="button"
-                className="ar-btn ar-btn-outline"
-                onClick={() => {
-                  setMenuOpen(false);
-                  onLoginClick();
-                }}
-              >
-                Member Login
-              </button>
               <button
                 type="button"
                 className="ar-btn ar-btn-dark"
