@@ -1,82 +1,97 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { InstagramIcon } from '../SocialIcons';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 export default function AuraFooter() {
   return (
-    <footer className="ar-footer">
-      <div className="ar-container">
-        <div className="ar-footer-top">
-          <div>
-            <Link to="/" className="ar-logo-link" aria-label="Aura Dating Home">
-              <img
-                src="/aura/aura-dating-logo-white.webp"
-                alt="Aura Dating"
-                style={{ height: '38px', width: 'auto', objectFit: 'contain' }}
-              />
-            </Link>
-            <p className="ar-footer-tagline">
-              An intentional dating app combining Vedic &amp; Western birth chart synastry with thoughtful conversation.
-            </p>
-            <div style={{ marginTop: '18px' }}>
+    <footer className="ar-cm-footer">
+      <div className="ar-container ar-cm-footer-top">
+        {/* Column 1: Menu */}
+        <div className="ar-cm-fcol">
+          <div className="ar-cm-fbadge">
+            <span className="ar-cm-fnum">1</span>
+            <span className="ar-cm-flabel">Menu</span>
+          </div>
+          <ul className="ar-cm-flist">
+            <li>
+              <a href="/#discover" className="ar-cm-flink">Inside the app</a>
+            </li>
+            <li>
+              <a href="/#compatibility" className="ar-cm-flink">Compatibility</a>
+            </li>
+            <li>
+              <a href="/#how-it-works" className="ar-cm-flink">How it works</a>
+            </li>
+            <li>
+              <Link to="/about" className="ar-cm-flink">About</Link>
+            </li>
+            <li>
+              <a href="/#waitlist" className="ar-cm-flink">Join Waitlist</a>
+            </li>
+          </ul>
+        </div>
+
+        {/* Column 2: Socials */}
+        <div className="ar-cm-fcol">
+          <div className="ar-cm-fbadge">
+            <span className="ar-cm-fnum">2</span>
+            <span className="ar-cm-flabel">Socials</span>
+          </div>
+          <ul className="ar-cm-flist">
+            <li>
               <a
                 href="https://www.instagram.com/auradating.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ar-footer-link"
-                aria-label="Instagram @auradating.app"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                className="ar-cm-flink"
               >
-                <InstagramIcon size={17} />
-                <span>@auradating.app</span>
+                Instagram
               </a>
-            </div>
-          </div>
-
-          <div>
-            <p className="ar-footer-heading">Explore</p>
-            <ul className="ar-footer-links">
-              <li>
-                <Link to="/about" className="ar-footer-link">About Aura</Link>
-              </li>
-              <li>
-                <a href="/#waitlist" className="ar-footer-link">
-                  Join Waitlist
-                </a>
-              </li>
-              <li>
-                <a href="mailto:hello@auradating.co.in" className="ar-footer-link">hello@auradating.co.in</a>
-              </li>
-              <li>
-                <a href="mailto:support@auradating.co.in" className="ar-footer-link">support@auradating.co.in</a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="ar-footer-heading">Legal</p>
-            <ul className="ar-footer-links">
-              <li>
-                <Link to="/privacy" className="ar-footer-link">Privacy Policy</Link>
-              </li>
-              <li>
-                <Link to="/terms" className="ar-footer-link">Terms &amp; Conditions</Link>
-              </li>
-              <li>
-                <Link to="/refund-policy" className="ar-footer-link">Refund Policy</Link>
-              </li>
-              <li>
-                <Link to="/child-policy" className="ar-footer-link">Child Safety Standards</Link>
-              </li>
-            </ul>
-          </div>
+            </li>
+          </ul>
         </div>
 
-        <div className="ar-footer-bottom">
-          <p style={{ margin: 0 }}>© {CURRENT_YEAR} Aura Dating. All rights reserved.</p>
-          <p style={{ margin: 0 }}>Made in India</p>
+        {/* Column 3: Contact */}
+        <div className="ar-cm-fcol ar-cm-fcol-right">
+          <div className="ar-cm-fbadge">
+            <span className="ar-cm-fnum">3</span>
+            <span className="ar-cm-flabel">Contact</span>
+          </div>
+          <ul className="ar-cm-flist">
+            <li>
+              <a href="mailto:hello@auradating.co.in" className="ar-cm-flink">
+                hello@auradating.co.in
+              </a>
+            </li>
+            <li>
+              <a href="mailto:support@auradating.co.in" className="ar-cm-flink">
+                support@auradating.co.in
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Monumental Edge-to-Edge Wordmark Marquee */}
+      <div className="ar-cm-fmarquee" aria-hidden="true">
+        <div className="ar-cm-fmarquee-track">
+          <span>AURA DATING</span>
+          <span>AURA DATING</span>
+          <span>AURA DATING</span>
+          <span>AURA DATING</span>
+        </div>
+      </div>
+
+      {/* Minimal Bottom Legal Strip */}
+      <div className="ar-container ar-cm-fbottom">
+        <p className="ar-cm-fcopy">©{CURRENT_YEAR} Aura Dating</p>
+        <div className="ar-cm-flegal">
+          <Link to="/terms" className="ar-cm-flegal-link">Terms</Link>
+          <Link to="/privacy" className="ar-cm-flegal-link">Privacy</Link>
+          <Link to="/refund-policy" className="ar-cm-flegal-link">Refund Policy</Link>
+          <Link to="/child-policy" className="ar-cm-flegal-link">Child Safety</Link>
+          <span className="ar-cm-flegal-meta">Made in India</span>
         </div>
       </div>
     </footer>
