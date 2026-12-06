@@ -9,7 +9,6 @@ import DownloadAuraSection from '../components/aura/DownloadAuraSection';
 import AuraFooter from '../components/aura/AuraFooter';
 import MissHeartsGuide from '../components/aura/MissHeartsGuide';
 import ParallaxBackdrop from '../components/aura/ParallaxBackdrop';
-import AuraLoader from '../components/aura/AuraLoader';
 
 import '../styles/aura-redesign.css';
 
@@ -63,7 +62,6 @@ export default function HomePage() {
 
   return (
     <div className="ar-shell" data-ar-theme={theme}>
-      <AuraLoader theme={theme} />
       <ParallaxBackdrop />
       <AuraHeader
         theme={theme}

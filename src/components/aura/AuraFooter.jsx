@@ -98,16 +98,6 @@ export default function AuraFooter() {
         </div>
       </div>
 
-      {/* Giant Editorial Scrolling Wordmark Marquee */}
-      <div className="ar-footer-marquee" aria-hidden="true">
-        <div className="ar-footer-marquee-track">
-          <span className="ar-footer-wordmark">AURA DATING</span>
-          <span className="ar-footer-wordmark">AURA DATING</span>
-          <span className="ar-footer-wordmark">AURA DATING</span>
-          <span className="ar-footer-wordmark">AURA DATING</span>
-        </div>
-      </div>
-
       {/* Minimal Hairline Bottom Legal Bar */}
       <div className="ar-container">
         <div className="ar-footer-bottom">

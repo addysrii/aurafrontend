@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -21,6 +21,24 @@ const WELCOME_LINES = [
   "Tap me to chat, or scroll down to reveal Aura ↓",
 ];
 
+// Aura Dating launch date: 16 December 2026 (IST)
+const LAUNCH_TARGET_ISO = '2026-12-16T00:00:00+05:30';
+
+function getCountdownParts(targetMs) {
+  const diff = Math.max(0, targetMs - Date.now());
+  const totalSeconds = Math.floor(diff / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return {
+    days: String(days).padStart(2, '0'),
+    hours: String(hours).padStart(2, '0'),
+    minutes: String(minutes).padStart(2, '0'),
+    seconds: String(seconds).padStart(2, '0'),
+  };
+}
+
 export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
   const heroRef = useRef(null);
   const bgRef = useRef(null);
@@ -33,6 +51,97 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
 
   const [welcomeWink, setWelcomeWink] = useState(false);
   const [lineIndex, setLineIndex] = useState(0);
+  const [targetMs] = useState(() => new Date(LAUNCH_TARGET_ISO).getTime());
+  const [countdown, setCountdown] = useState(() => getCountdownParts(targetMs));
+  const autoScrollRef = useRef({ rafId: 0, timerId: 0, active: false });
+  const scrollTriggerRef = useRef(null);
+
+  useEffect(() => {
+    const tick = window.setInterval(() => {
+      setCountdown(getCountdownParts(targetMs));
+    }, 1000);
+    return () => window.clearInterval(tick);
+  }, [targetMs]);
+
+  const cancelAutoScroll = useCallback(() => {
+    const state = autoScrollRef.current;
+    if (state.timerId) {
+      window.clearTimeout(state.timerId);
+      state.timerId = 0;
+    }
+    if (state.rafId) {
+      window.cancelAnimationFrame(state.rafId);
+      state.rafId = 0;
+    }
+    state.active = false;
+  }, []);
+
+  const triggerAutoReveal = useCallback(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    cancelAutoScroll();
+    const st = scrollTriggerRef.current;
+    const targetY = st ? Math.round(st.start + (st.end - st.start) * 0.99) : 2180;
+    const startY = window.scrollY;
+    if (startY >= targetY - 24) return;
+
+    const duration = 3400;
+    const startTime = performance.now();
+    autoScrollRef.current.active = true;
+
+    const step = (now) => {
+      if (!autoScrollRef.current.active) return;
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Silky continuous sine ease-in-out with zero pauses
+      const eased = -(Math.cos(Math.PI * t) - 1) / 2;
+      window.scrollTo({
+        top: Math.round(startY + (targetY - startY) * eased),
+        behavior: 'instant',
+      });
+
+      if (t < 1) {
+        autoScrollRef.current.rafId = window.requestAnimationFrame(step);
+      } else {
+        autoScrollRef.current.active = false;
+        autoScrollRef.current.rafId = 0;
+      }
+    };
+
+    autoScrollRef.current.rafId = window.requestAnimationFrame(step);
+  }, [cancelAutoScroll]);
+
+  // Auto-play the hero scroll reveal if a visitor hasn't scrolled after landing
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || window.location.hash) return;
+
+    const onUserIntent = () => cancelAutoScroll();
+    const onKeyDown = (e) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', ' '].includes(e.key)) {
+        cancelAutoScroll();
+      }
+    };
+
+    window.addEventListener('wheel', onUserIntent, { passive: true });
+    window.addEventListener('touchstart', onUserIntent, { passive: true });
+    window.addEventListener('keydown', onKeyDown);
+
+    // Wait 5 seconds for user to scroll before starting smooth auto-reveal
+    autoScrollRef.current.timerId = window.setTimeout(() => {
+      if (window.scrollY < 40) {
+        triggerAutoReveal();
+      }
+    }, 5000);
+
+    return () => {
+      cancelAutoScroll();
+      window.removeEventListener('wheel', onUserIntent);
+      window.removeEventListener('touchstart', onUserIntent);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [cancelAutoScroll, triggerAutoReveal]);
 
   const handleMascotTap = () => {
     setLineIndex((prev) => (prev + 1) % WELCOME_LINES.length);
@@ -61,12 +170,12 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !heroRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Initial hidden states for pinned scroll-scrubbed scene build
+      // Initial hidden states before first paint (prevents initial flash)
       gsap.set(
         [
           '.ar-blossom-left-img',
@@ -84,7 +193,7 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
       gsap.set('.ar-ch-mountains-near-img', { y: 70 });
       gsap.set('.ar-ch-rocks-img', { y: 85 });
       gsap.set('.ar-ch-couple-img', { y: 55, scale: 0.96 });
-      gsap.set('.ar-cinema-line-inner', { yPercent: 115 });
+      gsap.set('.ar-cinema-line-inner', { yPercent: 115, opacity: 1 });
       gsap.set('.ar-cinema-fade', { y: 24 });
 
       // Pinned Scroll-Scrubbed Sequence:
@@ -99,6 +208,7 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
           scrub: 0.65,
         },
       });
+      scrollTriggerRef.current = tl.scrollTrigger;
 
       // Subtle atmospheric sky drift throughout the entire pinned scroll (0.03x)
       tl.to(bgRef.current, { y: 26, ease: 'none', duration: 10 }, 0)
@@ -108,7 +218,7 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
           { autoAlpha: 0, y: -48, scale: 0.94, duration: 0.85, ease: 'power2.in' },
           0
         )
-        .set('.ar-ch-roaming-mascot', { pointerEvents: 'none' }, 0.35)
+        .set(['.ar-ch-roaming-mascot', '.ar-ch-welcome-trigger'], { pointerEvents: 'none' }, 0.35)
 
         // Stage 1: Branches & drifting petals glide in (0.2 -> 2.4)
         .to('.ar-blossom-left-img', { x: 0, opacity: 1, duration: 1.5, ease: 'power2.out' }, 0.2)
@@ -275,11 +385,40 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
           </span>
         </button>
 
-        <div className="ar-ch-welcome-copy" aria-hidden="true">
-          <p className="ar-ch-welcome-sub">
+        <div className="ar-ch-coming-soon" aria-label="Aura Dating Coming Soon Countdown">
+          <span className="ar-ch-coming-kicker">Coming Soon</span>
+          <div className="ar-ch-timer-grid">
+            <div className="ar-ch-timer-unit">
+              <span className="ar-ch-timer-val">{countdown.days}</span>
+              <span className="ar-ch-timer-lbl">Days</span>
+            </div>
+            <span className="ar-ch-timer-sep" aria-hidden="true">:</span>
+            <div className="ar-ch-timer-unit">
+              <span className="ar-ch-timer-val">{countdown.hours}</span>
+              <span className="ar-ch-timer-lbl">Hours</span>
+            </div>
+            <span className="ar-ch-timer-sep" aria-hidden="true">:</span>
+            <div className="ar-ch-timer-unit">
+              <span className="ar-ch-timer-val">{countdown.minutes}</span>
+              <span className="ar-ch-timer-lbl">Mins</span>
+            </div>
+            <span className="ar-ch-timer-sep" aria-hidden="true">:</span>
+            <div className="ar-ch-timer-unit">
+              <span className="ar-ch-timer-val">{countdown.seconds}</span>
+              <span className="ar-ch-timer-lbl">Secs</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="ar-ch-welcome-copy">
+          <button
+            type="button"
+            className="ar-ch-welcome-sub ar-ch-welcome-trigger"
+            onClick={triggerAutoReveal}
+          >
             <span>Scroll to know more</span>
             <ChevronDown size={15} className="ar-ch-welcome-chevron" />
-          </p>
+          </button>
         </div>
       </div>
 

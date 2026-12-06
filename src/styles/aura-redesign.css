@@ -3099,6 +3099,89 @@
   transform: scale(1.04);
 }
 
+/* Coming Soon + Live Countdown Timer on Welcome Screen */
+.ar-ch-coming-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.ar-ch-coming-kicker {
+  font-family: var(--ar-font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ar-ink);
+  text-shadow: 0 1px 14px rgba(255, 248, 236, 0.9);
+}
+
+.ar-ch-timer-grid {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 14px);
+  padding: 10px clamp(14px, 2.2vw, 24px);
+  border-radius: 18px;
+  background: rgba(252, 251, 248, 0.84);
+  border: 1px solid rgba(142, 112, 63, 0.34);
+  box-shadow: 0 18px 36px -16px rgba(20, 18, 16, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ar-ch-timer-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: clamp(42px, 5vw, 56px);
+}
+
+.ar-ch-timer-val {
+  font-family: var(--ar-font-serif);
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ar-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ar-ch-timer-lbl {
+  font-family: var(--ar-font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ar-gold);
+  margin-top: 3px;
+}
+
+.ar-ch-timer-sep {
+  font-family: var(--ar-font-serif);
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  color: rgba(142, 112, 63, 0.6);
+  transform: translateY(-6px);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-coming-kicker {
+  color: #F3EEE6;
+  text-shadow: 0 2px 14px rgba(17, 15, 13, 0.7);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-timer-grid {
+  background: rgba(24, 21, 18, 0.84);
+  border-color: rgba(203, 176, 130, 0.38);
+  box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.55);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-timer-val {
+  color: #F3EEE6;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-timer-lbl {
+  color: #CBB082;
+}
+
 .ar-ch-welcome-copy {
   display: flex;
   flex-direction: column;
@@ -3126,6 +3209,28 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ar-gold);
+}
+
+.ar-ch-welcome-trigger {
+  pointer-events: auto;
+  cursor: pointer;
+  background: rgba(252, 251, 248, 0.72);
+  border: 1px solid rgba(142, 112, 63, 0.32);
+  border-radius: 999px;
+  padding: 8px 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ar-ch-welcome-trigger:hover {
+  transform: translateY(1px);
+  background: rgba(252, 251, 248, 0.94);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-welcome-trigger {
+  background: rgba(24, 21, 18, 0.72);
+  border-color: rgba(203, 176, 130, 0.36);
 }
 
 .ar-ch-welcome-chevron {
@@ -3346,11 +3451,18 @@
     min-height: calc(94svh - 60px);
   }
   .ar-ch-content-wrap {
-    padding-top: clamp(148px, 21vh, 196px);
-    padding-bottom: 220px;
+    padding-top: clamp(104px, 14vh, 142px);
+    padding-bottom: 240px;
   }
   .ar-ch-title {
-    font-size: clamp(2rem, 9.2vw, 2.8rem);
+    font-size: clamp(2.05rem, 9.2vw, 2.85rem);
+  }
+  .ar-ch-title-subline {
+    font-size: clamp(1.15rem, 5.2vw, 1.65rem);
+  }
+  .ar-ch-content {
+    width: 100%;
+    max-width: 100%;
   }
   .ar-ch-sub {
     font-size: 0.92rem;
@@ -3365,22 +3477,52 @@
     width: 100%;
   }
   .ar-ch-blossom-left {
-    width: 48vw;
-    left: -14px;
+    width: 58vw;
+    left: -16px;
     top: -6px;
   }
   .ar-ch-blossom-right {
-    width: 44vw;
-    right: -14px;
+    width: 56vw;
+    right: -16px;
     top: -4px;
   }
+  .ar-ch-mountains-near {
+    bottom: 2%;
+  }
+  .ar-ch-mountains-near-img {
+    width: 145%;
+    height: 36svh;
+    max-height: none;
+    object-fit: cover;
+    object-position: center top;
+  }
   .ar-ch-couple {
-    width: 56vw;
-    max-width: 240px;
-    bottom: -1%;
+    width: 64vw;
+    max-width: 265px;
+    bottom: 10%;
+  }
+  .ar-ch-rocks {
+    bottom: -10px;
   }
   .ar-ch-rocks-img {
-    max-height: 20vh;
+    width: 138%;
+    height: 22svh;
+    max-height: none;
+    object-fit: cover;
+    object-position: center top;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ar-blossom-left-img,
+  .ar-blossom-right-img,
+  .ar-ch-petals,
+  .ar-ch-mountains-near-img,
+  .ar-ch-rocks-img,
+  .ar-ch-couple-img,
+  .ar-cinema-fade,
+  .ar-cinema-line-inner {
+    opacity: 0;
   }
 }
 
