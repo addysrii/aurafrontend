@@ -73,8 +73,18 @@ const STAGE_ITEMS = [
 export default function DiscoverShowcaseSection() {
   const sectionRef = useRef(null);
   const triggerRef = useRef(null);
+  const touchStartX = useRef(0);
   const [activeIdx, setActiveIdx] = useState(0);
   const [scrollProg, setScrollProg] = useState(0);
+  const [viewportW, setViewportW] = useState(() =>
+    typeof window === 'undefined' ? 1280 : window.innerWidth
+  );
+
+  useEffect(() => {
+    const onResize = () => setViewportW(window.innerWidth);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -149,16 +159,32 @@ export default function DiscoverShowcaseSection() {
         </div>
 
         {/* 3D Theatrical Carousel Stage */}
-        <div className="ar-theater-stage">
+        <div
+          className="ar-theater-stage"
+          onTouchStart={(e) => {
+            touchStartX.current = e.touches[0]?.clientX || 0;
+          }}
+          onTouchEnd={(e) => {
+            const dx = (e.changedTouches[0]?.clientX || 0) - touchStartX.current;
+            if (Math.abs(dx) > 40) {
+              if (dx < 0 && activeIdx < STAGE_ITEMS.length - 1) jumpTo(activeIdx + 1);
+              if (dx > 0 && activeIdx > 0) jumpTo(activeIdx - 1);
+            }
+          }}
+        >
           {STAGE_ITEMS.map((item, idx) => {
             const offset = idx - activeIdx;
             const abs = Math.abs(offset);
-            const visible = abs <= 2;
+            const isSmall = viewportW < 640;
+            const isTablet = viewportW >= 640 && viewportW < 1024;
+            const visible = isSmall ? abs <= 1 : abs <= 2;
 
-            const x = offset === 0 ? 0 : offset * 235 + (offset > 0 ? 22 : -22);
-            const scale = offset === 0 ? 1 : abs === 1 ? 0.8 : 0.64;
+            const stepX = isSmall ? 148 : isTablet ? 195 : 235;
+            const edgePad = isSmall ? 8 : 22;
+            const x = offset === 0 ? 0 : offset * stepX + (offset > 0 ? edgePad : -edgePad);
+            const scale = offset === 0 ? 1 : abs === 1 ? (isSmall ? 0.78 : 0.8) : 0.64;
             const rotateY = offset === 0 ? 0 : offset > 0 ? -24 - abs * 6 : 24 + abs * 6;
-            const opacity = !visible ? 0 : offset === 0 ? 1 : abs === 1 ? 0.72 : 0.28;
+            const opacity = !visible ? 0 : offset === 0 ? 1 : abs === 1 ? (isSmall ? 0.55 : 0.72) : 0.28;
             const zIndex = 10 - abs * 2;
 
             return (

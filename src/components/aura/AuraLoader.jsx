@@ -14,7 +14,7 @@ export default function AuraLoader({ theme = 'light' }) {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    const durationMs = 1950;
+    const durationMs = 680;
     const start = performance.now();
     let rafId = 0;
 
@@ -33,7 +33,7 @@ export default function AuraLoader({ theme = 'light' }) {
 
     const timer = window.setTimeout(() => {
       setVisible(false);
-    }, 2150);
+    }, 760);
 
     return () => {
       window.cancelAnimationFrame(rafId);
@@ -49,7 +49,7 @@ export default function AuraLoader({ theme = 'light' }) {
           className="ar-loader"
           initial={{ y: 0 }}
           exit={{ y: '-100%' }}
-          transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.42, ease: [0.76, 0, 0.24, 1] }}
           aria-hidden="true"
         >
           <div className="ar-loader-pattern" />
@@ -59,7 +59,7 @@ export default function AuraLoader({ theme = 'light' }) {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, y: -24, scale: 0.96 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="ar-loader-emblem">
               <svg className="ar-loader-orbit" viewBox="0 0 220 220" fill="none" aria-hidden="true">

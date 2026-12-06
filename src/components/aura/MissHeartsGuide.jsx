@@ -69,6 +69,25 @@ export default function MissHeartsGuide() {
   const [hovered, setHovered] = useState(false);
   const [winkBurst, setWinkBurst] = useState(false);
   const [dismissedBubble, setDismissedBubble] = useState(false);
+  const [pastHeroIntro, setPastHeroIntro] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.scrollY >= 220
+    );
+  });
+
+  // Hide corner guide while hero's roaming Miss Hearts intro is on screen
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const onScroll = () => {
+      setPastHeroIntro(window.scrollY >= 220);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Preload wink pose for instant zero-flicker swaps
   useEffect(() => {
@@ -98,27 +117,26 @@ export default function MissHeartsGuide() {
       activeIdxRef.current = idx;
       setActiveCueIdx(idx);
       const cue = SECTION_CUES[idx];
-      if (!carrierRef.current || prefersReduced) return;
+      if (!carrierRef.current) return;
 
-      if (isMobile()) {
-        const mobX = cue.side === 'right' ? window.innerWidth - 94 : 16;
-        const mobY = window.innerHeight - 108;
-        gsap.to(carrierRef.current, {
-          x: mobX,
-          y: mobY,
-          duration: 0.75,
-          ease: 'power3.out',
-        });
-      } else {
-        const targetX = cue.side === 'right' ? window.innerWidth - 134 : 24;
-        const targetY = Math.max(160, window.innerHeight - 144);
-        gsap.to(carrierRef.current, {
-          x: targetX,
-          y: targetY,
-          duration: 1.05,
-          ease: 'power3.out',
-        });
+      const targetX = isMobile()
+        ? (cue.side === 'right' ? window.innerWidth - 78 : 12)
+        : (cue.side === 'right' ? window.innerWidth - 134 : 24);
+      const targetY = isMobile()
+        ? window.innerHeight - 86
+        : Math.max(160, window.innerHeight - 144);
+
+      if (prefersReduced) {
+        gsap.set(carrierRef.current, { x: targetX, y: targetY });
+        return;
       }
+
+      gsap.to(carrierRef.current, {
+        x: targetX,
+        y: targetY,
+        duration: isMobile() ? 0.75 : 1.05,
+        ease: 'power3.out',
+      });
 
       if (tiltRef.current) {
         gsap.to(tiltRef.current, {
@@ -211,8 +229,9 @@ export default function MissHeartsGuide() {
   return (
     <div
       ref={carrierRef}
-      className="ar-mh-carrier"
+      className={`ar-mh-carrier ${pastHeroIntro ? 'is-visible' : 'is-hidden-intro'}`}
       aria-live="polite"
+      aria-hidden={!pastHeroIntro}
     >
       <div ref={floatRef} className="ar-mh-float">
         <AnimatePresence mode="wait">

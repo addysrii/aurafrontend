@@ -43,6 +43,8 @@
   background-color: var(--ar-stone);
   color: var(--ar-ink);
   font-family: var(--ar-font-sans);
+  width: 100%;
+  max-width: 100vw;
   min-height: 100vh;
   overflow-x: clip;
   position: relative;
@@ -151,7 +153,7 @@
 }
 
 .ar-btn-outline:hover {
-  border-color: var(--ar-ink);
+  border-color: var(--ar-ink);  
   background: rgba(20, 18, 16, 0.04);
 }
 
@@ -338,12 +340,13 @@
 
 .ar-hero-title {
   font-family: var(--ar-font-serif);
-  font-size: clamp(3.2rem, 7.2vw, 6.2rem);
+  font-size: clamp(2.1rem, 7.4vw, 6.2rem);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.028em;
   color: var(--ar-ink);
   margin: 0 0 26px;
+  max-width: 100%;
 }
 
 .ar-hero-scroll-cue {
@@ -384,22 +387,17 @@
 
 .ar-hero-line-mask {
   display: inline-block;
+  max-width: 100%;
   overflow: hidden;
-  vertical-align: top;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
 .ar-hero-word-inner {
   display: inline-block;
+  max-width: 100%;
   will-change: transform;
-}
-
-.ar-hl-flush-dark {
-  display: inline-block;
-  background: var(--ar-ink);
-  color: #F7F4ED;
-  padding: 0.03em 0.09em 0.1em;
-  border-radius: 0;
-  line-height: 0.96;
 }
 
 .ar-hero-sub {
@@ -1526,7 +1524,23 @@
   left: 0;
   z-index: 95;
   pointer-events: none;
-  will-change: transform;
+  will-change: transform, opacity;
+  transition: opacity 0.35s ease;
+}
+
+.ar-mh-carrier.is-hidden-intro {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.ar-mh-carrier.is-hidden-intro .ar-mh-mascot-btn,
+.ar-mh-carrier.is-hidden-intro .ar-mh-bubble {
+  pointer-events: none;
+}
+
+.ar-mh-carrier.is-visible {
+  opacity: 1;
+  visibility: visible;
 }
 
 .ar-mh-float {
@@ -2186,12 +2200,6 @@
   background: radial-gradient(ellipse 62% 44% at 50% 24%, rgba(17, 15, 13, 0.58) 0%, rgba(17, 15, 13, 0) 75%);
 }
 
-/* Dark stepped flush hero headline */
-.ar-shell[data-ar-theme="dark"] .ar-hl-flush-dark {
-  background: #F3EEE6;
-  color: #141210;
-}
-
 /* Dark theatrical stage & glass cards */
 .ar-shell[data-ar-theme="dark"] .ar-theater-section {
   background: rgba(17, 15, 13, 0.42);
@@ -2289,6 +2297,249 @@
   border-bottom: 1px solid rgba(243, 238, 230, 0.08);
 }
 
+/* =========================================================================
+   13. RESPONSIVE POLISH (TABLET & MOBILE)
+   ========================================================================= */
+@media (max-width: 1024px) {
+  .ar-container {
+    padding: 0 24px;
+  }
+
+  .ar-stack-card {
+    padding: 34px 28px;
+    gap: 28px;
+  }
+
+  .ar-download-grid {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ar-nav {
+    height: 60px;
+  }
+
+  .ar-nav-inner {
+    padding: 0 18px;
+  }
+
+  .ar-logo-img {
+    height: 24px;
+  }
+
+  .ar-container {
+    padding: 0 18px;
+  }
+
+  .ar-h2 {
+    font-size: clamp(1.85rem, 7.5vw, 2.5rem);
+  }
+
+  .ar-hero {
+    padding: 0 0 64px;
+  }
+
+  .ar-hero-center {
+    min-height: calc(100svh - 60px);
+    padding: 24px 0 60px;
+  }
+
+  .ar-hero-title {
+    font-size: clamp(2rem, 7vw, 3.6rem);
+  }
+
+  .ar-hero-sub {
+    font-size: 0.94rem;
+    max-width: 320px;
+    margin-bottom: 22px;
+  }
+
+  .ar-hero-actions {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .ar-hero-actions .ar-btn {
+    padding: 12px 20px;
+    font-size: 0.84rem;
+  }
+
+  .ar-kinetic-stage {
+    gap: 12px;
+    padding: 4px 0;
+  }
+
+  .ar-k-phone {
+    max-width: 175px;
+    border-width: 4px;
+    border-radius: 22px;
+  }
+
+  .ar-theater-section {
+    padding: 56px 0;
+  }
+
+  .ar-theater-stage {
+    height: 360px;
+  }
+
+  .ar-theater-phone {
+    width: 172px;
+    border-width: 4px;
+    border-radius: 24px;
+  }
+
+  .ar-reel-tab {
+    padding: 6px 11px;
+    font-size: 0.74rem;
+  }
+
+  .ar-reel-detail-bar {
+    padding: 12px 14px;
+  }
+
+  .ar-reel-detail-text {
+    font-size: 0.84rem;
+  }
+
+  .ar-stack-section {
+    padding: 60px 0 68px;
+  }
+
+  .ar-stack-head {
+    margin-bottom: 36px;
+  }
+
+  .ar-stack-deck {
+    gap: 20px;
+  }
+
+  .ar-stack-card {
+    padding: 26px 20px;
+    border-radius: 20px;
+  }
+
+  .ar-zodiac-ribbon {
+    gap: 6px;
+  }
+
+  .ar-zodiac-glyph {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ar-constellation-band {
+    padding: 68px 0;
+  }
+
+  .ar-constellation-head {
+    margin-bottom: 36px;
+  }
+
+  .ar-orbit-pill {
+    padding: 20px 18px;
+  }
+
+  .ar-constellation-photos {
+    margin-top: 32px;
+    gap: 16px;
+  }
+
+  .ar-download-section {
+    padding: 64px 0;
+  }
+
+  .ar-waitlist-panel {
+    padding: 20px 16px;
+  }
+
+  .ar-mockup-pair {
+    padding: 20px 14px;
+    gap: 12px;
+    max-width: 380px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .ar-mockup-shot {
+    border-width: 4px;
+    border-radius: 20px;
+  }
+
+  .ar-footer {
+    padding: 48px 0 28px;
+  }
+
+  .ar-mh-mascot-btn {
+    width: 64px;
+    height: 64px;
+  }
+
+  .ar-mh-bubble {
+    max-width: 175px;
+    font-size: 0.72rem;
+    padding: 7px 9px 7px 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ar-hero-title {
+    font-size: clamp(1.7rem, 7.6vw, 2.3rem);
+  }
+
+  .ar-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 260px;
+  }
+
+  .ar-hero-actions .ar-btn {
+    width: 100%;
+  }
+
+  .ar-compat-widget {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .ar-connect-pair {
+    width: 100%;
+  }
+
+  .ar-astro-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ar-theater-stage {
+    height: 330px;
+  }
+
+  .ar-theater-phone {
+    width: 158px;
+  }
+
+  .ar-loader-emblem {
+    width: 176px;
+    height: 176px;
+  }
+
+  .ar-loader-logo {
+    height: 48px;
+  }
+
+  .ar-loader-bar-track {
+    width: 190px;
+  }
+
+  .ar-modal-card {
+    padding: 26px 20px;
+  }
+}
+
 @media (max-width: 859px) {
   .ar-theater-section {
     min-height: auto;
@@ -2302,5 +2553,649 @@
   }
   .ar-theater-phone {
     width: 185px;
+  }
+}
+
+/* =========================================================================
+   14. CINEMATIC MULTI-LAYER PARALLAX HERO (AURA IVORY, SAND, GOLD & ESPRESSO)
+   ========================================================================= */
+.ar-cinema-hero {
+  position: relative;
+  width: 100%;
+  min-height: calc(100svh - 66px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #F7F4ED 0%, #EFE6D7 54%, #E3D3B9 100%);
+  border-bottom: 1px solid var(--ar-rule);
+  isolation: isolate;
+}
+
+.ar-ch-layer {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Layer 1: Atmospheric Parchment & Champagne Sky (0.03x) */
+.ar-ch-sky {
+  inset: -4% 0 -8%;
+  z-index: 1;
+}
+
+.ar-ch-sky-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0.88;
+  display: block;
+}
+
+.ar-ch-sky-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 48% at 50% 24%, rgba(252, 251, 248, 0.82) 0%, rgba(252, 251, 248, 0) 72%),
+    linear-gradient(180deg, rgba(247, 244, 237, 0.45) 0%, rgba(234, 226, 212, 0.14) 58%, rgba(142, 112, 63, 0.12) 100%);
+}
+
+/* Layer 2: Distant Mountains (0.10x) */
+.ar-ch-mountains-far {
+  left: -3%;
+  right: -3%;
+  bottom: 12%;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.ar-ch-mountains-img {
+  width: 106%;
+  max-width: none;
+  height: auto;
+  max-height: 44vh;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0.9;
+  display: block;
+  mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+}
+
+/* Layer 3: Mid/Foreground Mountains (0.18x) */
+.ar-ch-mountains-mid {
+  left: -4%;
+  right: -4%;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+}
+
+.ar-ch-mountains-mid-img {
+  width: 108%;
+  max-width: none;
+  height: auto;
+  max-height: 36vh;
+  object-fit: cover;
+  object-position: center top;
+  transform: scaleX(-1);
+  filter: saturate(0.95) brightness(0.9) contrast(1.04);
+  opacity: 0.88;
+  display: block;
+  mask-image: linear-gradient(to bottom, black 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 68%, transparent 100%);
+}
+
+/* Layer 4: Ivory & Antique-Gold Blossom Branches (0.25x + breeze sway) */
+.ar-ch-blossom-left {
+  top: 4px;
+  left: -24px;
+  width: clamp(230px, 31vw, 460px);
+  z-index: 5;
+}
+
+.ar-blossom-left-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform-origin: 4% 85%;
+  will-change: transform;
+  filter: drop-shadow(0 14px 24px rgba(20, 18, 16, 0.14));
+}
+
+.ar-ch-blossom-right {
+  top: -6px;
+  right: -20px;
+  width: clamp(220px, 29vw, 430px);
+  z-index: 5;
+}
+
+.ar-blossom-right-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform-origin: 96% 18%;
+  will-change: transform;
+  filter: drop-shadow(0 14px 24px rgba(20, 18, 16, 0.14));
+}
+
+/* Layer 5: Slow Drifting Petals */
+.ar-ch-petals {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ar-ch-petal {
+  position: absolute;
+  height: auto;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: arPetalDrift linear infinite;
+}
+
+@keyframes arPetalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) rotate(0deg);
+  }
+  15% {
+    opacity: 0.82;
+  }
+  85% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-90px, 240px, 0) rotate(145deg);
+  }
+}
+
+/* Layer 6: Isolated Couple Cutout (0.30x) */
+.ar-ch-couple {
+  left: 50%;
+  bottom: 5.5%;
+  transform: translate3d(-50%, 0, 0);
+  width: clamp(185px, 19.5vw, 285px);
+  z-index: 7;
+}
+
+.ar-ch-couple-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 14px 28px rgba(20, 18, 16, 0.28));
+}
+
+/* Layer 7: Foreground Rocks & Blossoms (0.40x) */
+.ar-ch-rocks {
+  left: -3%;
+  right: -3%;
+  bottom: -16px;
+  z-index: 8;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.ar-ch-rocks-img {
+  width: 106%;
+  max-width: none;
+  height: clamp(145px, 25vh, 240px);
+  object-fit: fill;
+  display: block;
+}
+
+.ar-ch-bottom-blend {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  z-index: 9;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(20, 18, 16, 0) 0%, rgba(20, 18, 16, 0.32) 100%);
+}
+
+.ar-ch-scroll-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  text-align: center;
+  padding: 64px 20px 32px;
+  will-change: transform, opacity;
+}
+
+.ar-ch-roaming-mascot {
+  position: relative;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ar-ch-roam-bubble {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(320px, 84vw);
+  padding: 14px 20px;
+  border-radius: 20px;
+  background: rgba(252, 251, 248, 0.96);
+  border: 1px solid rgba(142, 112, 63, 0.36);
+  box-shadow: 0 20px 40px -14px rgba(20, 18, 16, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  animation: arBubblePop 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ar-ch-roam-bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: rgba(252, 251, 248, 0.96);
+}
+
+.ar-ch-roam-badge {
+  font-family: var(--ar-font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ar-gold);
+}
+
+.ar-ch-roam-text {
+  font-family: var(--ar-font-serif);
+  font-size: clamp(1.05rem, 1.45vw, 1.24rem);
+  line-height: 1.32;
+  color: var(--ar-ink);
+}
+
+@keyframes arBubblePop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-roam-bubble {
+  background: rgba(24, 21, 18, 0.94);
+  border-color: rgba(203, 176, 130, 0.38);
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.55);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-roam-bubble::after {
+  border-top-color: rgba(24, 21, 18, 0.94);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-roam-badge {
+  color: #CBB082;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-roam-text {
+  color: #F3EEE6;
+}
+
+.ar-ch-welcome-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(190px, 24vw, 260px);
+  height: clamp(190px, 24vw, 260px);
+}
+
+.ar-ch-welcome-halo {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px dashed rgba(142, 112, 63, 0.36);
+  animation: arLoaderSpin 22s linear infinite;
+}
+
+.ar-ch-welcome-mascot {
+  position: relative;
+  z-index: 2;
+  width: clamp(158px, 20vw, 220px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 22px 32px rgba(20, 18, 16, 0.22));
+  transition: transform 0.25s var(--ar-ease);
+}
+
+.ar-ch-roaming-mascot:hover .ar-ch-welcome-mascot {
+  transform: scale(1.04);
+}
+
+.ar-ch-welcome-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ar-ch-welcome-title {
+  margin: 0;
+  font-family: var(--ar-font-serif);
+  font-size: clamp(1.5rem, 2.9vw, 2.3rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ar-ink);
+}
+
+.ar-ch-welcome-sub {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--ar-font-sans);
+  font-size: clamp(0.84rem, 1.08vw, 0.96rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ar-gold);
+}
+
+.ar-ch-welcome-chevron {
+  display: inline-block;
+  animation: arScrollChevronBounce 1.6s ease-in-out infinite;
+}
+
+@keyframes arScrollChevronBounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+    opacity: 1;
+  }
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-welcome-title {
+  color: #F3EEE6;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-welcome-sub {
+  color: #CBB082;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-welcome-halo {
+  border-color: rgba(203, 176, 130, 0.42);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-welcome-shadow {
+  background: radial-gradient(ellipse at center, rgba(203, 176, 130, 0.18) 0%, rgba(203, 176, 130, 0) 72%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-ch-scroll-hint {
+    display: none;
+  }
+}
+
+/* Hero Typography & CTAs */
+.ar-ch-content-wrap {
+  position: relative;
+  z-index: 10;
+  padding-top: clamp(56px, 9.5vh, 118px);
+  padding-bottom: clamp(240px, 35vh, 360px);
+  display: flex;
+  justify-content: center;
+}
+
+.ar-ch-content {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto;
+  will-change: transform, opacity;
+}
+
+.ar-ch-title {
+  font-family: var(--ar-font-serif);
+  font-size: clamp(2.35rem, 6.2vw, 5.2rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: var(--ar-ink);
+  margin: 0 0 18px;
+  text-shadow: 0 2px 26px rgba(247, 244, 237, 0.85);
+}
+
+.ar-cinema-line-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.ar-cinema-line-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.ar-ch-title-subline {
+  font-size: 0.64em;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.ar-ch-sub {
+  font-size: clamp(0.98rem, 1.3vw, 1.14rem);
+  line-height: 1.55;
+  color: var(--ar-taupe);
+  margin: 0 auto 28px;
+  max-width: 470px;
+}
+
+.ar-ch-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.ar-ch-btn-primary {
+  background: var(--ar-ink);
+  color: var(--ar-paper);
+  border-color: var(--ar-ink);
+  box-shadow: 0 14px 32px -12px rgba(20, 18, 16, 0.48);
+}
+
+.ar-ch-btn-primary:hover {
+  background: #2C2722;
+  border-color: #2C2722;
+}
+
+.ar-ch-btn-secondary {
+  background: rgba(252, 251, 248, 0.78);
+  color: var(--ar-ink);
+  border-color: rgba(20, 18, 16, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ar-ch-btn-secondary:hover {
+  background: rgba(252, 251, 248, 0.96);
+  border-color: var(--ar-gold);
+}
+
+/* Subtle mascot orbital halo without altering Miss Hearts illustration */
+.ar-mh-mascot-btn::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(203, 176, 130, 0.34);
+  pointer-events: none;
+  animation: arLoaderSpin 24s linear infinite;
+}
+
+/* Dark mode harmony for cinematic hero */
+.ar-shell[data-ar-theme="dark"] .ar-cinema-hero {
+  background: linear-gradient(180deg, #110F0D 0%, #1C1814 54%, #13100E 100%);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-sky-img {
+  opacity: 0.22;
+  filter: saturate(0.75) brightness(0.45);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-sky-wash {
+  background:
+    radial-gradient(ellipse 68% 48% at 50% 24%, rgba(203, 176, 130, 0.14) 0%, rgba(17, 15, 13, 0) 72%),
+    linear-gradient(180deg, rgba(17, 15, 13, 0.68) 0%, rgba(28, 24, 20, 0.35) 58%, rgba(17, 15, 13, 0.82) 100%);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-mountains-img {
+  filter: brightness(0.55) contrast(1.08);
+  opacity: 0.72;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-mountains-mid-img {
+  filter: brightness(0.42) contrast(1.1);
+  opacity: 0.78;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-title {
+  color: #F3EEE6;
+  text-shadow: 0 4px 28px rgba(17, 15, 13, 0.72);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-sub {
+  color: rgba(243, 238, 230, 0.76);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-btn-primary {
+  background: #F3EEE6;
+  color: #141210;
+  border-color: #F3EEE6;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-btn-primary:hover {
+  background: #CBB082;
+  border-color: #CBB082;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-btn-secondary {
+  background: rgba(20, 18, 16, 0.68);
+  color: #F3EEE6;
+  border-color: rgba(203, 176, 130, 0.38);
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-btn-secondary:hover {
+  background: rgba(203, 176, 130, 0.14);
+  border-color: #CBB082;
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-ch-bottom-blend {
+  background: linear-gradient(to bottom, rgba(17, 15, 13, 0) 0%, #110F0D 100%);
+}
+
+/* Responsive adjustments for cinematic hero */
+@media (max-width: 960px) {
+  .ar-ch-blossom-left {
+    width: clamp(180px, 38vw, 310px);
+  }
+  .ar-ch-blossom-right {
+    width: clamp(165px, 34vw, 280px);
+  }
+  .ar-ch-couple {
+    width: clamp(200px, 34vw, 300px);
+    bottom: 3.5%;
+  }
+  .ar-ch-mountains-far {
+    bottom: 13%;
+  }
+  .ar-ch-mountains-mid {
+    bottom: 7%;
+  }
+}
+
+@media (max-width: 640px) {
+  .ar-cinema-hero {
+    min-height: calc(94svh - 60px);
+  }
+  .ar-ch-content-wrap {
+    padding-top: clamp(148px, 21vh, 196px);
+    padding-bottom: 220px;
+  }
+  .ar-ch-title {
+    font-size: clamp(2rem, 9.2vw, 2.8rem);
+  }
+  .ar-ch-sub {
+    font-size: 0.92rem;
+    max-width: 300px;
+  }
+  .ar-ch-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 250px;
+  }
+  .ar-ch-actions .ar-btn {
+    width: 100%;
+  }
+  .ar-ch-blossom-left {
+    width: 48vw;
+    left: -14px;
+    top: -6px;
+  }
+  .ar-ch-blossom-right {
+    width: 44vw;
+    right: -14px;
+    top: -4px;
+  }
+  .ar-ch-couple {
+    width: 56vw;
+    max-width: 240px;
+    bottom: 2.5%;
+  }
+  .ar-ch-rocks-img {
+    max-height: 20vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-ch-petal,
+  .ar-mh-mascot-btn::after {
+    animation: none !important;
+  }
+  .ar-ch-petal {
+    opacity: 0.55;
   }
 }
