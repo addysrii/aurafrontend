@@ -60,19 +60,22 @@ body[data-theme="light"],
 html[data-theme="dark"],
 body[data-theme="dark"],
 .delmont-aura-shell[data-theme="dark"] {
-  --delmont-bg: #000000;
-  --delmont-bg-elevated: #0C0C0C;
-  --delmont-bg-card: #141414;
-  --delmont-bg-input: #1B1B1B;
-  --delmont-header-bg: rgba(0, 0, 0, 0.88);
+  --delmont-bg: #171419;
+  --delmont-bg-elevated: #211822;
+  --delmont-bg-card: #1F1922;
+  --delmont-bg-input: #261D28;
+  --delmont-header-bg: rgba(23, 20, 25, 0.9);
 
-  --delmont-cream: #FFFFFF;
-  --delmont-cream-muted: #B3B3B3;
-  --delmont-cream-dim: #737373;
+  --delmont-cream: #E8DCD4;
+  --delmont-cream-muted: rgba(232, 220, 212, 0.72);
+  --delmont-cream-dim: rgba(232, 220, 212, 0.48);
 
-  --delmont-border: rgba(200, 157, 94, 0.22);
-  --delmont-border-subtle: rgba(255, 255, 255, 0.1);
-  --delmont-item-hover: rgba(200, 157, 94, 0.06);
+  --delmont-gold: #A47B54;
+  --delmont-terracotta: #77404D;
+
+  --delmont-border: rgba(164, 123, 84, 0.25);
+  --delmont-border-subtle: rgba(232, 220, 212, 0.1);
+  --delmont-item-hover: rgba(164, 123, 84, 0.08);
 
   --delmont-phone-border: #262626;
   --delmont-phone-bg: #0D0D0D;
@@ -5414,4 +5417,828 @@ body[data-theme="dark"] .delmont-manifesto-logo {
 @keyframes bumbleFloat {
   0% { transform: translateY(0px); }
   100% { transform: translateY(-8px); }
+}
+
+/* =========================================================================
+   PARALLAX PHOTOGRAPHY — hero floats, full-bleed bands, photo wall
+   ========================================================================= */
+
+/* ---- Hero floating photos (scroll + mouse parallax) ---- */
+.aura-hero-float {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.aura-hero-float-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--delmont-border);
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.35), 0 0 24px var(--delmont-gold-subtle);
+  will-change: transform;
+}
+
+.aura-hero-float img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.aura-hero-float.is-photo-a {
+  top: 2%;
+  left: -26%;
+  width: 150px;
+  height: 190px;
+  transform: rotate(-6deg);
+}
+
+.aura-hero-float.is-photo-b {
+  bottom: 10%;
+  left: -34%;
+  width: 124px;
+  height: 124px;
+  transform: rotate(5deg);
+}
+
+.aura-hero-float.is-photo-c {
+  top: 14%;
+  right: -28%;
+  width: 138px;
+  height: 172px;
+  transform: rotate(7deg);
+}
+
+@media (max-width: 1180px) {
+  .aura-hero-float { display: none; }
+}
+
+/* ---- Full-bleed parallax band ---- */
+.aura-pband {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  background: var(--delmont-bg);
+}
+
+.aura-pband-frame {
+  position: relative;
+  width: 100%;
+  height: min(86vh, 760px);
+  min-height: 460px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: clip-path;
+}
+
+.aura-pband-img {
+  position: absolute;
+  top: -12%;
+  left: 0;
+  width: 100%;
+  height: 124%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+.aura-pband-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.52) 100%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent 55%);
+  pointer-events: none;
+}
+
+.aura-pband-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  padding: 0 24px;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.aura-pband-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  margin-bottom: 22px;
+}
+
+.aura-pband-title {
+  font-family: var(--delmont-font-serif);
+  font-size: clamp(2.2rem, 5.2vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin: 0 0 18px;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+}
+
+.aura-pband-title em {
+  font-style: italic;
+  color: #F2D199;
+}
+
+.aura-pband-text {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ---- Parallax photo wall ---- */
+.aura-pgal {
+  position: relative;
+  padding: 130px 0 150px;
+  overflow: hidden;
+  background: var(--delmont-bg);
+}
+
+.aura-pgal-head {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 90px;
+}
+
+.aura-pgal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.aura-pgal-col {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  will-change: transform;
+}
+
+.aura-pgal-item {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid var(--delmont-border);
+  box-shadow: 0 26px 56px -24px rgba(0, 0, 0, 0.4);
+  background: var(--delmont-bg-elevated);
+}
+
+.aura-pgal-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+.aura-pgal-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@media (max-width: 768px) {
+  .aura-pgal { padding: 80px 0 90px; }
+  .aura-pgal-head { margin-bottom: 52px; }
+  .aura-pgal-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .aura-pgal-col { gap: 14px; }
+  .aura-pgal-col:nth-child(3) { display: none; }
+  .aura-pgal-item { border-radius: 18px; }
+  .aura-pband-frame { min-height: 420px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-pband-img { top: 0; height: 100%; }
+}
+
+/* =========================================================================
+   ALWAYS-MOVING MOTION — photo rails, Ken Burns zoom, floating gallery
+   ========================================================================= */
+
+/* ---- Endless photo marquee ---- */
+.aura-marquee {
+  position: relative;
+  padding: 36px 0 56px;
+  overflow: hidden;
+  background: var(--delmont-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+}
+
+.aura-marquee-row {
+  overflow: hidden;
+}
+
+.aura-marquee-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: auraMarquee 55s linear infinite;
+  will-change: transform;
+}
+
+.aura-marquee-track.is-reverse {
+  animation-direction: reverse;
+  animation-duration: 65s;
+}
+
+.aura-marquee:hover .aura-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes auraMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 9px)); }
+}
+
+.aura-marquee-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(190px, 21vw, 290px);
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--delmont-border);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.45);
+  background: var(--delmont-bg-elevated);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aura-marquee-card:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+.aura-marquee-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+}
+
+.aura-marquee-card figcaption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ---- Ken Burns: banner photos slowly breathe (uses `scale`, so it never clashes with the GSAP parallax transform) ---- */
+.aura-pband-img {
+  animation: auraKenBurns 22s ease-in-out infinite alternate;
+}
+
+@keyframes auraKenBurns {
+  from { scale: 1; }
+  to { scale: 1.12; }
+}
+
+/* ---- Photo wall tiles gently bob (uses `translate`, independent of column parallax) ---- */
+.aura-pgal-item {
+  animation: auraTileFloat 7s ease-in-out infinite alternate;
+}
+
+.aura-pgal-col:nth-child(2) .aura-pgal-item {
+  animation-duration: 8.5s;
+  animation-delay: -2s;
+}
+
+.aura-pgal-col:nth-child(3) .aura-pgal-item {
+  animation-duration: 6.5s;
+  animation-delay: -4s;
+}
+
+.aura-pgal-item:nth-child(2) {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes auraTileFloat {
+  from { translate: 0 -9px; }
+  to { translate: 0 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-marquee-track,
+  .aura-pband-img,
+  .aura-pgal-item {
+    animation: none !important;
+  }
+}
+
+/* =========================================================================
+   CARNILOVE-INSPIRED EDITORIAL MOTION SECTIONS FOR AURA
+   ========================================================================= */
+
+/* ---- 1. Scroll-Scrubbed Word-by-Word Manifesto Illumination ---- */
+.aura-manifesto-reveal {
+  position: relative;
+  padding: 150px 0 130px;
+  background: #1B0A10;
+  color: #FAF7F2;
+  overflow: hidden;
+}
+
+.aura-manifesto-reveal-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+.aura-manifesto-kicker {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid rgba(250, 247, 242, 0.25);
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #E5B973;
+  margin-bottom: 34px;
+}
+
+.aura-manifesto-words {
+  font-family: var(--delmont-font-serif);
+  font-size: clamp(1.9rem, 4.1vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: #FAF7F2;
+  margin: 0 auto;
+}
+
+.aura-manifesto-word {
+  display: inline;
+  opacity: 0.15;
+  will-change: opacity;
+}
+
+.aura-manifesto-float-photo {
+  width: clamp(220px, 26vw, 320px);
+  aspect-ratio: 4 / 5;
+  margin: 48px auto 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 6px solid #FAF7F2;
+  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.55);
+  will-change: transform;
+}
+
+.aura-manifesto-float-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---- 2. Sticky Stacking Full-Width Editorial Cards ---- */
+.aura-stack-section {
+  position: relative;
+  padding: 130px 0 150px;
+  background: var(--delmont-bg);
+}
+
+.aura-stack-header {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 72px;
+}
+
+.aura-stack-big-title {
+  font-family: var(--delmont-font-serif);
+  font-size: clamp(2.2rem, 4.8vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--delmont-cream);
+  margin: 0;
+}
+
+.aura-stack-big-title em {
+  font-style: italic;
+  color: var(--delmont-terracotta);
+}
+
+.aura-stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  position: relative;
+}
+
+.aura-stack-card {
+  position: sticky;
+  top: calc(96px + var(--stack-index, 0) * 18px);
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 40px;
+  min-height: min(580px, 74vh);
+  padding: 44px;
+  border-radius: 26px;
+  background: var(--delmont-bg-card);
+  border: 1px solid var(--delmont-border);
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.22);
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+[data-theme="dark"] .aura-stack-card {
+  box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.8);
+}
+
+.aura-stack-card-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.aura-stack-card-num {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--delmont-gold);
+  margin-bottom: 10px;
+}
+
+.aura-stack-card-title {
+  font-family: var(--delmont-font-serif);
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--delmont-cream);
+  margin: 0;
+}
+
+.aura-stack-card-lead {
+  font-family: var(--delmont-font-serif);
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  font-style: italic;
+  color: var(--delmont-cream);
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+
+.aura-stack-card-body {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--delmont-cream-muted);
+  margin: 0;
+  max-width: 440px;
+}
+
+.aura-stack-card-media {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 360px;
+  background: var(--delmont-bg-elevated);
+}
+
+.aura-stack-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+@media (max-width: 900px) {
+  .aura-stack-section { padding: 80px 0 90px; }
+  .aura-stack-card {
+    grid-template-columns: 1fr;
+    padding: 26px;
+    gap: 24px;
+    min-height: auto;
+    top: calc(84px + var(--stack-index, 0) * 10px);
+  }
+  .aura-stack-card-media { min-height: 260px; }
+}
+
+/* ---- 3. Tall Editorial Poster Trail + Magnetic Cursor Pill ---- */
+.aura-trail-section {
+  position: relative;
+  padding: 120px 0 110px;
+  background: #1B0A10;
+  color: #FAF7F2;
+  overflow: hidden;
+}
+
+.aura-trail-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 54px;
+}
+
+.aura-trail-title {
+  font-family: var(--delmont-font-serif);
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  color: #FAF7F2;
+  margin: 0 0 16px;
+}
+
+.aura-trail-sub {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(250, 247, 242, 0.78);
+  margin: 0;
+}
+
+.aura-trail-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.aura-trail-track {
+  display: flex;
+  gap: 22px;
+  width: max-content;
+  padding: 8px 0;
+  animation: auraTrailGlide 42s linear infinite;
+  will-change: transform;
+}
+
+.aura-trail-viewport:hover .aura-trail-track {
+  animation-play-state: paused;
+}
+
+@keyframes auraTrailGlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 11px)); }
+}
+
+.aura-trail-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(240px, 23vw, 330px);
+  aspect-ratio: 3 / 4.15;
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0F0609;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aura-trail-card:hover {
+  transform: translateY(-8px) scale(1.015);
+}
+
+.aura-trail-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aura-trail-card:hover img {
+  transform: scale(1.06);
+}
+
+.aura-trail-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(16, 6, 10, 0.62) 0%, transparent 40%, rgba(16, 6, 10, 0.3) 100%);
+  pointer-events: none;
+}
+
+.aura-trail-card-kicker {
+  position: absolute;
+  top: 20px;
+  left: 18px;
+  right: 18px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #FAF7F2;
+  text-transform: uppercase;
+}
+
+.aura-trail-cursor-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background: #FAF7F2;
+  color: #1B0A10;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+  transition: opacity 0.22s ease;
+  will-change: transform, opacity;
+}
+
+.aura-trail-cursor-pill.is-visible {
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  .aura-trail-cursor-pill { display: none; }
+}
+
+/* ---- 4. Bold Parallax Statement Band with Drifting Photos ---- */
+.aura-statement-band {
+  position: relative;
+  min-height: min(82vh, 720px);
+  padding: 130px 24px;
+  background: linear-gradient(135deg, #D95B43 0%, #B83F36 52%, #8A2431 100%);
+  color: #FAF7F2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.aura-statement-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.aura-statement-photo {
+  position: absolute;
+  width: clamp(170px, 19vw, 270px);
+  aspect-ratio: 4 / 3.2;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 5px solid #FAF7F2;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.aura-statement-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.aura-statement-photo.is-top-right {
+  top: 10%;
+  right: 8%;
+}
+
+.aura-statement-photo.is-bottom-left {
+  bottom: 8%;
+  left: 7%;
+}
+
+@media (max-width: 900px) {
+  .aura-statement-photo { display: none; }
+  .aura-statement-band { min-height: 460px; padding: 90px 20px; }
+}
+
+.aura-statement-center {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 820px;
+}
+
+.aura-statement-tags {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.aura-statement-tags span {
+  padding: 5px 12px;
+  border: 1px solid rgba(250, 247, 242, 0.38);
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #FAF7F2;
+}
+
+.aura-statement-title {
+  font-family: var(--delmont-font-serif);
+  font-size: clamp(2.4rem, 5.8vw, 4.9rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #FAF7F2;
+  margin: 0 0 34px;
+}
+
+.aura-statement-title em {
+  font-style: italic;
+  color: #F7D89E;
+}
+
+.aura-statement-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: 6px;
+  background: #FAF7F2;
+  color: #1B0A10;
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.aura-statement-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+/* ---- 5. Monumental Kinetic Footer Wordmark ---- */
+.aura-footer-wordmark-wrap {
+  width: 100%;
+  overflow: hidden;
+  padding: 28px 16px 6px;
+  margin-top: 24px;
+  text-align: center;
+  user-select: none;
+}
+
+.aura-footer-wordmark {
+  font-family: var(--delmont-font-serif);
+  font-size: clamp(3.4rem, 13.5vw, 13rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: var(--delmont-terracotta);
+  white-space: nowrap;
+  transform: skewY(-3.5deg);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-trail-track { animation: none !important; }
+  .aura-manifesto-word { opacity: 1 !important; }
 }

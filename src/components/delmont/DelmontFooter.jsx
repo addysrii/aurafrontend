@@ -1,10 +1,41 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { InstagramIcon } from '../SocialIcons';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function DelmontFooter({ theme }) {
   const currentYear = new Date().getFullYear();
   const isDark = theme === 'dark';
+  const wordmarkRef = useRef(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || !wordmarkRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        wordmarkRef.current,
+        { y: 64, skewY: 4, opacity: 0.25 },
+        {
+          y: 0,
+          skewY: -3.5,
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: wordmarkRef.current,
+            start: 'top 98%',
+            end: 'bottom 88%',
+            scrub: 0.6,
+          },
+        }
+      );
+    });
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <footer className="delmont-footer">
@@ -63,6 +94,13 @@ export default function DelmontFooter({ theme }) {
         <div className="delmont-footer-bottom">
           <p>© {currentYear} Aura Dating — Your cosmic dating companion. All rights reserved.</p>
           <p>Dating with intention & astrological synastry.</p>
+        </div>
+      </div>
+
+      {/* Monumental Kinetic Display Wordmark */}
+      <div className="aura-footer-wordmark-wrap" aria-hidden="true">
+        <div className="aura-footer-wordmark" ref={wordmarkRef}>
+          FIND THE REAL
         </div>
       </div>
     </footer>

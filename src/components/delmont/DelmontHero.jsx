@@ -1,6 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowRight, Heart, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function DelmontHero({ onApplyClick }) {
   const heroRef = useRef(null);
@@ -10,6 +13,83 @@ export default function DelmontHero({ onApplyClick }) {
   const cardStageRef = useRef(null);
   const badgeTopRef = useRef(null);
   const badgeBottomRef = useRef(null);
+
+  // Layered scroll + mouse parallax for floating hero photos & ambient glow
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || !heroRef.current) return;
+
+    const ctx = gsap.context(() => {
+      const layers = gsap.utils.toArray('.aura-hero-float');
+
+      // Scroll parallax: each photo drifts at its own speed
+      layers.forEach((el, idx) => {
+        const depth = parseFloat(el.dataset.depth || '0.5');
+
+        // Always-on gentle floating so the hero never sits still
+        const img = el.querySelector('img');
+        if (img) {
+          gsap.to(img, {
+            y: idx % 2 === 0 ? -14 : 14,
+            rotate: idx % 2 === 0 ? 2.5 : -2.5,
+            duration: 3.2 + idx * 0.7,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: idx * 0.4,
+          });
+        }
+        gsap.to(el, {
+          y: -160 * depth,
+          rotate: (depth > 0.7 ? 1 : -1) * 4,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      });
+
+      gsap.to('.delmont-hero-ambient-glow', {
+        y: 140,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+
+      // Mouse parallax (fine pointers only)
+      if (window.matchMedia('(pointer: fine)').matches) {
+        const movers = layers.map((el) => {
+          const inner = el.querySelector('.aura-hero-float-inner');
+          return {
+            depth: parseFloat(el.dataset.depth || '0.5'),
+            qx: gsap.quickTo(inner, 'x', { duration: 0.9, ease: 'power3.out' }),
+            qy: gsap.quickTo(inner, 'y', { duration: 0.9, ease: 'power3.out' }),
+          };
+        });
+
+        const onMove = (e) => {
+          const nx = e.clientX / window.innerWidth - 0.5;
+          const ny = e.clientY / window.innerHeight - 0.5;
+          movers.forEach((m) => {
+            m.qx(nx * 46 * m.depth);
+            m.qy(ny * 34 * m.depth);
+          });
+        };
+        const section = heroRef.current;
+        section.addEventListener('mousemove', onMove);
+        return () => section.removeEventListener('mousemove', onMove);
+      }
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -177,6 +257,23 @@ export default function DelmontHero({ onApplyClick }) {
           <div className="delmont-detail-hero-visual">
             <div className="delmont-hero-card-stage" ref={cardStageRef}>
               <div className="delmont-hero-stage-glow" />
+
+              {/* Layered parallax photos (different depth speeds) */}
+              <div className="aura-hero-float is-photo-a" data-depth="0.9" aria-hidden="true">
+                <div className="aura-hero-float-inner">
+                  <img src="/aura/real-3.webp" alt="" loading="eager" />
+                </div>
+              </div>
+              <div className="aura-hero-float is-photo-b" data-depth="0.55" aria-hidden="true">
+                <div className="aura-hero-float-inner">
+                  <img src="/aura/real-4.webp" alt="" loading="eager" />
+                </div>
+              </div>
+              <div className="aura-hero-float is-photo-c" data-depth="1.25" aria-hidden="true">
+                <div className="aura-hero-float-inner">
+                  <img src="/aura/real-2.webp" alt="" loading="eager" />
+                </div>
+              </div>
 
               {/* Tactile Ghost Back Card for Realistic Deck Depth */}
               <div className="delmont-hero-ghost-card" aria-hidden="true" />

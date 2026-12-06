@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Sun, Moon, ArrowLeft, ChevronRight } from 'lucide-react';
-import DelmontFooter from './delmont/DelmontFooter';
+import { ArrowLeft, ChevronRight } from 'lucide-react';
+import AuraFooter from './aura/AuraFooter';
+import '../styles/aura-redesign.css';
 import '../styles/delmont-aura.css';
 
 export default function SubpageLayout({
@@ -12,22 +13,6 @@ export default function SubpageLayout({
   toc = [],
   children,
 }) {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== 'undefined') {
-      const urlParams = new URLSearchParams(window.location.search);
-      const urlTheme = urlParams.get('theme');
-      if (urlTheme === 'light' || urlTheme === 'dark') {
-        return urlTheme;
-      }
-      const savedUserTheme = localStorage.getItem('aura_user_theme');
-      if (savedUserTheme === 'light' || savedUserTheme === 'dark') {
-        return savedUserTheme;
-      }
-      return 'light';
-    }
-    return 'light';
-  });
-
   const [activeSection, setActiveSection] = useState(toc[0]?.id || '');
   const location = useLocation();
 
@@ -36,13 +21,11 @@ export default function SubpageLayout({
   }, [location.pathname]);
 
   useEffect(() => {
-    localStorage.setItem('aura_user_theme', theme);
-    localStorage.setItem('aura_theme', theme);
     if (typeof document !== 'undefined') {
-      document.documentElement.setAttribute('data-theme', theme);
-      document.body.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.body.setAttribute('data-theme', 'dark');
     }
-  }, [theme]);
+  }, []);
 
   useEffect(() => {
     // Ensure parent scroll context allows sticky sidebar
@@ -55,10 +38,6 @@ export default function SubpageLayout({
       document.body.style.overflowX = prevBodyOverflow;
     };
   }, []);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -77,13 +56,13 @@ export default function SubpageLayout({
   }, [toc]);
 
   return (
-    <div className="delmont-aura-shell delmont-subpage-shell" data-theme={theme}>
-      {/* 1. Header with dynamic logo, nav menu, theme toggle & back link */}
-      <header className="delmont-header">
+    <div className="delmont-aura-shell delmont-subpage-shell ar-shell" data-theme="dark">
+      {/* 1. Header with logo, nav menu & back link */}
+      <header className="delmont-header" style={{ background: 'rgba(23, 20, 25, 0.92)' }}>
         <div className="delmont-header-container">
           <Link to="/" className="delmont-brand-link" aria-label="Aura Dating Home">
             <img 
-              src={theme === 'dark' ? '/aura/aura-dating-logo-white.webp' : '/aura/aura-dating-logo-dark.webp'} 
+              src="/aura/aura-dating-logo-white.webp" 
               alt="Aura Dating Logo" 
               className="delmont-brand-logo" 
             />
@@ -93,21 +72,11 @@ export default function SubpageLayout({
             <Link to="/" className="delmont-nav-link">Home</Link>
             <Link to="/about" className="delmont-nav-link">About</Link>
             <Link to="/#compatibility" className="delmont-nav-link">Compatibility</Link>
-            <Link to="/#how-it-works" className="delmont-nav-link">How it Works</Link>
+            <Link to="/#how-it-works" className="delmont-nav-link">How It Works</Link>
           </nav>
 
           <div className="delmont-header-actions">
-            <button
-              type="button"
-              className="delmont-theme-toggle"
-              onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            >
-              {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-
-            <Link to="/" className="delmont-btn delmont-btn-outline" style={{ padding: '10px 20px', fontSize: '0.8rem' }}>
+            <Link to="/" className="ar-btn ar-btn-ghost" style={{ padding: '10px 20px', fontSize: '0.8rem' }}>
               <ArrowLeft size={14} /> Back to Home
             </Link>
           </div>
@@ -178,8 +147,8 @@ export default function SubpageLayout({
         </div>
       </div>
 
-      {/* 4. Luxury Delmont Footer */}
-      <DelmontFooter theme={theme} />
+      {/* 4. Unified Dark Luxury Footer */}
+      <AuraFooter />
     </div>
   );
 }
