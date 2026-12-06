@@ -63,6 +63,23 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
     return () => window.clearInterval(tick);
   }, [targetMs]);
 
+  // Eagerly decode critical hero images so scroll layers appear with zero pop-in
+  useEffect(() => {
+    const urls = [
+      '/assets/super_like_icon_wink.webp',
+      '/aura/hero-layers/blossom-left.webp',
+      '/aura/hero-layers/blossom-right.webp',
+      '/aura/hero-layers/mountains-near.webp',
+      '/aura/hero-layers/foreground-rocks.webp',
+      '/aura/hero-layers/couple.webp',
+    ];
+    urls.forEach((src) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+    });
+  }, []);
+
   const cancelAutoScroll = useCallback(() => {
     const state = autoScrollRef.current;
     if (state.timerId) {
@@ -283,7 +300,7 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
       {/* Layer 2: Sunlit Craggy Forested Mountain Range (0.18x) */}
       <div className="ar-ch-layer ar-ch-mountains-near" ref={nearMountainsRef} aria-hidden="true">
         <img
-          src="/aura/hero-layers/mountains-near.png"
+          src="/aura/hero-layers/mountains-near.webp"
           alt=""
           className="ar-ch-mountains-near-img"
           loading="eager"
@@ -294,7 +311,7 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
       {/* Layer 5: Sunlit Cherry Blossom Branches (0.25x + breeze sway) */}
       <div className="ar-ch-layer ar-ch-blossom-left" ref={blossomLeftRef} aria-hidden="true">
         <img
-          src="/aura/hero-layers/blossom-left.png"
+          src="/aura/hero-layers/blossom-left.webp"
           alt=""
           className="ar-blossom-left-img"
           loading="eager"
@@ -304,7 +321,7 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
 
       <div className="ar-ch-layer ar-ch-blossom-right" ref={blossomRightRef} aria-hidden="true">
         <img
-          src="/aura/hero-layers/blossom-right.png"
+          src="/aura/hero-layers/blossom-right.webp"
           alt=""
           className="ar-blossom-right-img"
           loading="eager"
@@ -336,7 +353,7 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
       {/* Layer 7: Isolated Couple Cutout (0.30x) */}
       <div className="ar-ch-layer ar-ch-couple" ref={coupleRef} aria-hidden="true">
         <img
-          src="/aura/hero-layers/couple.png"
+          src="/aura/hero-layers/couple.webp"
           alt=""
           className="ar-ch-couple-img"
           loading="eager"
@@ -347,7 +364,7 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
       {/* Layer 6: Sunlit Foreground Rock Terrace & Wildflowers (0.38x) */}
       <div className="ar-ch-layer ar-ch-rocks" ref={rocksRef} aria-hidden="true">
         <img
-          src="/aura/hero-layers/foreground-rocks.png"
+          src="/aura/hero-layers/foreground-rocks.webp"
           alt=""
           className="ar-ch-rocks-img"
           loading="eager"
@@ -375,11 +392,12 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
             <img
               src={
                 welcomeWink
-                  ? '/assets/super_like_icon_wink.png'
-                  : '/assets/super_like_icon_normal.png'
+                  ? '/assets/super_like_icon_wink.webp'
+                  : '/assets/super_like_icon_normal.webp'
               }
               alt="Miss Hearts"
               className="ar-ch-welcome-mascot"
+              fetchPriority="high"
               decoding="async"
             />
           </span>

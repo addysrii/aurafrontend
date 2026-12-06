@@ -92,9 +92,9 @@ export default function MissHeartsGuide() {
   // Preload wink pose for instant zero-flicker swaps
   useEffect(() => {
     const imgNormal = new Image();
-    imgNormal.src = '/assets/super_like_icon_normal.png';
+    imgNormal.src = '/assets/super_like_icon_normal.webp';
     const imgWink = new Image();
-    imgWink.src = '/assets/super_like_icon_wink.png';
+    imgWink.src = '/assets/super_like_icon_wink.webp';
   }, []);
 
   // Occasional spontaneous wink while idle
@@ -273,7 +273,7 @@ export default function MissHeartsGuide() {
           <span className="ar-mh-sparkle s1" aria-hidden="true">✦</span>
           <span className="ar-mh-sparkle s2" aria-hidden="true">✦</span>
           <img
-            src={isWinking ? '/assets/super_like_icon_wink.png' : '/assets/super_like_icon_normal.png'}
+            src={isWinking ? '/assets/super_like_icon_wink.webp' : '/assets/super_like_icon_normal.webp'}
             alt="Miss Hearts"
             className="ar-mh-img"
             draggable="false"
