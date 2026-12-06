@@ -1,97 +1,124 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
+const MENU_ITEMS = [
+  { id: 'discover', label: 'Inside the app' },
+  { id: 'compatibility', label: 'Compatibility' },
+  { id: 'how-it-works', label: 'How it works' },
+  { to: '/about', label: 'About' },
+  { id: 'waitlist', label: 'Join Waitlist' },
+];
+
 export default function AuraFooter() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleSectionLink = (e, id) => {
+    e.preventDefault();
+    if (location.pathname !== '/') {
+      navigate(`/#${id}`);
+      return;
+    }
+    const target = document.getElementById(id) || (id === 'waitlist' ? document.getElementById('download') : null);
+    target?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <footer className="ar-cm-footer">
-      <div className="ar-container ar-cm-footer-top">
-        {/* Column 1: Menu */}
-        <div className="ar-cm-fcol">
-          <div className="ar-cm-fbadge">
-            <span className="ar-cm-fnum">1</span>
-            <span className="ar-cm-flabel">Menu</span>
+    <footer className="ar-footer">
+      <div className="ar-container">
+        <div className="ar-footer-top">
+          {/* 1 — Menu */}
+          <div className="ar-footer-col">
+            <div className="ar-footer-pill-head">
+              <span className="ar-footer-num">1</span>
+              <span className="ar-footer-label">Menu</span>
+            </div>
+            <ul className="ar-footer-links">
+              {MENU_ITEMS.map((item) => (
+                <li key={item.label}>
+                  {item.to ? (
+                    <Link to={item.to} className="ar-footer-link">
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={`/#${item.id}`}
+                      className="ar-footer-link"
+                      onClick={(e) => handleSectionLink(e, item.id)}
+                    >
+                      {item.label}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="ar-cm-flist">
-            <li>
-              <a href="/#discover" className="ar-cm-flink">Inside the app</a>
-            </li>
-            <li>
-              <a href="/#compatibility" className="ar-cm-flink">Compatibility</a>
-            </li>
-            <li>
-              <a href="/#how-it-works" className="ar-cm-flink">How it works</a>
-            </li>
-            <li>
-              <Link to="/about" className="ar-cm-flink">About</Link>
-            </li>
-            <li>
-              <a href="/#waitlist" className="ar-cm-flink">Join Waitlist</a>
-            </li>
-          </ul>
-        </div>
 
-        {/* Column 2: Socials */}
-        <div className="ar-cm-fcol">
-          <div className="ar-cm-fbadge">
-            <span className="ar-cm-fnum">2</span>
-            <span className="ar-cm-flabel">Socials</span>
+          {/* 2 — Socials */}
+          <div className="ar-footer-col">
+            <div className="ar-footer-pill-head">
+              <span className="ar-footer-num">2</span>
+              <span className="ar-footer-label">Socials</span>
+            </div>
+            <ul className="ar-footer-links">
+              <li>
+                <a
+                  href="https://www.instagram.com/auradating.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ar-footer-link"
+                >
+                  Instagram
+                </a>
+              </li>
+            </ul>
           </div>
-          <ul className="ar-cm-flist">
-            <li>
-              <a
-                href="https://www.instagram.com/auradating.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ar-cm-flink"
-              >
-                Instagram
-              </a>
-            </li>
-          </ul>
-        </div>
 
-        {/* Column 3: Contact */}
-        <div className="ar-cm-fcol ar-cm-fcol-right">
-          <div className="ar-cm-fbadge">
-            <span className="ar-cm-fnum">3</span>
-            <span className="ar-cm-flabel">Contact</span>
+          {/* 3 — Contact */}
+          <div className="ar-footer-col ar-footer-col-right">
+            <div className="ar-footer-pill-head">
+              <span className="ar-footer-num">3</span>
+              <span className="ar-footer-label">Contact</span>
+            </div>
+            <ul className="ar-footer-links">
+              <li>
+                <a href="mailto:hello@auradating.co.in" className="ar-footer-link">
+                  hello@auradating.co.in
+                </a>
+              </li>
+              <li>
+                <a href="mailto:support@auradating.co.in" className="ar-footer-link">
+                  support@auradating.co.in
+                </a>
+              </li>
+            </ul>
           </div>
-          <ul className="ar-cm-flist">
-            <li>
-              <a href="mailto:hello@auradating.co.in" className="ar-cm-flink">
-                hello@auradating.co.in
-              </a>
-            </li>
-            <li>
-              <a href="mailto:support@auradating.co.in" className="ar-cm-flink">
-                support@auradating.co.in
-              </a>
-            </li>
-          </ul>
         </div>
       </div>
 
-      {/* Monumental Edge-to-Edge Wordmark Marquee */}
-      <div className="ar-cm-fmarquee" aria-hidden="true">
-        <div className="ar-cm-fmarquee-track">
-          <span>AURA DATING</span>
-          <span>AURA DATING</span>
-          <span>AURA DATING</span>
-          <span>AURA DATING</span>
+      {/* Giant Editorial Scrolling Wordmark Marquee */}
+      <div className="ar-footer-marquee" aria-hidden="true">
+        <div className="ar-footer-marquee-track">
+          <span className="ar-footer-wordmark">AURA DATING</span>
+          <span className="ar-footer-wordmark">AURA DATING</span>
+          <span className="ar-footer-wordmark">AURA DATING</span>
+          <span className="ar-footer-wordmark">AURA DATING</span>
         </div>
       </div>
 
-      {/* Minimal Bottom Legal Strip */}
-      <div className="ar-container ar-cm-fbottom">
-        <p className="ar-cm-fcopy">©{CURRENT_YEAR} Aura Dating</p>
-        <div className="ar-cm-flegal">
-          <Link to="/terms" className="ar-cm-flegal-link">Terms</Link>
-          <Link to="/privacy" className="ar-cm-flegal-link">Privacy</Link>
-          <Link to="/refund-policy" className="ar-cm-flegal-link">Refund Policy</Link>
-          <Link to="/child-policy" className="ar-cm-flegal-link">Child Safety</Link>
-          <span className="ar-cm-flegal-meta">Made in India</span>
+      {/* Minimal Hairline Bottom Legal Bar */}
+      <div className="ar-container">
+        <div className="ar-footer-bottom">
+          <p className="ar-footer-copy">©{CURRENT_YEAR} Aura Dating</p>
+          <div className="ar-footer-legal">
+            <Link to="/terms" className="ar-footer-legal-link">Terms</Link>
+            <Link to="/privacy" className="ar-footer-legal-link">Privacy</Link>
+            <Link to="/refund-policy" className="ar-footer-legal-link">Refund Policy</Link>
+            <Link to="/child-policy" className="ar-footer-legal-link">Child Safety</Link>
+            <span className="ar-footer-made">Made in India</span>
+          </div>
         </div>
       </div>
     </footer>

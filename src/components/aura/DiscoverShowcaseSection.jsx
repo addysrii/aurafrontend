@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   MessageSquareHeart,
   RotateCcw,
@@ -8,6 +10,8 @@ import {
   Sparkles,
   Lock,
 } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const STAGE_ITEMS = [
   {
@@ -67,179 +71,185 @@ const STAGE_ITEMS = [
 ];
 
 export default function DiscoverShowcaseSection() {
-  const rowRefs = useRef([]);
+  const sectionRef = useRef(null);
+  const triggerRef = useRef(null);
+  const touchStartX = useRef(0);
   const [activeIdx, setActiveIdx] = useState(0);
-  const [direction, setDirection] = useState(1);
+  const [scrollProg, setScrollProg] = useState(0);
+  const [viewportW, setViewportW] = useState(() =>
+    typeof window === 'undefined' ? 1280 : window.innerWidth
+  );
 
-  const selectIndex = (nextIdx) => {
-    setActiveIdx((prev) => {
-      if (prev === nextIdx) return prev;
-      setDirection(nextIdx > prev ? 1 : -1);
-      return nextIdx;
-    });
-  };
-
-  // Preload all 6 app screen previews for instant transitions
   useEffect(() => {
-    STAGE_ITEMS.forEach((item) => {
-      const img = new Image();
-      img.src = item.src;
-    });
+    const onResize = () => setViewportW(window.innerWidth);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  // Scroll-activated spotlight: whichever row is closest to the vertical center becomes active
   useEffect(() => {
-    let rafId = 0;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !sectionRef.current || window.innerWidth < 860) return;
 
-    const updateActiveOnScroll = () => {
-      rafId = 0;
-      const viewportCenter = window.innerHeight * 0.48;
-      let closestIdx = 0;
-      let minDist = Infinity;
-
-      rowRefs.current.forEach((el, idx) => {
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const rowCenter = rect.top + rect.height / 2;
-        const dist = Math.abs(rowCenter - viewportCenter);
-        if (dist < minDist) {
-          minDist = dist;
-          closestIdx = idx;
-        }
+    const ctx = gsap.context(() => {
+      const st = ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top top+=66',
+        end: '+=2200',
+        pin: true,
+        anticipatePin: 1,
+        scrub: 0.35,
+        onUpdate: (self) => {
+          setScrollProg(self.progress);
+          const idx = Math.min(
+            STAGE_ITEMS.length - 1,
+            Math.floor(self.progress * STAGE_ITEMS.length)
+          );
+          setActiveIdx(idx);
+        },
       });
+      triggerRef.current = st;
+    }, sectionRef);
 
-      selectIndex(closestIdx);
-    };
-
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateActiveOnScroll);
-      }
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
+      triggerRef.current = null;
+      ctx.revert();
     };
   }, []);
+
+  const jumpTo = (idx) => {
+    setActiveIdx(idx);
+    const st = triggerRef.current;
+    if (st && window.innerWidth >= 860) {
+      const targetProgress = (idx + 0.15) / STAGE_ITEMS.length;
+      const targetY = st.start + (st.end - st.start) * targetProgress;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    }
+  };
 
   const activeItem = STAGE_ITEMS[activeIdx];
   const ActiveIcon = activeItem.icon;
 
   return (
-    <section className="ar-roster-section" id="discover" aria-label="Inside Aura app showcase">
-      {/* Subtle full-bleed atmospheric backdrop crossfading with the active screen */}
-      <div className="ar-roster-backdrop" aria-hidden="true">
-        <AnimatePresence mode="sync">
-          <motion.img
-            key={activeItem.id}
-            src={activeItem.src}
-            alt=""
-            className="ar-roster-bg-img"
-            initial={{ opacity: 0, scale: 1.06 }}
-            animate={{ opacity: 0.13, scale: 1.02 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          />
-        </AnimatePresence>
-        <div className="ar-roster-bg-vignette" />
-      </div>
+    <section className="ar-theater-section" id="discover" ref={sectionRef}>
+      <div className="ar-container ar-theater-wrap">
+        <div className="ar-theater-head">
+          <div>
+            <h2 className="ar-h2">Inside Aura.</h2>
+            <p className="ar-sub" style={{ marginTop: '6px' }}>
+              Birth charts, astrological match scores, prompts, and Miss Hearts.
+            </p>
+          </div>
 
-      <div className="ar-container ar-roster-inner">
-        {/* Editorial Header */}
-        <header className="ar-roster-header">
-          <span className="ar-roster-kicker">Inside Aura</span>
-          <h2 className="ar-roster-lead">
-            Designed around <span className="ar-roster-accent">cosmic alignment</span>, deep
-            prompts, and real conversation — every screen built to feel effortless.
-          </h2>
-        </header>
+          <div className="ar-theater-counter">
+            <span className="ar-theater-act">
+              {activeItem.num} / 0{STAGE_ITEMS.length}
+            </span>
+            <div className="ar-theater-rail">
+              <div
+                className="ar-theater-rail-fill"
+                style={{
+                  transform: `scaleX(${Math.max(
+                    (activeIdx + 1) / STAGE_ITEMS.length,
+                    scrollProg
+                  )})`,
+                }}
+              />
+            </div>
+          </div>
+        </div>
 
-        {/* Main Split: Editorial List (Left) + Sticky App Screen Spotlight (Right) */}
-        <div className="ar-roster-grid">
-          <ul className="ar-roster-list" role="tablist" aria-label="Aura app features">
+        {/* 3D Theatrical Carousel Stage */}
+        <div
+          className="ar-theater-stage"
+          onTouchStart={(e) => {
+            touchStartX.current = e.touches[0]?.clientX || 0;
+          }}
+          onTouchEnd={(e) => {
+            const dx = (e.changedTouches[0]?.clientX || 0) - touchStartX.current;
+            if (Math.abs(dx) > 40) {
+              if (dx < 0 && activeIdx < STAGE_ITEMS.length - 1) jumpTo(activeIdx + 1);
+              if (dx > 0 && activeIdx > 0) jumpTo(activeIdx - 1);
+            }
+          }}
+        >
+          {STAGE_ITEMS.map((item, idx) => {
+            const offset = idx - activeIdx;
+            const abs = Math.abs(offset);
+            const isSmall = viewportW < 640;
+            const isTablet = viewportW >= 640 && viewportW < 1024;
+            const visible = isSmall ? abs <= 1 : abs <= 2;
+
+            const stepX = isSmall ? 148 : isTablet ? 195 : 235;
+            const edgePad = isSmall ? 8 : 22;
+            const x = offset === 0 ? 0 : offset * stepX + (offset > 0 ? edgePad : -edgePad);
+            const scale = offset === 0 ? 1 : abs === 1 ? (isSmall ? 0.78 : 0.8) : 0.64;
+            const rotateY = offset === 0 ? 0 : offset > 0 ? -24 - abs * 6 : 24 + abs * 6;
+            const opacity = !visible ? 0 : offset === 0 ? 1 : abs === 1 ? (isSmall ? 0.55 : 0.72) : 0.28;
+            const zIndex = 10 - abs * 2;
+
+            return (
+              <motion.button
+                key={item.id}
+                type="button"
+                className={`ar-theater-phone ${offset === 0 ? 'is-center' : ''}`}
+                onClick={() => jumpTo(idx)}
+                aria-label={`Inspect ${item.label}`}
+                animate={{
+                  x,
+                  scale,
+                  rotateY,
+                  opacity,
+                  y: offset === 0 ? -6 : abs * 14,
+                }}
+                transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+                style={{ zIndex, pointerEvents: visible ? 'auto' : 'none' }}
+              >
+                <img src={item.src} alt={item.alt} loading="lazy" draggable="false" />
+                {offset === 0 && <span className="ar-theater-glow" aria-hidden="true" />}
+              </motion.button>
+            );
+          })}
+        </div>
+
+        {/* Spotlight Caption + Interactive Feature Switcher */}
+        <div className="ar-theater-footer">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeItem.id}
+              className="ar-reel-detail-bar ar-theater-caption"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <span className="ar-reel-detail-badge">
+                <ActiveIcon size={15} />
+              </span>
+              <p className="ar-reel-detail-text">
+                <strong>{activeItem.label}:</strong> {activeItem.detail}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+
+          <div className="ar-reel-pills ar-theater-pills" role="tablist" aria-label="Inside Aura features">
             {STAGE_ITEMS.map((item, idx) => {
+              const Icon = item.icon;
               const isActive = idx === activeIdx;
               return (
-                <li
+                <button
                   key={item.id}
-                  ref={(el) => {
-                    rowRefs.current[idx] = el;
-                  }}
-                  className={`ar-roster-row ${isActive ? 'is-active' : ''}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`ar-reel-tab ${isActive ? 'is-active' : ''}`}
+                  onClick={() => jumpTo(idx)}
                 >
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    className="ar-roster-btn"
-                    onMouseEnter={() => selectIndex(idx)}
-                    onFocus={() => selectIndex(idx)}
-                    onClick={() => selectIndex(idx)}
-                  >
-                    <span className="ar-roster-num">{item.num}</span>
-                    <span className="ar-roster-title">{item.label}</span>
-                  </button>
-
-                  {/* Mobile inline preview for small viewports */}
-                  <div className={`ar-roster-mobile-preview ${isActive ? 'is-open' : ''}`}>
-                    <div className="ar-roster-mobile-frame">
-                      <img src={item.src} alt={item.alt} loading="lazy" />
-                    </div>
-                    <p className="ar-roster-mobile-detail">{item.detail}</p>
-                  </div>
-                </li>
+                  <Icon size={13} />
+                  <span>{item.label}</span>
+                </button>
               );
             })}
-          </ul>
-
-          {/* Desktop / Tablet Sticky Preview Frame */}
-          <aside className="ar-roster-preview-col" aria-live="polite">
-            <div className="ar-roster-preview-sticky">
-              <div className="ar-roster-phone-frame">
-                <AnimatePresence mode="popLayout" custom={direction}>
-                  <motion.div
-                    key={activeItem.id}
-                    custom={direction}
-                    className="ar-roster-phone-slide"
-                    initial={{ opacity: 0, y: direction > 0 ? 44 : -44, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: direction > 0 ? -44 : 44, scale: 0.96 }}
-                    transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <img
-                      src={activeItem.src}
-                      alt={activeItem.alt}
-                      className="ar-roster-phone-img"
-                      draggable="false"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeItem.id}
-                  className="ar-roster-caption"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <div className="ar-roster-caption-meta">
-                    <span className="ar-roster-caption-icon">
-                      <ActiveIcon size={14} />
-                    </span>
-                    <span className="ar-roster-caption-step">
-                      {activeItem.num} / 0{STAGE_ITEMS.length} · {activeItem.label}
-                    </span>
-                  </div>
-                  <p className="ar-roster-caption-text">{activeItem.detail}</p>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </aside>
+          </div>
         </div>
       </div>
     </section>

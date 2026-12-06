@@ -5,20 +5,8 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 
 export default function AuraHeader({ theme = 'light', onToggleTheme, onDownloadClick }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [overHero, setOverHero] = useState(() =>
-    typeof window !== 'undefined' ? window.scrollY < Math.max(200, window.innerHeight - 120) : true
-  );
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
-
-  useEffect(() => {
-    const onScroll = () => {
-      const threshold = Math.max(200, window.innerHeight - 120);
-      setOverHero(window.scrollY < threshold);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
@@ -45,7 +33,7 @@ export default function AuraHeader({ theme = 'light', onToggleTheme, onDownloadC
 
   return (
     <>
-      <header className={`ar-nav ${overHero && !menuOpen ? 'is-over-hero' : ''}`}>
+      <header className="ar-nav">
         <div className="ar-nav-inner">
           <a href="#top" className="ar-logo-link" aria-label="Aura Dating">
             <img
