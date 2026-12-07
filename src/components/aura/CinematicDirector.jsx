@@ -4,22 +4,25 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const POST_DISCOVER_FLOW_IDS = [
-  'editorial-sky-ribbon',
-  'compatibility',
-  'editorial-match-reveal',
-  'how-it-works',
-  'download',
+const POST_DISCOVER_FLOW = [
+  // First pan through #editorial-notes (already landed at its top by DiscoverShowcaseSection)
+  { id: 'editorial-notes', skipEntry: true, panDuration: 2800, holdMs: 2600 },
+  { id: 'editorial-sky-ribbon', panDuration: 3200, holdMs: 2600 },
+  { id: 'compatibility', panDuration: 2800, holdMs: 3000 },
+  { id: 'editorial-match-reveal', panDuration: 1800, holdMs: 3000 },
+  { id: 'how-it-works', panDuration: 2600, holdMs: 2800 },
+  { id: 'download', panDuration: 0, holdMs: 0 },
 ];
 
 /**
  * Cinematic camera zoom-in & zoom-out parallax choreography across the homepage sections,
- * plus the automatic 3.5s-per-screen story flow after Inside Aura down to the Waitlist.
+ * plus the automatic animation-aware story flow after Inside Aura down to the Waitlist.
  */
 export default function CinematicDirector() {
   const flowRef = useRef({ timerId: 0, rafId: 0, active: false });
 
-  // Automatic 3.5s-per-screen story flow after Inside Aura finishes -> glides smoothly to Early Access Waitlist
+  // Automatic story flow after Inside Aura: smoothly pans through each section so its
+  // scroll-driven animations play to 100% completion, pauses cleanly, then glides to the next screen
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return undefined;
@@ -37,23 +40,22 @@ export default function CinematicDirector() {
       state.active = false;
     };
 
-    const glideToTarget = (el, onComplete) => {
+    const smoothScrollTo = (toY, duration, onComplete) => {
       const fromY = window.scrollY;
-      const toY = Math.round(el.getBoundingClientRect().top + window.scrollY - 64);
-      if (toY <= fromY + 20) {
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const clampedTo = Math.max(0, Math.min(maxScroll, Math.round(toY)));
+      if (clampedTo <= fromY + 14 || duration <= 0) {
         onComplete();
         return;
       }
 
-      const duration = 1500;
       const startTime = performance.now();
-
       const step = (now) => {
         if (!flowRef.current.active) return;
         const t = Math.min(1, (now - startTime) / duration);
         const eased = -(Math.cos(Math.PI * t) - 1) / 2;
         window.scrollTo({
-          top: Math.round(fromY + (toY - fromY) * eased),
+          top: Math.round(fromY + (clampedTo - fromY) * eased),
           behavior: 'instant',
         });
         ScrollTrigger.update();
@@ -69,21 +71,46 @@ export default function CinematicDirector() {
     };
 
     const runStep = (idx) => {
-      if (!flowRef.current.active || idx >= POST_DISCOVER_FLOW_IDS.length) {
+      if (!flowRef.current.active || idx >= POST_DISCOVER_FLOW.length) {
         flowRef.current.active = false;
         return;
       }
 
-      // Pause 3.5 seconds on the current screen before gliding to the next
-      flowRef.current.timerId = window.setTimeout(() => {
+      const cfg = POST_DISCOVER_FLOW[idx];
+      const el = document.getElementById(cfg.id);
+      if (!el) {
+        runStep(idx + 1);
+        return;
+      }
+
+      const rect = el.getBoundingClientRect();
+      const elTop = rect.top + window.scrollY - 64;
+      const vh = window.innerHeight;
+      // End-of-section pan target so every scrubbed animation inside this section completes cleanly
+      const elPanEnd = Math.max(elTop, elTop + el.offsetHeight - vh * 0.88);
+
+      const playThroughAndHold = () => {
         if (!flowRef.current.active) return;
-        const nextEl = document.getElementById(POST_DISCOVER_FLOW_IDS[idx]);
-        if (!nextEl) {
-          runStep(idx + 1);
-          return;
-        }
-        glideToTarget(nextEl, () => runStep(idx + 1));
-      }, 3500);
+        // Slowly pan through the section so all its animations (postcards, ribbon, words, polaroids, steps) complete
+        smoothScrollTo(elPanEnd, cfg.panDuration, () => {
+          if (!flowRef.current.active) return;
+          if (cfg.holdMs <= 0) {
+            runStep(idx + 1);
+            return;
+          }
+          // Hold cleanly on the completed screen before moving to the next section
+          flowRef.current.timerId = window.setTimeout(() => {
+            runStep(idx + 1);
+          }, cfg.holdMs);
+        });
+      };
+
+      if (cfg.skipEntry) {
+        // Brief beat on arrival at #editorial-notes, then pan through its postcards
+        flowRef.current.timerId = window.setTimeout(playThroughAndHold, 900);
+      } else {
+        smoothScrollTo(elTop, 1350, playThroughAndHold);
+      }
     };
 
     const onContinueFlow = () => {
