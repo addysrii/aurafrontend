@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import AuraHeader from '../components/aura/AuraHeader';
 import AuraHeroSection from '../components/aura/AuraHeroSection';
@@ -9,6 +9,12 @@ import DownloadAuraSection from '../components/aura/DownloadAuraSection';
 import AuraFooter from '../components/aura/AuraFooter';
 import MissHeartsGuide from '../components/aura/MissHeartsGuide';
 import ParallaxBackdrop from '../components/aura/ParallaxBackdrop';
+import CinematicDirector from '../components/aura/CinematicDirector';
+import {
+  EditorialTypewriterQuestionBand,
+  EditorialProfilesAndSkyBand,
+  EditorialMatchRevealBand,
+} from '../components/aura/EditorialStoryBands';
 
 import '../styles/aura-redesign.css';
 
@@ -18,27 +24,11 @@ import '../styles/aura-redesign.css';
  * Login, waitlist, Play Store, legal routes and footer remain intact.
  */
 export default function HomePage() {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === 'undefined') return 'light';
-    const params = new URLSearchParams(window.location.search);
-    const paramTheme = params.get('theme');
-    if (paramTheme === 'dark' || paramTheme === 'light') return paramTheme;
-    const saved = window.localStorage.getItem('aura-theme');
-    return saved === 'dark' ? 'dark' : 'light';
-  });
+  const theme = 'light';
   const location = useLocation();
 
   useEffect(() => {
     document.documentElement.setAttribute('data-ar-theme', theme);
-    try {
-      window.localStorage.setItem('aura-theme', theme);
-    } catch {
-      // ignore storage errors
-    }
-  }, [theme]);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
   useEffect(() => {
@@ -65,7 +55,6 @@ export default function HomePage() {
       <ParallaxBackdrop />
       <AuraHeader
         theme={theme}
-        onToggleTheme={toggleTheme}
         onDownloadClick={handleGoToWaitlist}
       />
 
@@ -75,14 +64,28 @@ export default function HomePage() {
           onCompatClick={() => scrollToSection('compatibility')}
           onWaitlistClick={handleGoToWaitlist}
         />
+
+        {/* Scroll-triggered Editorial Typewriter Question before Inside Aura */}
+        <EditorialTypewriterQuestionBand />
+
         <DiscoverShowcaseSection />
+
+        {/* Merged V2 Editorial Storytelling: Obsidian Postcards + Sweeping Sky Ribbon */}
+        <EditorialProfilesAndSkyBand />
+
         <CompatibilitySection />
+
+        {/* Merged V2 Match Reveal Climax: "& then your phone lights up" */}
+        <EditorialMatchRevealBand />
+
         <HowItWorksSection />
+
         <DownloadAuraSection />
       </main>
 
       <AuraFooter />
 
+      <CinematicDirector />
       <MissHeartsGuide />
     </div>
   );

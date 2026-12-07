@@ -1,7 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   MessageSquareHeart,
   RotateCcw,
@@ -10,8 +8,6 @@ import {
   Sparkles,
   Lock,
 } from 'lucide-react';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const STAGE_ITEMS = [
   {
@@ -72,10 +68,12 @@ const STAGE_ITEMS = [
 
 export default function DiscoverShowcaseSection() {
   const sectionRef = useRef(null);
-  const triggerRef = useRef(null);
   const touchStartX = useRef(0);
+  const hasAutoAdvancedOutRef = useRef(false);
+  const exitScrollRef = useRef({ rafId: 0, active: false });
   const [activeIdx, setActiveIdx] = useState(0);
-  const [scrollProg, setScrollProg] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [inView, setInView] = useState(false);
   const [viewportW, setViewportW] = useState(() =>
     typeof window === 'undefined' ? 1280 : window.innerWidth
   );
@@ -86,45 +84,89 @@ export default function DiscoverShowcaseSection() {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  // Cancel auto-exit scroll if user scrolls manually
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !sectionRef.current || window.innerWidth < 860) return;
-
-    const ctx = gsap.context(() => {
-      const st = ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top top+=66',
-        end: '+=2200',
-        pin: true,
-        anticipatePin: 1,
-        scrub: 0.35,
-        onUpdate: (self) => {
-          setScrollProg(self.progress);
-          const idx = Math.min(
-            STAGE_ITEMS.length - 1,
-            Math.floor(self.progress * STAGE_ITEMS.length)
-          );
-          setActiveIdx(idx);
-        },
-      });
-      triggerRef.current = st;
-    }, sectionRef);
-
+    const cancelExit = () => {
+      if (exitScrollRef.current.rafId) {
+        window.cancelAnimationFrame(exitScrollRef.current.rafId);
+        exitScrollRef.current.rafId = 0;
+      }
+      exitScrollRef.current.active = false;
+    };
+    window.addEventListener('wheel', cancelExit, { passive: true });
+    window.addEventListener('touchstart', cancelExit, { passive: true });
     return () => {
-      triggerRef.current = null;
-      ctx.revert();
+      cancelExit();
+      window.removeEventListener('wheel', cancelExit);
+      window.removeEventListener('touchstart', cancelExit);
     };
   }, []);
 
+  // Track when Inside Aura is visible so auto-play runs while viewing
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => setInView(entries.some((e) => e.isIntersecting)),
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Automatic smooth loop across all 6 screens; after the last screenshot (06/06), smoothly scroll to the next screen
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !inView || isPaused) return undefined;
+
+    const timer = window.setTimeout(() => {
+      if (activeIdx < STAGE_ITEMS.length - 1) {
+        setActiveIdx((prev) => prev + 1);
+      } else if (!hasAutoAdvancedOutRef.current) {
+        hasAutoAdvancedOutRef.current = true;
+        const nextEl = document.getElementById('editorial-notes') || document.getElementById('compatibility');
+        if (!nextEl) return;
+        const fromY = window.scrollY;
+        const toY = Math.round(nextEl.getBoundingClientRect().top + window.scrollY - 60);
+        if (toY <= fromY + 24) return;
+
+        const duration = 1450;
+        const startTime = performance.now();
+        exitScrollRef.current.active = true;
+
+        const step = (now) => {
+          if (!exitScrollRef.current.active) return;
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = -(Math.cos(Math.PI * t) - 1) / 2;
+          window.scrollTo({
+            top: Math.round(fromY + (toY - fromY) * eased),
+            behavior: 'instant',
+          });
+          if (t < 1) {
+            exitScrollRef.current.rafId = window.requestAnimationFrame(step);
+          } else {
+            exitScrollRef.current.active = false;
+            exitScrollRef.current.rafId = 0;
+            // Hand off to CinematicDirector to continue the 3.5s-per-screen flow all the way to Waitlist
+            window.dispatchEvent(new CustomEvent('aura:auto-flow-continue'));
+          }
+        };
+
+        exitScrollRef.current.rafId = window.requestAnimationFrame(step);
+      } else {
+        setActiveIdx(0);
+      }
+    }, 1300);
+
+    return () => window.clearTimeout(timer);
+  }, [activeIdx, inView, isPaused]);
+
   const jumpTo = (idx) => {
     setActiveIdx(idx);
-    const st = triggerRef.current;
-    if (st && window.innerWidth >= 860) {
-      const targetProgress = (idx + 0.15) / STAGE_ITEMS.length;
-      const targetY = st.start + (st.end - st.start) * targetProgress;
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
-    }
   };
+
+  const holdPause = () => setIsPaused(true);
+  const releasePause = () => setIsPaused(false);
 
   const activeItem = STAGE_ITEMS[activeIdx];
   const ActiveIcon = activeItem.icon;
@@ -142,33 +184,36 @@ export default function DiscoverShowcaseSection() {
 
           <div className="ar-theater-counter">
             <span className="ar-theater-act">
+              {isPaused ? 'Paused · ' : ''}
               {activeItem.num} / 0{STAGE_ITEMS.length}
             </span>
             <div className="ar-theater-rail">
               <div
                 className="ar-theater-rail-fill"
                 style={{
-                  transform: `scaleX(${Math.max(
-                    (activeIdx + 1) / STAGE_ITEMS.length,
-                    scrollProg
-                  )})`,
+                  transform: `scaleX(${(activeIdx + 1) / STAGE_ITEMS.length})`,
                 }}
               />
             </div>
           </div>
         </div>
 
-        {/* 3D Theatrical Carousel Stage */}
+        {/* 3D Theatrical Carousel Stage — auto-advances, click/hold to pause */}
         <div
           className="ar-theater-stage"
+          onPointerDown={holdPause}
+          onPointerUp={releasePause}
+          onPointerCancel={releasePause}
           onTouchStart={(e) => {
+            holdPause();
             touchStartX.current = e.touches[0]?.clientX || 0;
           }}
           onTouchEnd={(e) => {
+            releasePause();
             const dx = (e.changedTouches[0]?.clientX || 0) - touchStartX.current;
             if (Math.abs(dx) > 40) {
-              if (dx < 0 && activeIdx < STAGE_ITEMS.length - 1) jumpTo(activeIdx + 1);
-              if (dx > 0 && activeIdx > 0) jumpTo(activeIdx - 1);
+              if (dx < 0) jumpTo((activeIdx + 1) % STAGE_ITEMS.length);
+              if (dx > 0) jumpTo((activeIdx - 1 + STAGE_ITEMS.length) % STAGE_ITEMS.length);
             }
           }}
         >

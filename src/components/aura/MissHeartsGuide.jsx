@@ -71,19 +71,21 @@ export default function MissHeartsGuide() {
   const [dismissedBubble, setDismissedBubble] = useState(false);
   const [pastHeroIntro, setPastHeroIntro] = useState(() => {
     if (typeof window === 'undefined') return false;
+    const threshold = window.innerWidth <= 640 ? 1240 : 1980;
     return (
       window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      window.scrollY >= 220
+      window.scrollY >= threshold
     );
   });
 
-  // Hide corner guide while hero's roaming Miss Hearts intro is on screen
+  // Hide corner guide until the visitor scrolls past the pinned hero scene
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
     const onScroll = () => {
-      setPastHeroIntro(window.scrollY >= 220);
+      const threshold = window.innerWidth <= 640 ? 1240 : 1980;
+      setPastHeroIntro(window.scrollY >= threshold);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -45,6 +46,7 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
   const nearMountainsRef = useRef(null);
   const blossomLeftRef = useRef(null);
   const blossomRightRef = useRef(null);
+  const fallingFlowerRef = useRef(null);
   const coupleRef = useRef(null);
   const rocksRef = useRef(null);
   const contentRef = useRef(null);
@@ -55,6 +57,8 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
   const [countdown, setCountdown] = useState(() => getCountdownParts(targetMs));
   const autoScrollRef = useRef({ rafId: 0, timerId: 0, active: false });
   const scrollTriggerRef = useRef(null);
+  const branchDropStartedRef = useRef(false);
+  const flowerJourneyRef = useRef({ active: false, startScrollY: 0, anchorX: 0, anchorY: 0 });
 
   useEffect(() => {
     const tick = window.setInterval(() => {
@@ -93,17 +97,221 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
     state.active = false;
   }, []);
 
+  const detachFlowerForManualScroll = useCallback(() => {
+    if (branchDropStartedRef.current) return;
+    branchDropStartedRef.current = true;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const branchRect = blossomRightRef.current?.getBoundingClientRect();
+    const flowerHalf = (fallingFlowerRef.current?.offsetWidth || 44) / 2;
+
+    const startX = branchRect
+      ? branchRect.left + branchRect.width * 0.631 - flowerHalf
+      : vw * 0.84;
+    const startY = branchRect
+      ? branchRect.top + branchRect.height * 0.319 - flowerHalf
+      : Math.min(140, vh * 0.16);
+
+    if (blossomRightRef.current) {
+      const recoil = gsap.timeline();
+      recoil
+        .to(blossomRightRef.current, { y: 4, rotate: -2.2, duration: 0.14, ease: 'power2.in' })
+        .to(blossomRightRef.current, { y: -5, rotate: 2.6, duration: 0.24, ease: 'power2.out' })
+        .to(blossomRightRef.current, { y: 0, rotate: 0, duration: 0.42, ease: 'elastic.out(1, 0.5)' });
+    }
+
+    if (fallingFlowerRef.current) {
+      gsap.set(fallingFlowerRef.current, {
+        x: startX,
+        y: startY,
+        scale: 0.9,
+        rotate: 0,
+        opacity: 1,
+      });
+    }
+
+    // Activate continuous full-page scroll-driven falling immediately so manual scrolling always has the flower!
+    flowerJourneyRef.current = {
+      active: true,
+      startScrollY: window.scrollY,
+      anchorX: startX,
+      anchorY: startY,
+    };
+  }, []);
+
+  const startBranchDropAndScroll = useCallback(() => {
+    if (branchDropStartedRef.current) return;
+    branchDropStartedRef.current = true;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const nextSection = document.getElementById('editorial-question');
+    if (!nextSection) return;
+    const fromY = window.scrollY;
+    const toY = Math.round(nextSection.getBoundingClientRect().top + window.scrollY - 56);
+    const totalDelta = toY - fromY;
+    if (totalDelta <= 24) return;
+
+    // 1. Measure the EXACT pixel location of the blossom on the right branch so it breaks off from the real twig
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const branchRect = blossomRightRef.current?.getBoundingClientRect();
+    const flowerHalf = (fallingFlowerRef.current?.offsetWidth || 44) / 2;
+
+    const startX = branchRect
+      ? branchRect.left + branchRect.width * 0.631 - flowerHalf
+      : vw * 0.84;
+    const startY = branchRect
+      ? branchRect.top + branchRect.height * 0.319 - flowerHalf
+      : Math.min(140, vh * 0.16);
+    const endX = vw * 0.08;
+    const endY = vh * 0.84;
+
+    // 2. Subtle organic twig recoil bounce as the flower snaps off the right branch
+    if (blossomRightRef.current) {
+      const recoil = gsap.timeline();
+      recoil
+        .to(blossomRightRef.current, { y: 4, rotate: -2.2, duration: 0.14, ease: 'power2.in' })
+        .to(blossomRightRef.current, { y: -5, rotate: 2.6, duration: 0.24, ease: 'power2.out' })
+        .to(blossomRightRef.current, { y: 0, rotate: 0, duration: 0.42, ease: 'elastic.out(1, 0.5)' });
+    }
+
+    // 3. Smooth slow flow: broken blossom dips briefly, catches the breeze, and flutters diagonally to bottom-left
+    //    while the screen scrolls smoothly down with it into the Question screen
+    const dropDuration = 2850;
+    const startTime = performance.now();
+    autoScrollRef.current.active = true;
+
+    if (fallingFlowerRef.current) {
+      gsap.set(fallingFlowerRef.current, {
+        x: startX,
+        y: startY,
+        scale: 0.88,
+        rotate: 0,
+        opacity: 1,
+      });
+    }
+
+    const stepDown = (now) => {
+      if (!autoScrollRef.current.active) return;
+      const p = Math.min(1, (now - startTime) / dropDuration);
+      const eased = -(Math.cos(Math.PI * p) - 1) / 2;
+      const dy = totalDelta * eased;
+
+      window.scrollTo({
+        top: Math.round(fromY + dy),
+        behavior: 'instant',
+      });
+
+      if (fallingFlowerRef.current) {
+        // Initial snap-drop (first 12%), then breeze-swept diagonal flutter across the screen to the left
+        // Notice: NO fadeOut — the blossom stays alive and keeps falling across the ENTIRE website!
+        const snapDrop = p < 0.12 ? (p / 0.12) * 16 : 16;
+        const glideP = Math.max(0, (p - 0.06) / 0.94);
+        const glideEase = -(Math.cos(Math.PI * glideP) - 1) / 2;
+        const fx = startX + (endX - startX) * glideEase + Math.sin(glideP * Math.PI * 3) * 28;
+        const fy = startY + snapDrop + (endY - startY - snapDrop) * glideEase + Math.cos(glideP * Math.PI * 2.5) * 14;
+        gsap.set(fallingFlowerRef.current, {
+          x: fx,
+          y: fy,
+          scale: 0.88 + Math.sin(p * Math.PI) * 0.24,
+          rotate: glideP * -210 + Math.sin(glideP * Math.PI * 4) * 16,
+          opacity: 1,
+        });
+      }
+
+      ScrollTrigger.update();
+
+      if (p < 1) {
+        autoScrollRef.current.rafId = window.requestAnimationFrame(stepDown);
+      } else {
+        autoScrollRef.current.active = false;
+        autoScrollRef.current.rafId = 0;
+        // Hand off seamlessly to continuous full-page falling tied to the entire website scroll
+        flowerJourneyRef.current = {
+          active: true,
+          startScrollY: window.scrollY,
+          anchorX: endX,
+          anchorY: endY,
+        };
+      }
+    };
+
+    autoScrollRef.current.rafId = window.requestAnimationFrame(stepDown);
+  }, []);
+
+  // Continuous full-page falling blossom once detached: keeps falling & weaving gently across the entire website
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return undefined;
+
+    let rafId = 0;
+    let smoothY = window.scrollY;
+    let driftTime = 0;
+
+    const tick = () => {
+      driftTime += 0.018;
+      smoothY += (window.scrollY - smoothY) * 0.1;
+
+      const journey = flowerJourneyRef.current;
+      const el = fallingFlowerRef.current;
+
+      if (journey.active && el && !autoScrollRef.current.active) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+        const span = Math.max(1, maxScroll - journey.startScrollY);
+        const prog = Math.max(0, Math.min(1, (smoothY - journey.startScrollY) / span));
+
+        // Alternate gracefully between the outer left side and outer right side as you scroll down
+        const wave = prog * Math.PI * 5;
+        const sideFactor = Math.tanh(-Math.cos(wave) * 4.5); // hugs -1 (left edge) and +1 (right edge)
+        const edgeMargin = vw < 640 ? 14 : Math.min(vw * 0.045, 52);
+        const flowerW = vw < 640 ? 38 : 50;
+        const halfSpan = vw * 0.5 - edgeMargin - flowerW * 0.5;
+        const sideX = vw * 0.5 - flowerW * 0.5 + sideFactor * halfSpan;
+        const swayX = Math.sin(driftTime * 1.3) * (vw < 640 ? 5 : 10);
+        const y = vh * (0.2 + prog * 0.6) + Math.cos(driftTime) * 10;
+        const rot = -210 - prog * 960 + Math.sin(driftTime * 1.8) * 18;
+        const fadeEnd = prog > 0.96 ? (1 - prog) / 0.04 : 1;
+
+        // Smooth blend from the exact landing spot (anchorX, anchorY) into the alternating left/right sides
+        const blend = Math.min(1, prog / 0.08);
+        const x = journey.anchorX + (sideX - journey.anchorX) * blend + swayX;
+        const blendedY = journey.anchorY + (y - journey.anchorY) * blend;
+
+        gsap.set(el, {
+          x,
+          y: blendedY,
+          scale: 0.96 + Math.sin(prog * Math.PI * 4) * 0.1,
+          rotate: rot,
+          opacity: fadeEnd,
+        });
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, []);
+
   const triggerAutoReveal = useCallback(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
     cancelAutoScroll();
     const st = scrollTriggerRef.current;
-    const targetY = st ? Math.round(st.start + (st.end - st.start) * 0.99) : 2180;
+    const heroCompleteY = st ? Math.round(st.start + (st.end - st.start) * 0.99) : 1400;
     const startY = window.scrollY;
-    if (startY >= targetY - 24) return;
+    if (startY >= heroCompleteY - 24) return;
 
-    const duration = 3400;
+    const duration = window.innerWidth <= 640 ? 1850 : 2400;
     const startTime = performance.now();
     autoScrollRef.current.active = true;
 
@@ -114,20 +322,25 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
       // Silky continuous sine ease-in-out with zero pauses
       const eased = -(Math.cos(Math.PI * t) - 1) / 2;
       window.scrollTo({
-        top: Math.round(startY + (targetY - startY) * eased),
+        top: Math.round(startY + (heroCompleteY - startY) * eased),
         behavior: 'instant',
       });
+      ScrollTrigger.update();
 
       if (t < 1) {
         autoScrollRef.current.rafId = window.requestAnimationFrame(step);
       } else {
         autoScrollRef.current.active = false;
         autoScrollRef.current.rafId = 0;
+        // As soon as parallax completes, drop the right flower branch in a slow flow & scroll down with it
+        autoScrollRef.current.timerId = window.setTimeout(() => {
+          startBranchDropAndScroll();
+        }, 700);
       }
     };
 
     autoScrollRef.current.rafId = window.requestAnimationFrame(step);
-  }, [cancelAutoScroll]);
+  }, [cancelAutoScroll, startBranchDropAndScroll]);
 
   // Auto-play the hero scroll reveal if a visitor hasn't scrolled after landing
   useEffect(() => {
@@ -145,12 +358,12 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
     window.addEventListener('touchstart', onUserIntent, { passive: true });
     window.addEventListener('keydown', onKeyDown);
 
-    // Wait 5 seconds for user to scroll before starting smooth auto-reveal
+    // Wait 2 seconds for user to scroll before starting smooth auto-reveal
     autoScrollRef.current.timerId = window.setTimeout(() => {
       if (window.scrollY < 40) {
         triggerAutoReveal();
       }
-    }, 5000);
+    }, 2000);
 
     return () => {
       cancelAutoScroll();
@@ -205,59 +418,70 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
         ],
         { opacity: 0 }
       );
-      gsap.set('.ar-blossom-left-img', { x: -75 });
-      gsap.set('.ar-blossom-right-img', { x: 75 });
-      gsap.set('.ar-ch-mountains-near-img', { y: 70 });
-      gsap.set('.ar-ch-rocks-img', { y: 85 });
-      gsap.set('.ar-ch-couple-img', { y: 55, scale: 0.96 });
+      gsap.set(bgRef.current, { scale: 1.18, transformOrigin: 'center center' });
+      gsap.set('.ar-blossom-left-img', { x: -75, scale: 0.9, transformOrigin: 'top left' });
+      gsap.set('.ar-blossom-right-img', { x: 75, scale: 0.9, transformOrigin: 'top right' });
+      gsap.set('.ar-ch-mountains-near-img', { y: 70, scale: 0.92, transformOrigin: 'bottom center' });
+      gsap.set('.ar-ch-rocks-img', { y: 85, scale: 0.9, transformOrigin: 'bottom center' });
+      gsap.set('.ar-ch-couple-img', { y: 55, scale: 0.9, transformOrigin: 'bottom center' });
       gsap.set('.ar-cinema-line-inner', { yPercent: 115, opacity: 1 });
       gsap.set('.ar-cinema-fade', { y: 24 });
+
+      const isMobile = window.innerWidth <= 640;
 
       // Pinned Scroll-Scrubbed Sequence:
       // 1. Branches & flowers -> 2. Mountains -> 3. Rocks, Wildflowers & Couple -> 4. Headline & CTAs
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: heroRef.current,
-          start: 'top top+=66',
-          end: '+=2200',
+          start: isMobile ? 'top top+=60' : 'top top+=66',
+          end: isMobile ? '+=820' : '+=1450',
           pin: true,
           anticipatePin: 1,
-          scrub: 0.65,
+          scrub: isMobile ? 0.35 : 0.45,
+          onUpdate: (self) => {
+            // If user manually scrolls past hero completion, immediately detach the flower so it falls with their scroll
+            if (self.progress >= 0.92 && !branchDropStartedRef.current && !autoScrollRef.current.active) {
+              detachFlowerForManualScroll();
+            }
+            // Reset flower cleanly if user scrolls back near the top
+            if (self.progress < 0.3 && branchDropStartedRef.current) {
+              branchDropStartedRef.current = false;
+              flowerJourneyRef.current.active = false;
+              if (fallingFlowerRef.current) {
+                gsap.set(fallingFlowerRef.current, { opacity: 0 });
+              }
+            }
+          },
         },
       });
       scrollTriggerRef.current = tl.scrollTrigger;
 
-      // Subtle atmospheric sky drift throughout the entire pinned scroll (0.03x)
-      tl.to(bgRef.current, { y: 26, ease: 'none', duration: 10 }, 0)
-        // Miss Hearts welcome overlay swoops out & disables clicks as user begins scrolling
+      // Dolly-zoom parallax: sky slowly zooms OUT while foreground layers zoom IN
+      tl.to(bgRef.current, { y: 26, scale: 1.0, ease: 'none', duration: 9.5 }, 0)
+        // Miss Hearts welcome overlay zooms out & disables clicks as user begins scrolling
         .to(
           '.ar-ch-scroll-hint',
-          { autoAlpha: 0, y: -48, scale: 0.94, duration: 0.85, ease: 'power2.in' },
+          { autoAlpha: 0, y: -48, scale: 1.12, duration: 0.9, ease: 'power2.in' },
           0
         )
         .set(['.ar-ch-roaming-mascot', '.ar-ch-welcome-trigger'], { pointerEvents: 'none' }, 0.35)
 
-        // Stage 1: Branches & drifting petals glide in (0.2 -> 2.4)
-        .to('.ar-blossom-left-img', { x: 0, opacity: 1, duration: 1.5, ease: 'power2.out' }, 0.2)
-        .to('.ar-blossom-right-img', { x: 0, opacity: 1, duration: 1.5, ease: 'power2.out' }, 0.7)
+        // Stage 1: Branches & drifting petals glide & zoom in (0.2 -> 2.4)
+        .to('.ar-blossom-left-img', { x: 0, scale: 1.04, opacity: 1, duration: 1.5, ease: 'power2.out' }, 0.2)
+        .to('.ar-blossom-right-img', { x: 0, scale: 1.04, opacity: 1, duration: 1.5, ease: 'power2.out' }, 0.7)
         .to('.ar-ch-petals', { opacity: 1, duration: 1.2 }, 1.2)
 
-        // Stage 2: Sunlit craggy mountain range rises into view (2.2 -> 4.6)
-        .to('.ar-ch-mountains-near-img', { y: 0, opacity: 1, duration: 1.9, ease: 'power2.out' }, 2.2)
+        // Stage 2: Sunlit craggy mountain range rises & zooms into view (2.2 -> 4.6)
+        .to('.ar-ch-mountains-near-img', { y: 0, scale: 1.03, opacity: 1, duration: 1.9, ease: 'power2.out' }, 2.2)
 
-        // Stage 3: Foreground rock terrace & couple enter (4.5 -> 7.0)
-        .to('.ar-ch-rocks-img', { y: 0, opacity: 1, duration: 1.6, ease: 'power2.out' }, 4.5)
-        .to('.ar-ch-couple-img', { y: 0, scale: 1, opacity: 1, duration: 1.7, ease: 'power2.out' }, 5.2)
+        // Stage 3: Foreground rock terrace & couple zoom in smoothly (4.5 -> 7.0)
+        .to('.ar-ch-rocks-img', { y: 0, scale: 1.04, opacity: 1, duration: 1.6, ease: 'power2.out' }, 4.5)
+        .to('.ar-ch-couple-img', { y: 0, scale: 1.03, opacity: 1, duration: 1.7, ease: 'power2.out' }, 5.2)
 
-        // Stage 4: Headline, tagline & CTAs arrive last (7.0 -> 9.6)
-        .to('.ar-cinema-line-inner', { yPercent: 0, duration: 1.4, stagger: 0.35, ease: 'power3.out' }, 7.0)
-        .to('.ar-cinema-fade', { y: 0, opacity: 1, duration: 1.2, stagger: 0.3, ease: 'power2.out' }, 8.1)
-
-        // Multi-depth subtle parallax separation as the full scene completes (7.5 -> 10)
-        .to(nearMountainsRef.current, { y: -22, ease: 'none', duration: 2.5 }, 7.5)
-        .to([blossomLeftRef.current, blossomRightRef.current], { y: -28, ease: 'none', duration: 2.5 }, 7.5)
-        .to(coupleRef.current, { y: -14, ease: 'none', duration: 2.5 }, 7.5)
-        .to(rocksRef.current, { y: -14, ease: 'none', duration: 2.5 }, 7.5);
+        // Stage 4: Headline, tagline & CTAs arrive (6.8 -> 9.2)
+        .to('.ar-cinema-line-inner', { yPercent: 0, duration: 1.4, stagger: 0.32, ease: 'power3.out' }, 6.8)
+        .to('.ar-cinema-fade', { y: 0, opacity: 1, duration: 1.2, stagger: 0.28, ease: 'power2.out' }, 7.8);
 
       // Gentle Blossom Branch Breeze Sway (GPU-accelerated)
       if (blossomLeftRef.current) {
@@ -282,7 +506,7 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
     }, heroRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [detachFlowerForManualScroll]);
 
   return (
     <section className="ar-cinema-hero" id="top" ref={heroRef}>
@@ -372,6 +596,21 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
         />
       </div>
 
+      {/* Exact matching blossom cropped from the right branch — portaled to body so it is never clipped or hidden behind navbar */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <img
+            ref={fallingFlowerRef}
+            src="/aura/hero-layers/single-blossom.webp"
+            alt=""
+            aria-hidden="true"
+            className="ar-ch-falling-flower"
+            loading="eager"
+            decoding="async"
+          />,
+          document.body
+        )}
+
       {/* Subtle bottom seam blend */}
       <div className="ar-ch-bottom-blend" aria-hidden="true" />
 
@@ -403,8 +642,9 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
           </span>
         </button>
 
-        <div className="ar-ch-coming-soon" aria-label="Aura Dating Coming Soon Countdown">
-          <span className="ar-ch-coming-kicker">Coming Soon</span>
+        <div className="ar-ch-coming-soon" aria-label="Aura Dating App Coming Soon Countdown">
+          <div className="ar-ch-coming-heading">Aura Dating App — Coming Soon</div>
+          <span className="ar-ch-coming-kicker">Launching December 16, 2026 · iOS &amp; Android</span>
           <div className="ar-ch-timer-grid">
             <div className="ar-ch-timer-unit">
               <span className="ar-ch-timer-val">{countdown.days}</span>

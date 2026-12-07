@@ -3,6 +3,8 @@ import { Routes, Route } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import HomePage from './pages/HomePage';
+import EditorialV2Page from './pages/EditorialV2Page';
+import CallV3Page from './pages/CallV3Page';
 import AboutPage from './pages/AboutPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
@@ -19,6 +21,9 @@ export default function App() {
     <>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/v2" element={<EditorialV2Page />} />
+        <Route path="/editorial" element={<EditorialV2Page />} />
+        <Route path="/v3" element={<CallV3Page />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
