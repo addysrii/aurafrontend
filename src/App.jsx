@@ -10,6 +10,7 @@ import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
 import RefundPolicyPage from './pages/RefundPolicyPage';
 import ChildPolicyPage from './pages/ChildPolicyPage';
+import DownloadRedirectPage from './pages/DownloadRedirectPage';
 
 import './App.css';
 
@@ -29,6 +30,8 @@ export default function App() {
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/refund-policy" element={<RefundPolicyPage />} />
         <Route path="/child-policy" element={<ChildPolicyPage />} />
+        <Route path="/download" element={<DownloadRedirectPage />} />
+        <Route path="/app/download" element={<DownloadRedirectPage />} />
         {/* Fallback */}
         <Route path="*" element={<HomePage />} />
       </Routes>

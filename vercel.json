@@ -1,4 +1,26 @@
 {
+  "redirects": [
+    {
+      "source": "/download",
+      "destination": "https://play.google.com/store/apps/details?id=com.addysrii.astrodatingapp",
+      "permanent": false
+    },
+    {
+      "source": "/download/",
+      "destination": "https://play.google.com/store/apps/details?id=com.addysrii.astrodatingapp",
+      "permanent": false
+    },
+    {
+      "source": "/app/download",
+      "destination": "https://play.google.com/store/apps/details?id=com.addysrii.astrodatingapp",
+      "permanent": false
+    },
+    {
+      "source": "/app/download/",
+      "destination": "https://play.google.com/store/apps/details?id=com.addysrii.astrodatingapp",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
