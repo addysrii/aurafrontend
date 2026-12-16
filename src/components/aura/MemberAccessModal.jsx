@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X, ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { AppleLogo, GooglePlayLogo, PLAY_STORE_URL } from '../StoreBadges';
 
 export default function MemberAccessModal({ isOpen, onClose, onGoToWaitlist }) {
   useEffect(() => {
@@ -71,25 +72,36 @@ export default function MemberAccessModal({ isOpen, onClose, onGoToWaitlist }) {
                 margin: '0 0 12px',
               }}
             >
-              Launching soon on iOS &amp; Android
+              We Are Live on Android
             </h3>
 
             <p style={{ fontSize: '0.94rem', lineHeight: 1.65, color: 'var(--ar-taupe)', margin: '0 0 24px' }}>
-              Aura is not yet live on the App Store or Google Play. Join our early-access waitlist to be notified first when member sign-in opens.
+              Aura is live now on Google Play for Android and coming soon on the Apple App Store for iOS.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ar-btn ar-btn-dark"
+                style={{ width: '100%' }}
+              >
+                <GooglePlayLogo size={17} />
+                <span>Live on Android · Google Play</span>
+                <ArrowRight size={15} />
+              </a>
               <button
                 type="button"
-                className="ar-btn ar-btn-dark"
+                className="ar-btn ar-btn-outline"
                 style={{ width: '100%' }}
                 onClick={() => {
                   onClose();
                   onGoToWaitlist();
                 }}
               >
-                <span>Join Early Access Waitlist</span>
-                <ArrowRight size={15} />
+                <AppleLogo size={16} color="currentColor" />
+                <span>Coming Soon on App Store · Notify Me</span>
               </button>
             </div>
           </motion.div>

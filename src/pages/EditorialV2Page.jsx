@@ -1,11 +1,13 @@
 import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Check, Loader2, Sparkles, Smartphone } from 'lucide-react';
+import { ArrowUpRight, Check, Loader2, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AppleLogo, GooglePlayLogo, PLAY_STORE_URL, StoreBadges } from '../components/StoreBadges';
 
 import '../styles/aura-editorial-v2.css';
+import '../styles/aura-redesign.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -812,18 +814,7 @@ export default function EditorialV2Page() {
               </div>
 
               <div className="ev2-hero-cta-row ev2-answer-cta-row">
-                <button type="button" className="ev2-btn-primary" onClick={scrollToWaitlist}>
-                  <span>Join Waitlist</span>
-                  <ArrowUpRight size={16} />
-                </button>
-
-                <div className="ev2-countdown-strip" aria-label="Aura Dating Launch Countdown">
-                  <span className="ev2-countdown-dot" aria-hidden="true" />
-                  <span>Aura App launches in</span>
-                  <strong>
-                    {countdown.days}d : {countdown.hours}h : {countdown.mins}m : {countdown.secs}s
-                  </strong>
-                </div>
+                <StoreBadges onIosClick={scrollToWaitlist} />
               </div>
             </div>
           </section>
@@ -1096,21 +1087,27 @@ export default function EditorialV2Page() {
           <div className="ev2-container">
             <div className="ev2-waitlist-grid">
               <div className="ev2-waitlist-reveal">
-                <span className="ev2-eyebrow-gold">Early Access · Dec 16, 2026</span>
+                <span className="ev2-eyebrow-gold">We Are Live on Android</span>
                 <h2 className="ev2-waitlist-lead">
                   For people who wanted <em>someone better.</em>
                 </h2>
                 <p className="ev2-waitlist-copy">
-                  People on Aura took the time to map their real chart and show up with intention. Reserve your spot on the waitlist to receive your early-access invite on iOS &amp; Android when we launch.
+                  Aura is officially live on Android via Google Play and coming soon to the Apple App Store. Download now or join our iOS launch notification list.
                 </p>
                 <div className="ev2-waitlist-badges">
+                  <a
+                    href={PLAY_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ev2-waitlist-badge"
+                    style={{ textDecoration: 'none', color: 'inherit' }}
+                  >
+                    <GooglePlayLogo size={15} />
+                    <span>Live on Android · Google Play</span>
+                  </a>
                   <span className="ev2-waitlist-badge">
-                    <Smartphone size={14} />
-                    <span>iOS · Coming Soon</span>
-                  </span>
-                  <span className="ev2-waitlist-badge">
-                    <Smartphone size={14} />
-                    <span>Android · Coming Soon</span>
+                    <AppleLogo size={14} color="currentColor" />
+                    <span>App Store · Coming Soon</span>
                   </span>
                 </div>
               </div>

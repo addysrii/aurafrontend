@@ -69,7 +69,7 @@ export default function AuraHeader({ theme = 'light', onDownloadClick }) {
 
           <div className="ar-nav-actions ar-nav-actions-desktop">
             <button type="button" className="ar-nav-cta" onClick={onDownloadClick}>
-              Join Waitlist
+              Download App
             </button>
           </div>
 
@@ -124,7 +124,7 @@ export default function AuraHeader({ theme = 'light', onDownloadClick }) {
                 className="ar-btn ar-btn-dark"
                 onClick={() => scrollTo('download')}
               >
-                Join Waitlist
+                Download App
               </button>
             </div>
           </motion.div>

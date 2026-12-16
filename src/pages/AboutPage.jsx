@@ -16,7 +16,7 @@ export default function AboutPage() {
       title="Where astrology meets attraction."
       eyebrow="About · Aura Dating"
       subtitle="Aura Dating is your cosmic dating companion — a new way to date that looks past the surface and explores how two people may actually align."
-      badges={['Made in India', 'Astrology + AI', 'Currently in beta']}
+      badges={['Made in India', 'Astrology + AI', 'Live on Android · App Store Soon']}
       toc={TOC}
     >
       {/* Section 1 */}
