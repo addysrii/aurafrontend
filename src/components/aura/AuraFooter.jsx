@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { AppleLogo, GooglePlayLogo, PLAY_STORE_URL } from '../StoreBadges';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -8,7 +9,7 @@ const MENU_ITEMS = [
   { id: 'compatibility', label: 'Compatibility' },
   { id: 'how-it-works', label: 'How it works' },
   { to: '/about', label: 'About' },
-  { id: 'waitlist', label: 'Join Waitlist' },
+  { id: 'download', label: 'Download App' },
 ];
 
 export default function AuraFooter() {
@@ -71,6 +72,29 @@ export default function AuraFooter() {
                   className="ar-footer-link"
                 >
                   Instagram
+                </a>
+              </li>
+              <li>
+                <a
+                  href={PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ar-footer-link"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}
+                >
+                  <GooglePlayLogo size={15} />
+                  <span>Google Play (Live)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#waitlist"
+                  className="ar-footer-link"
+                  onClick={(e) => handleSectionLink(e, 'waitlist')}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', opacity: 0.78 }}
+                >
+                  <AppleLogo size={14} color="currentColor" />
+                  <span>App Store (Coming Soon)</span>
                 </a>
               </li>
             </ul>

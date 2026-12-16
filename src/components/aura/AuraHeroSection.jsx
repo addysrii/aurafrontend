@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AndroidLogo, AppleLogo, GooglePlayLogo, PLAY_STORE_URL, StoreBadges } from '../StoreBadges';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,24 +23,6 @@ const WELCOME_LINES = [
   "Tap me to chat, or scroll down to reveal Aura ↓",
 ];
 
-// Aura Dating launch date: 16 December 2026 (IST)
-const LAUNCH_TARGET_ISO = '2026-12-16T00:00:00+05:30';
-
-function getCountdownParts(targetMs) {
-  const diff = Math.max(0, targetMs - Date.now());
-  const totalSeconds = Math.floor(diff / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  return {
-    days: String(days).padStart(2, '0'),
-    hours: String(hours).padStart(2, '0'),
-    minutes: String(minutes).padStart(2, '0'),
-    seconds: String(seconds).padStart(2, '0'),
-  };
-}
-
 export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
   const heroRef = useRef(null);
   const bgRef = useRef(null);
@@ -53,19 +36,10 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
 
   const [welcomeWink, setWelcomeWink] = useState(false);
   const [lineIndex, setLineIndex] = useState(0);
-  const [targetMs] = useState(() => new Date(LAUNCH_TARGET_ISO).getTime());
-  const [countdown, setCountdown] = useState(() => getCountdownParts(targetMs));
   const autoScrollRef = useRef({ rafId: 0, timerId: 0, active: false });
   const scrollTriggerRef = useRef(null);
   const branchDropStartedRef = useRef(false);
   const flowerJourneyRef = useRef({ active: false, startScrollY: 0, anchorX: 0, anchorY: 0 });
-
-  useEffect(() => {
-    const tick = window.setInterval(() => {
-      setCountdown(getCountdownParts(targetMs));
-    }, 1000);
-    return () => window.clearInterval(tick);
-  }, [targetMs]);
 
   // Eagerly decode critical hero images so scroll layers appear with zero pop-in
   useEffect(() => {
@@ -465,7 +439,7 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
           { autoAlpha: 0, y: -48, scale: 1.12, duration: 0.9, ease: 'power2.in' },
           0
         )
-        .set(['.ar-ch-roaming-mascot', '.ar-ch-welcome-trigger'], { pointerEvents: 'none' }, 0.35)
+        .set(['.ar-ch-roaming-mascot', '.ar-ch-welcome-trigger', '.ar-ch-hero-stores'], { pointerEvents: 'none' }, 0.35)
 
         // Stage 1: Branches & drifting petals glide & zoom in (0.2 -> 2.4)
         .to('.ar-blossom-left-img', { x: 0, scale: 1.04, opacity: 1, duration: 1.5, ease: 'power2.out' }, 0.2)
@@ -642,30 +616,13 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
           </span>
         </button>
 
-        <div className="ar-ch-coming-soon" aria-label="Aura Dating App Coming Soon Countdown">
-          <div className="ar-ch-coming-heading">Aura Dating App — Coming Soon</div>
-          <span className="ar-ch-coming-kicker">Launching December 16, 2026 · iOS &amp; Android</span>
-          <div className="ar-ch-timer-grid">
-            <div className="ar-ch-timer-unit">
-              <span className="ar-ch-timer-val">{countdown.days}</span>
-              <span className="ar-ch-timer-lbl">Days</span>
-            </div>
-            <span className="ar-ch-timer-sep" aria-hidden="true">:</span>
-            <div className="ar-ch-timer-unit">
-              <span className="ar-ch-timer-val">{countdown.hours}</span>
-              <span className="ar-ch-timer-lbl">Hours</span>
-            </div>
-            <span className="ar-ch-timer-sep" aria-hidden="true">:</span>
-            <div className="ar-ch-timer-unit">
-              <span className="ar-ch-timer-val">{countdown.minutes}</span>
-              <span className="ar-ch-timer-lbl">Mins</span>
-            </div>
-            <span className="ar-ch-timer-sep" aria-hidden="true">:</span>
-            <div className="ar-ch-timer-unit">
-              <span className="ar-ch-timer-val">{countdown.seconds}</span>
-              <span className="ar-ch-timer-lbl">Secs</span>
-            </div>
+        <div className="ar-ch-coming-soon" aria-label="Aura Dating App Store Availability">
+          <div className="ar-ch-coming-heading">
+            <AndroidLogo size={20} color="#289E52" />
+            <span>We Are Live on Android</span>
           </div>
+          <span className="ar-ch-coming-kicker">Available on Google Play · Coming Soon on App Store</span>
+          <StoreBadges onIosClick={onWaitlistClick} className="ar-ch-hero-stores" />
         </div>
 
         <div className="ar-ch-welcome-copy">
@@ -700,13 +657,23 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
           </p>
 
           <div className="ar-ch-actions ar-cinema-fade">
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ar-btn ar-ch-btn-primary ar-btn-magnetic"
+            >
+              <GooglePlayLogo size={17} />
+              <span>Live on Android · Google Play</span>
+              <ArrowRight size={15} className="ar-btn-arrow" />
+            </a>
             <button
               type="button"
-              className="ar-btn ar-ch-btn-primary ar-btn-magnetic"
+              className="ar-btn ar-ch-btn-secondary ar-btn-magnetic"
               onClick={onWaitlistClick}
             >
-              <span>Join the Waitlist</span>
-              <ArrowRight size={15} className="ar-btn-arrow" />
+              <AppleLogo size={16} color="currentColor" />
+              <span>Coming Soon on App Store</span>
             </button>
             <button
               type="button"

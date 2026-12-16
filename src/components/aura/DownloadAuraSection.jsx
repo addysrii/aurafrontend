@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, Check, Loader2, Smartphone } from 'lucide-react';
+import { ArrowRight, Check, Loader2 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AndroidLogo, AppleLogo, PLAY_STORE_URL, StoreBadges } from '../StoreBadges';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.addysrii.astrodatingapp';
+export { PLAY_STORE_URL };
 const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdTa97UvK1PMcJTWzlUZKOVTWozKS2L-PSy_5CEj3z2VCaZpg/formResponse';
 
 export default function DownloadAuraSection() {
@@ -105,20 +106,26 @@ export default function DownloadAuraSection() {
       <div className="ar-container">
         <div className="ar-download-grid">
           <div>
-            <h2 className="ar-h2">Early Access.</h2>
+            <div className="ar-coming-pill" style={{ marginBottom: '14px' }}>
+              <span className="ar-store-live-dot" aria-hidden="true" />
+              <AndroidLogo size={15} color="#289E52" />
+              <span style={{ color: 'var(--ar-ink)', fontWeight: 600 }}>We Are Live on Android</span>
+              <span style={{ opacity: 0.45 }}>·</span>
+              <AppleLogo size={13} color="currentColor" />
+              <span>App Store Coming Soon</span>
+            </div>
+
+            <h2 className="ar-h2">We Are Live on Android.</h2>
             <p className="ar-sub" style={{ marginTop: '12px' }}>
-              Aura is launching soon on iOS and Android. Join the waitlist below to receive your early-access invite when we open in your city.
+              Aura is officially live on Android via Google Play, and coming soon on the Apple App Store. Download today or join the iOS launch list below.
             </p>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '20px' }}>
-              <span className="ar-coming-pill">
-                <Smartphone size={14} />
-                <span>iOS · Coming Soon</span>
-              </span>
-              <span className="ar-coming-pill">
-                <Smartphone size={14} />
-                <span>Android · Coming Soon</span>
-              </span>
+            <div style={{ marginTop: '22px' }}>
+              <StoreBadges
+                onIosClick={() => {
+                  document.getElementById('fullName')?.focus();
+                }}
+              />
             </div>
 
             <div className="ar-waitlist-panel" id="waitlist">
@@ -158,9 +165,13 @@ export default function DownloadAuraSection() {
                 </div>
               ) : (
                 <form onSubmit={handleWaitlistSubmit}>
-                  <h3 style={{ fontFamily: 'var(--ar-font-serif)', fontSize: '1.25rem', fontWeight: 400, margin: 0 }}>
-                    Early Access
+                  <h3 style={{ fontFamily: 'var(--ar-font-serif)', fontSize: '1.25rem', fontWeight: 400, margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <AppleLogo size={17} color="currentColor" />
+                    <span>App Store (iOS) — Coming Soon</span>
                   </h3>
+                  <p style={{ fontSize: '0.82rem', color: 'var(--ar-taupe)', margin: '4px 0 0' }}>
+                    Join the iOS waitlist to get notified the moment we launch on the Apple App Store.
+                  </p>
 
                   <div className="ar-input-grid">
                     <input
@@ -234,7 +245,7 @@ export default function DownloadAuraSection() {
                         </>
                       ) : (
                         <>
-                          <span>Join Waitlist</span>
+                          <span>Notify Me for iOS</span>
                           <ArrowRight size={15} />
                         </>
                       )}

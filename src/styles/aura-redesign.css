@@ -3121,6 +3121,10 @@
 }
 
 .ar-ch-coming-heading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   font-family: var(--ar-font-serif);
   font-size: clamp(1.25rem, 2.2vw, 1.7rem);
   font-weight: 400;
@@ -3204,6 +3208,157 @@
 
 .ar-shell[data-ar-theme="dark"] .ar-ch-timer-lbl {
   color: #CBB082;
+}
+
+/* Official Store Badges (Live on Android / Google Play + Coming Soon on App Store) */
+.ar-ch-hero-stores {
+  pointer-events: auto;
+  margin-top: 4px;
+}
+
+.ar-store-badges-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ar-ch-coming-soon .ar-store-badges-row {
+  justify-content: center;
+}
+
+.ar-store-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  min-width: 192px;
+  border-radius: 16px;
+  text-decoration: none;
+  font-family: var(--ar-font-sans);
+  cursor: pointer;
+  transition: transform 0.26s var(--ar-ease), box-shadow 0.26s ease, border-color 0.24s ease, background-color 0.24s ease;
+}
+
+.ar-store-card:hover {
+  transform: translateY(-2px);
+}
+
+.ar-store-card.is-play {
+  background: #171412;
+  color: #FCFBF8;
+  border: 1px solid rgba(203, 176, 130, 0.42);
+  box-shadow: 0 18px 36px -14px rgba(20, 18, 16, 0.34);
+}
+
+.ar-store-card.is-play:hover {
+  background: #211D19;
+  border-color: rgba(203, 176, 130, 0.72);
+  box-shadow: 0 22px 42px -14px rgba(20, 18, 16, 0.46);
+}
+
+.ar-store-card.is-apple {
+  background: rgba(252, 251, 248, 0.88);
+  color: var(--ar-ink);
+  border: 1px solid rgba(142, 112, 63, 0.36);
+  box-shadow: 0 18px 36px -16px rgba(20, 18, 16, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ar-store-card.is-apple:hover {
+  background: rgba(252, 251, 248, 0.97);
+  border-color: rgba(142, 112, 63, 0.65);
+}
+
+.ar-store-badges-row.is-dark-band .ar-store-card.is-play {
+  background: #FCFBF8;
+  color: #171412;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.ar-store-badges-row.is-dark-band .ar-store-card.is-apple {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FCFBF8;
+  border-color: rgba(203, 176, 130, 0.36);
+}
+
+.ar-store-card-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.16;
+  text-align: left;
+}
+
+.ar-store-card-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+
+.ar-store-card-kicker.is-muted {
+  color: var(--ar-gold);
+}
+
+.ar-store-badges-row.is-dark-band .ar-store-card-kicker.is-muted {
+  color: #CBB082;
+}
+
+.ar-store-card-name {
+  font-family: var(--ar-font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1px;
+}
+
+.ar-store-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+  display: inline-block;
+  flex-shrink: 0;
+  animation: arLiveDotPulse 2.1s ease-in-out infinite;
+}
+
+@keyframes arLiveDotPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.86);
+  }
+}
+
+.ar-shell[data-ar-theme="dark"] .ar-store-card.is-apple {
+  background: rgba(24, 21, 18, 0.86);
+  color: #F3EEE6;
+  border-color: rgba(203, 176, 130, 0.38);
+}
+
+@media (max-width: 640px) {
+  .ar-store-badges-row {
+    gap: 8px;
+  }
+  .ar-store-card {
+    padding: 9px 14px;
+    min-width: 158px;
+    gap: 9px;
+    border-radius: 14px;
+  }
+  .ar-store-card-name {
+    font-size: 1rem;
+  }
 }
 
 .ar-ch-welcome-copy {

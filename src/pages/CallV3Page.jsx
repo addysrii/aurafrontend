@@ -1,9 +1,11 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, ArrowDown, ArrowUpRight, Check, Loader2, Sparkles, Smartphone } from 'lucide-react';
+import { Phone, ArrowDown, ArrowUpRight, Check, Loader2, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { AppleLogo, GooglePlayLogo, PLAY_STORE_URL, StoreBadges } from '../components/StoreBadges';
 
 import '../styles/aura-call-v3.css';
+import '../styles/aura-redesign.css';
 
 const LAUNCH_TARGET_ISO = '2026-12-16T00:00:00+05:30';
 const GOOGLE_FORM_URL =
@@ -289,14 +291,17 @@ export default function CallV3Page() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.45, duration: 0.5 }}
               >
-                <button
-                  type="button"
+                <a
+                  href={PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="v3-btn-gold"
-                  onClick={() => scrollToSection('v3-waitlist')}
+                  style={{ textDecoration: 'none' }}
                 >
-                  <span>Join the Waitlist</span>
+                  <GooglePlayLogo size={16} />
+                  <span>Live on Android · Google Play</span>
                   <ArrowUpRight size={16} />
-                </button>
+                </a>
                 <button
                   type="button"
                   className="v3-btn-outline"
@@ -319,32 +324,14 @@ export default function CallV3Page() {
               <div className="v3-countdown-banner">
                 <span className="v3-kicker-dark">
                   <Sparkles size={12} style={{ display: 'inline', marginRight: 6 }} />
-                  Launching December 16, 2026 · iOS &amp; Android
+                  Available on Google Play · Coming Soon on App Store
                 </span>
                 <h2 className="v3-h2">
-                  Aura Dating App — <em>Coming Soon.</em>
+                  We Are Live on <em>Android.</em>
                 </h2>
 
-                <div className="v3-timer-row" aria-label="Launch countdown">
-                  <div className="v3-timer-cell">
-                    <span className="v3-timer-val">{countdown.days}</span>
-                    <span className="v3-timer-lbl">Days</span>
-                  </div>
-                  <span>:</span>
-                  <div className="v3-timer-cell">
-                    <span className="v3-timer-val">{countdown.hours}</span>
-                    <span className="v3-timer-lbl">Hours</span>
-                  </div>
-                  <span>:</span>
-                  <div className="v3-timer-cell">
-                    <span className="v3-timer-val">{countdown.mins}</span>
-                    <span className="v3-timer-lbl">Mins</span>
-                  </div>
-                  <span>:</span>
-                  <div className="v3-timer-cell">
-                    <span className="v3-timer-val">{countdown.secs}</span>
-                    <span className="v3-timer-lbl">Secs</span>
-                  </div>
+                <div style={{ marginTop: '18px', display: 'flex', justifyContent: 'center' }}>
+                  <StoreBadges onIosClick={() => scrollToSection('v3-waitlist')} />
                 </div>
               </div>
 
@@ -397,20 +384,26 @@ export default function CallV3Page() {
               <div className="v3-waitlist-grid">
                 <div>
                   <span className="v3-kicker-dark" style={{ color: 'var(--v3-gold)' }}>
-                    Early Access
+                    We Are Live on Android
                   </span>
                   <h2 className="v3-h2" style={{ color: 'var(--v3-light)' }}>
-                    Reserve your spot with <em style={{ color: 'var(--v3-gold)' }}>Miss Hearts.</em>
+                    Download Aura or join the <em style={{ color: 'var(--v3-gold)' }}>iOS list.</em>
                   </h2>
                   <p className="v3-desc" style={{ color: 'var(--v3-light-muted)', marginBottom: 22 }}>
-                    Join the waitlist to receive your personal early-access invite on iOS &amp; Android when Aura launches on December 16, 2026.
+                    Aura is live now on Android via Google Play, and coming soon on the Apple App Store. Join the list to get notified on iOS launch day.
                   </p>
                   <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                    <a
+                      href={PLAY_STORE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="v3-call-live-pill"
+                      style={{ borderColor: 'rgba(209,176,114,0.45)', background: 'rgba(209,176,114,0.14)', color: 'var(--v3-gold)', textDecoration: 'none' }}
+                    >
+                      <GooglePlayLogo size={14} /> Live on Android · Google Play
+                    </a>
                     <span className="v3-call-live-pill" style={{ borderColor: 'rgba(209,176,114,0.35)', background: 'rgba(209,176,114,0.1)', color: 'var(--v3-gold)' }}>
-                      <Smartphone size={13} /> iOS · Coming Soon
-                    </span>
-                    <span className="v3-call-live-pill" style={{ borderColor: 'rgba(209,176,114,0.35)', background: 'rgba(209,176,114,0.1)', color: 'var(--v3-gold)' }}>
-                      <Smartphone size={13} /> Android · Coming Soon
+                      <AppleLogo size={13} color="currentColor" /> App Store · Coming Soon
                     </span>
                   </div>
                 </div>
