@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { AndroidLogo, AppleLogo, GooglePlayLogo, PLAY_STORE_URL, StoreBadges } from '../StoreBadges';
+import { AppleLogo, GooglePlayLogo, PLAY_STORE_URL, StoreBadges } from '../StoreBadges';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -617,10 +617,7 @@ export default function AuraHeroSection({ onDiscoverClick, onWaitlistClick }) {
         </button>
 
         <div className="ar-ch-coming-soon" aria-label="Aura Dating App Store Availability">
-          <div className="ar-ch-coming-heading">
-            <AndroidLogo size={20} color="#289E52" />
-            <span>We Are Live on Android</span>
-          </div>
+          <div className="ar-ch-coming-heading">We Are Live on Android</div>
           <span className="ar-ch-coming-kicker">Available on Google Play · Coming Soon on App Store</span>
           <StoreBadges onIosClick={onWaitlistClick} className="ar-ch-hero-stores" />
         </div>
