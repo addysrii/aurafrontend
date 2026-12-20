@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, Check, Loader2 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { AndroidLogo, AppleLogo, PLAY_STORE_URL, StoreBadges } from '../StoreBadges';
+import { AppleLogo, PLAY_STORE_URL, StoreBadges } from '../StoreBadges';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -108,7 +108,6 @@ export default function DownloadAuraSection() {
           <div>
             <div className="ar-coming-pill" style={{ marginBottom: '14px' }}>
               <span className="ar-store-live-dot" aria-hidden="true" />
-              <AndroidLogo size={15} color="#289E52" />
               <span style={{ color: 'var(--ar-ink)', fontWeight: 600 }}>We Are Live on Android</span>
               <span style={{ opacity: 0.45 }}>·</span>
               <AppleLogo size={13} color="currentColor" />
